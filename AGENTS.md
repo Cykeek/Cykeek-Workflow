@@ -35,9 +35,9 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 12 files in `references/`, `assets/picker.html`, `evals/evals.json` |
-| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` ~280 |
-| Evals | 107 cases in `evals/evals.json`, assertions in plain English |
+| Shipped files | `SKILL.md`, `README.md`, 14 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` ~290 |
+| Evals | 117 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -61,6 +61,10 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the process, phases or contracts | `SKILL.md` | editing `README.md` first |
 | Change a gate or a stop | `references/process.md`, `SKILL.md` § Part 2 | a stop with two questions |
 | Change the debugging protocol | `references/code.md` § Debug | a fix before the cause is named |
+| Change a Rust rule, an unsafe ID or the build loop | `references/code.md` § Rust | a rule without its ID, or a command out of order |
+| Change the artifact tree, a capture name or a retention rule | `references/workspace.md` | an artifact outside `.cykeek/`, or a run without its index |
+| Change chunking, a cache TTL or a token budget | `references/context.md` | a chunk with no `read:` line, or a hub re-read under a live chunk |
+| Change dispatch or a worker cap | `references/agents.md` § Contract, `references/process.md` § Dispatch and build | inline with no recorded reason, or a worker grading its own build |
 | Change the security protocol or its classes | `references/security.md` | a finding with no boundary, or a severity without impact |
 | Change the design system, a token or a component's states | `references/design.md` § System, § One change, § Components | a raw value, or a change that lands on one screen |
 | Add or retune a trap | `references/ui-traps.md`, `references/review.md` § Design review | a trap without its stable ID, or one that cost no real run |
@@ -138,6 +142,9 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a WebGL scene, shader or particle effect | three frozen frames at start, mid and end, console clear, `renderer.info.memory` back to baseline after ten mounts |
 | a specialized web animation (SVG, Lottie, glass, ASCII, page transition) | gate answered, `?t=N`/`?state=` freeze harness, three instances, reduced-motion branch captured |
 | an inner loop | the named gap, the same assertion re-rendered, stop or delta recorded at round three |
+| a capture or a log | its path sits under `.cykeek/runs/<task>/`, and `verify/<task>.md` cites it |
+| a chunk | ≤15 lines, one `read:` line, one `reuse:` line, no hub copied into it |
+| a dispatch | the ledger's `mode:` line and its worker column agree; empty with no reason is a FAIL |
 | picker still works | open it, capture at 390 and 1440, check the three variants and the keys |
 | a commit | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
@@ -151,10 +158,10 @@ This repo is small enough that most changes are one agent's work. Split only whe
 
 The states are fixed: `PLANNED → ASSIGNED → BUILT → CHECKED → ACCEPTED → APPROVED → SHIPPED`. Caps: 40-line contract, 12-line assignment, 8-line outcome, 3 rows per batch, 4 rounds. Stops: two rounds with no net delta, four rounds in total, a third attempt at one row. One writer per file; whoever builds never grades; no worker is released before `APPROVED`.
 
-With no subagents the states run serially, by hand, in the same ledger — and the session says so in one line.
+Split is the default: independent rows leave in one dispatch message, up to three workers, and inline is legal only for one row, rows coupled in one file, or evidence already in the ledger — each recorded as `mode: inline — <reason>` in the ledger. With no subagents the states run serially, by hand, in the same ledger — and the session says so in one line.
 
 ## 13. Research
 
-A request naming a technology you cannot state from memory starts with a card, not a contract: check the repository and `node_modules` first, frame one claim, climb from versioned docs to real implementations, and write `.cykeek/research/<slug>.md` — nine slots, 25 lines, each answered or named `unknown`. Five queries maximum. No dependency enters without a version, a licence and a cleanup path; a twenty-line spike proves the API before the app is touched. Search results never enter the transcript.
+A request naming a technology you cannot state from memory starts with a card, not a contract: check the repository and `node_modules` first, frame one claim, climb from versioned docs to real implementations, and write `.cykeek/research/<slug>.md` — nine slots, 25 lines, each answered or named `unknown`. Five queries maximum. No dependency enters without a version, a licence and a cleanup path; a twenty-line spike proves the API before the app is touched. Search results never enter the transcript. The card carries `fetched:` and `ttl:` — 7 days for crate docs, 30 for stable std, 365 for release notes, 0 for the project's own config — and a card inside its window is read, not rebuilt (`references/context.md` § Cache).
 
 <!-- cykeek:end -->

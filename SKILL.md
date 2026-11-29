@@ -29,7 +29,7 @@ Runs on every invocation, in both parts, before a question is asked and before a
 | 1 | Reasoning | the model id, plus whatever the harness reports about a reasoning or thinking mode | **STOP** |
 | 2 | Image input | one bounded probe: load a small image and read it back. The tool existing proves nothing about the model | **STOP** |
 | 3 | Render path | catalog scan for preview, navigate or screenshot, then one smoke call. A dev server the tool cannot reach is not a render path | **STOP** for a visual class, ask otherwise |
-| 4 | Subagents | one bounded proof: spawn a child with a one-line task, read its status, cancel it. The shape is any tool that does those three; the tool existing proves nothing | **STOP** at that dispatch — this workflow splits work across agents, and a harness that cannot spawn one runs a different, weaker pipeline. Ask for a harness that can, or the explicit sentence `run it serially`. Setup never splits, so it records `deferred` and finishes |
+| 4 | Subagents | one bounded proof: spawn a child with a one-line task, read its status, cancel it. The shape is any tool that does those three; the tool existing proves nothing | **STOP** at that dispatch — this workflow splits work across agents, and a harness that cannot spawn one runs a different, weaker pipeline. Ask for a harness that can, or the explicit sentence `run it serially`. Setup never splits, so it records `deferred` and finishes. A session that dispatches nothing has skipped gate 4, not chosen inline |
 | 5 | The rest of the surface | research (search, fetch, image), MCP servers, the shell | ask once, in one message |
 | 6 | Write path | first the line `AGENTS.md` already carries; else the edit tool by shape (`write\|edit\|create\|patch\|str_replace`), else the OS primitive for this shell, proved by one scratch write and a read-back | **STOP** — no file can be written |
 
@@ -39,7 +39,6 @@ The OS costs no call: the shell tool and the shape of the cwd answer it. The scr
 
 ```
 Cykeek will not run in this session: <what is missing>.
-
 - Model: <id, or unknown> — <reasoning not reported | the image probe returned no image>.
 - Why it blocks: <the reference and every V case are read at 1440 and 390 | the contract is only as strong as the model holding the goal>.
 - Fix: switch to a model whose card lists reasoning and image input, then re-run. Nothing has been changed.
@@ -115,9 +114,7 @@ Not      <what this is explicitly not>
 Unknown  <one assumption per open question>
 Fixed    <stack, brand, deadline, people>
 Feel     <the product to point at, or the three adjectives>
-Shape    1. <workstream> — <the routing row it uses>
-         2. <workstream> — <the routing row>
-         3. <workstream> — <the routing row>
+Shape    1. <workstream> — <the routing row> · 2. … · 3. …   (dependency order)
 Risky    <the two decisions that will decide this>
 First    <the smallest thing that proves the direction>
 ```
@@ -201,7 +198,7 @@ These are why a 52-skill setup can be worse than none. Encode them in the genera
 
 ## The references
 
-Twelve files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
+Fourteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
 
 | File | Read it for |
 | --- | --- |
@@ -211,10 +208,12 @@ Twelve files ship beside this one, each a hub that opens with an index: read the
 | `references/motion.md` | whether to animate, curves, choreography, gestures, the motion audit, cloning a reference |
 | `references/motion-stack.md` | GSAP mechanics, ScrollTrigger, and a scroll-driven page — the score, the shapes, the devices, the timeline, the diagnosis |
 | `references/graphics.md` | WebGL and shaders, SVG and Lottie, glass, ASCII, page transitions |
-| `references/code.md` | the code gate, the ladder, the moments, changing code, debugging, React, release |
+| `references/code.md` | the code gate, the ladder, the moments, changing code, debugging, Rust builds, React, release |
 | `references/review.md` | reviewing a change, a design review against the thirteen criteria, auditing a repo, the `shortcut:` ledger |
 | `references/security.md` | a security audit or question — the gate, the verdicts, the coverage ledger, the classes by surface |
 | `references/agents.md` | splitting across agents, the research card, git — the gate, the message, the attribution scrub |
+| `references/context.md` | chunks, the index, fork, cache TTL — what a session keeps instead of a transcript |
+| `references/workspace.md` | the `.cykeek/` tree, run directories, artifact names, retention, the clean check |
 | `references/platform.md` | Android, Figma and component libraries |
 | `references/domain.md` | domain modelling and data systems |
 
@@ -268,6 +267,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | Boundary, layering, module or API shape | `references/code.md` § Moments | `a-philosophy-of-software-design`, `clean-architecture` | pattern-first |
 | React diagnostics before commit | `references/code.md` § React | `react-doctor` | prototype delivery |
 | Production failure handling, or tests that guard nothing | `references/code.md` § Release | `release-it`, `prune-tests` | prototype delivery |
+| A Rust crate, binary, workspace, or a build failure — borrowck, lifetime, trait bound, `E0xxx` | `references/code.md` § Rust, and § Debug for the cause | `clean-code` | an API recalled from memory, a fix before the cause is named |
 | Review a diff, a commit or a PR | `references/review.md` § A change | `ponytail-review` | a finding with no concrete case |
 | Answering a code review | `references/review.md` § Receiving | — | agreeing before checking the code |
 | Audit a whole codebase, or find what to delete | `references/review.md` § A repo | `ponytail-audit` | file-by-file reading with no ranking |
@@ -282,6 +282,8 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | Work that splits across agents | `references/agents.md` § Contract, after the domain row | subagent tools, if present | two workers writing one file |
 | Integrate a library or technique you do not know | `references/agents.md` § Research card, before the domain row | `find-skills` | writing the API from memory |
 | "How do other sites do X?" | `references/agents.md` § Research card | — | copying the look instead of the structure |
+| Build, run or capture an executable, and the logs and screenshots it leaves | `references/workspace.md` § Runs, § Names | — | an artifact at the repo root, or a capture no ledger row can name |
+| A long session, or a task repeating what an earlier one read | `references/context.md` § The chunk, § Read | — | re-reading a hub a live chunk covers |
 | Any commit, amend or push | `references/agents.md` § Git | — | a commit nobody asked for, a push nobody asked for |
 | Domain rules, services or data flows | `references/domain.md` | the four DDD skills, `patterns-of-enterprise-application-architecture`, `designing-data-intensive-applications` | any UI task |
 | A skill I do not have | the reference above it still governs | `find-skills` | — |
@@ -338,8 +340,8 @@ Fourteen sections, in this order. Cap 240 lines.
 0. **Rules card** — twelve lines, first, before anything else: the precedence order; the receipt line and when one is required; the two gates — code before the first line, design before the first visual decision; the never-list; the five events that force a full re-read. It is what an agent reads before it acts, so it survives a long session and a compaction that the rest of the file does not.
 1. **Header** — what the file is, precedence of project over user defaults, how to regenerate, and one resolved line `Reference library: <absolute path to the installed cykeek folder>` so every routing row's `references/...` path can be opened from this project without invoking the skill. Resolve it once at setup from the install location and write it literally, never `~/.agents/...` and never a guess.
 2. **Goal and facts** — the goal sentence, who it is for, what done means, what this is not, then stack and versions, package manager, scripts, directories, UI, styling and motion libraries, delivery mode, the contract version, and the manifest at `.cykeek/manifest.md`.
-3. **Session start** — four files, in this order, then act: this file (240), `HEARTBEAT.md` status and pending (40), `.cykeek/state.md` (10), `.cykeek/verify/capability.md` (16). `DESIGN.md` only when the task touches UI, visual or motion. The preflight verdict lives in `.cykeek/verify/capability.md`; the OS and the proven write path are written at the end of this section and are used before any probe. Restate the goal in one line before starting, so the session is aimed before it is busy.
-4. **Working loop** — the eight gates in order (`references/process.md` § The eight gates): orient (goal, routing row, harness verdict), route (one hub at its index, the mode), brief (five lines), contract (the row table, every row falsifiable), slice (one row, one owner), prove (the assertion re-run and quoted), show (the five-line block, one question), close (the sweep, the ledger, one local commit). One line per gate; a gate that fails returns to the gate `references/process.md` names, and the agent waits at a stop with the show block. Compress for small changes; proof is never the gate that gets skipped.
+3. **Session start** — five files, in this order, then act: this file (240), `HEARTBEAT.md` status and pending (40), `.cykeek/state.md` (10), `.cykeek/context/index.md` (12), `.cykeek/verify/capability.md` (16). `DESIGN.md` only when the task touches UI, visual or motion. The preflight verdict lives in `.cykeek/verify/capability.md`; the OS and the proven write path are written at the end of this section and are used before any probe. Restate the goal in one line before starting, so the session is aimed before it is busy.
+4. **Working loop** — the eight gates in order (`references/process.md` § The eight gates): orient (goal, routing row, harness verdict), route (one hub at its index, the mode), brief (five lines), contract (the row table, every row falsifiable), slice (one row, one owner — dispatched by default, `mode: inline — <reason>` when not), prove (the assertion re-run and quoted), show (the five-line block, one question), close (the sweep, the ledger, one local commit). One line per gate; a gate that fails returns to the gate `references/process.md` names, and the agent waits at a stop with the show block. Compress for small changes; proof is never the gate that gets skipped.
 5. **Routing table** — the active subset, three columns: the task, the `references/` file to open, and what never to do here. One reference per task, opened when its row is reached; a matching skill may be opened afterwards for depth, and its absence changes nothing.
 6. **Ordering rules** — the four or five sequences that matter for this project class. For a Figma project the binding one is gate, discover, screenshot, traverse, batch, build, compare.
 7. **Non-negotiables** — the twenty lines, and in the code and design ones the gates and the receipt, with `references/code.md` § Gate and `references/design.md` § Gate as the long forms. One of the twenty is locality: the four artifacts never enter a commit, and the project's `.gitignore` block is the record.
@@ -409,26 +411,21 @@ This is stricter than the browser path on purpose: a missing browser limits veri
 
 Two surfaces, two discoveries. The MCP reads the design; the browser verifies the render. Separate probings, separate capability maps.
 
-
 ## HEARTBEAT.md — the learning loop
 
 Capture is automatic. Promotion is deliberate. A contract that rewrites itself silently rots within a week.
 
 ```
 # HEARTBEAT
-
 ## Status
 session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
-
 ## Pending
 | # | Date | Type | Rule | Target | Evidence |
 | 1 | ... | correction | KPI gutters are 8px, not 12 | DESIGN.md section 5 | user said tighter |
 
 ## Promotion policy
-- Promote when three pending share a target, when the user says heartbeat,
-  or when a task closes with explicit approval.
-- Never promote without showing the diff. Keep the evidence line.
-- A contradicting rule supersedes the old one; it is not appended.
+- Promote when three pending share a target, when the user says heartbeat, or when a task closes with explicit approval.
+- Never promote without showing the diff; keep the evidence line. A contradicting rule supersedes the old one.
 ```
 
 **Capture rules.** Corrections are always captured — highest signal, no confirmation needed. Confirmations only when explicit: perfect, ship it, yes that is it — never inferred from silence. Decisions with a stated reason become candidates too. An approved visual delta counts as a confirmation: record the case, the stop and the viewport. Five signals, and the spoken one is the minority: an explicit correction, a silent edit to a value the agent wrote, a repeated nudge (record where it landed, not the steps), a revert or a rejected variant, a confirmed non-obvious choice. Filter before writing: would a fresh agent make this mistake on a different component? If a violation can be matched in code, prefer a check — a lint rule, a banned token, a test — because a check runs every session and a sentence in a long file gets skipped. Never capture transient task state, secrets, or anything about installed skills.
@@ -450,6 +447,8 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | `.cykeek/components/<name>.md` | only for the component in hand | 60 lines |
 | `.cykeek/verify/<task>.md` | while a verification is open | 40 lines |
 | `.cykeek/research/<slug>.md` | while an unknown technology is being integrated | 25 lines |
+| `.cykeek/context/index.md`, then one chunk | every session after the pointer, then when its row is reached | 12 lines · 15 lines |
+| `.cykeek/runs/<task>/index.md` and its captures | while a build or a run is open | 12 lines · one capture per case per round |
 | `.cykeek/verify/capability.md` | once per session, written by Preflight | 16 lines |
 | rules card, top of `AGENTS.md` | before any act that changes state | 12 lines |
 | code gate, `references/code.md` § Gate | before the first line of code | 5 answers |
@@ -474,22 +473,23 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | `references/platform.md` | when its routing row names it | 200 lines |
 | `references/domain.md` | when its routing row names it | 60 lines |
 | `references/ui-traps.md` | when a review or spec cites a trap | 140 lines |
+| `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
 | installed skills | only when the reference hands off | at most one at once |
 
 If a generated file exceeds its cap, tailoring failed — cut rows, do not cut rules. A hub over its cap is two hubs.
 
 ## Common sense, written down
 
-- Infer from the repository before asking a human, and never ask the same fact twice across sessions — check `HEARTBEAT.md` first.
-- Prefer a stated assumption to a blocking question — except in the Phase 1 interview, where a wrong answer changes the whole contract; when the repo and the answers conflict, the repo wins and the conflict is reported in one line.
+- Infer from the repository before asking a human, and never ask the same fact twice across sessions — check `HEARTBEAT.md` first. Prefer a stated assumption to a blocking question, except in the Phase 1 interview where a wrong answer changes the whole contract; when the repo and the answers conflict, the repo wins and the conflict is reported in one line.
 - Never let setup become the task. If a feature was requested, set up the minimum that makes it buildable, say so, and start building.
+
 ## Before you stop
 
 Seven questions. A "no" is not a note to make later.
 
 - Every act carried a receipt, or the session says which rule it read before acting.
-- Every claim of verified names a viewport and what was actually seen there.
-- Every V case reads PASS, or the deviation is recorded and approved with a date.
+- Every claim of verified names a viewport and what was actually seen there; every V case reads PASS, or the deviation is recorded and approved with a date.
+- Every artifact sits under `.cykeek/` and every capture is cited by a ledger row.
 - Nothing was written outside the `cykeek:begin` / `cykeek:end` markers, and nothing was installed.
 - `HEARTBEAT.md` holds this session's corrections, or says there were none.
 - Every worker was released at close, or is named as still running with the reason.

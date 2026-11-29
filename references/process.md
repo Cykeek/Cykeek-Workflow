@@ -74,7 +74,7 @@ gate: 5 Slice · round 2
 ledger: .cykeek/verify/checkout-empty-states.md
 proof: capture 390 — disabled, 400 ms PASS
 next: contract row 4, then prove at 1440
-mode: inline
+mode: split
 updated: 2026-11-28 14:02
 ```
 
@@ -110,7 +110,9 @@ HEARTBEAT.md
 
 If one of the four is already tracked, the rule cannot untrack it: the setup report names the path and `git rm --cached` stays the user's. A project that wants the contract in history removes the block and records the decision in `HEARTBEAT.md` — the block gone, never bypassed with `-f`. The block is its own record; the manifest carries no row for it.
 
-**The boot, in order.** `AGENTS.md` (240) → `HEARTBEAT.md` status and pending (40) → `.cykeek/state.md` (10) → `.cykeek/verify/capability.md` (16) → act. Nothing else is opened to be safe; a task opens one hub at its named section.
+**The tree — `.cykeek/`, nine entries.** `state.md`, `manifest.md`, `verify/`, `context/`, `research/`, `components/`, `decisions/`, `runs/`, `tmp/`. Everything that is not source lands in one of them, which is why `git status --short` stays clean through a build, a log and six screenshots; `tmp/` is empty at close. `workspace.md` § The tree holds the naming rule, the retention rule and the seven checks that a workspace is clean.
+
+**The boot, in order.** `AGENTS.md` (240) → `HEARTBEAT.md` status and pending (40) → `.cykeek/state.md` (10) → `.cykeek/context/index.md` (12) → `.cykeek/verify/capability.md` (16) → act. Nothing else is opened to be safe; a task opens one hub at its named section and at most one chunk (`context.md` § Read).
 
 **The proof — nine checks, after the last file is written and before the handoff.** One line each: verdict, measured value, and the command shape that produced it. A red row stops the run; a workspace is not handed over broken.
 
@@ -182,7 +184,7 @@ Read when the request is a **problem**, not an instruction. "This feels slow", "
 
 ## Dispatch and build
 
-Split when two or more rows have independent assertions and one owner each, and a verifier who did not write the code exists. A capability file still reading `deferred` is proved here, before this decision; a failure now is the stop setup did not take. Run inline when there is one row, when two rows share a file, or when the evidence is already in the ledger. A split that costs more than it saves is inline, and inline is a mode, not a failure. Both modes run the same gates; the mode changes who builds, not the order.
+**Dispatch is the default.** Two or more rows with independent assertions and one owner each is a split, and independent rows leave in one dispatch message so they run at once — up to three workers. A capability file still reading `deferred` is proved here, before this decision; a failure now is the stop setup did not take. Inline is legal in three cases — one row, two rows sharing a file, evidence already in the ledger — and the ledger carries `mode: inline — <reason>`. A split that would cost more than it saves is a fourth: name the reason, never leave it implied. Both modes run the same gates; the mode changes who builds, not the order.
 
 The assignment a worker gets is the contract and its rows — never the session history (`agents.md` § Contract). One consolidated outcome comes back per round: state, counts, deltas, blocker. Accept, or return the delta to the same worker with its retest scope and nothing else. A built row is reviewed twice: against its contract assertion, then with `review.md`. No state is entered without its artifact; the states live in the ledger's rows, inside gates 5 and 6. Keep every worker alive until the user has seen the result; only the orchestrator commits, and only locally.
 

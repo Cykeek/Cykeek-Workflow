@@ -43,7 +43,7 @@ After round one the unit of work is an order, not a rebuild:
 
 - **Whoever builds never grades.** A built row is reviewed twice: against its contract assertion, then with `review.md`. Both name a delta; the row passes only on both.
 - The dispatcher hands a worker its contract and rows, never the session history. What the worker needs is in its twelve lines.
-- Do not dispatch: one row alone, rows coupled with no independent assertion, or evidence already in the ledger. Those run inline — inline is a mode, not a failure. With workers available that is a choice; with none it is the recorded serial deviation, one line, and the gates do not change.
+- **Dispatch is the default.** Inline is legal for one row alone, rows coupled in one file, or evidence already in the ledger — and the ledger then records `mode: inline — <reason>`. Independent rows leave in one dispatch message, so they run in parallel; a send-back reuses the worker rather than respawning it.
 ### The ledger
 
 `.cykeek/verify/<task>.md`, 40 lines, read before any work and written by everyone:
@@ -109,7 +109,8 @@ Three, and they are not judgement calls: two rounds with no net delta, four roun
 - Release anyone before `APPROVED`.
 ### No subagents
 
-The states do not change; only the cast does. One agent advances the ledger by hand: write the row status, then the state line, before starting the next. Say in one line that the work is serial, so the user knows why nothing is parallel.
+The states do not change; only the cast does. One agent advances the ledger by hand: write the row status, then the state line, before starting the next. Say in one line that the work is serial, so the user knows why nothing is parallel — and record it in the ledger. An empty worker column with no reason beside it is a skipped gate 4, and the close fails on it.
+
 ## Research card
 
 Read when the request names a library, platform API or technique whose current shape you cannot state from memory — or when the user says "make it like that site". No research tools? Then the repository is the source: imports, lockfile, `node_modules/<pkg>` types. Mark every outside claim UNVERIFIED and name what would settle it. Never fill a gap with a plausible API.

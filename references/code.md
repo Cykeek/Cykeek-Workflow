@@ -1,6 +1,6 @@
 # Code
 
-**Index** — Gate · Moments · Ladder · Changing code · Debug · React · Release. Read the sections the routing row names, not the file.
+**Index** — Gate · Moments · Ladder · Changing code · Debug · Rust · React · Release. Read the sections the routing row names, not the file.
 
 ## Gate
 
@@ -79,6 +79,77 @@ Every reply ends with one or two lines: what you skipped or did not check, and t
 
 Four rules that hold in every phase: **condition-based waiting** — never sleep and hope: wait for the condition, with a timeout that names what never arrived. **Defence in depth is not a fix** — a guard at the boundary is worth adding beside the cause fix, never instead of it. **Trace, do not guess** — one log line at the boundary beats three hypotheses, and it comes back out before the commit. **Symptoms name the phase** — a crash is usually Locate work; a wrong number is usually Explain work; match the phase to the symptom before spending a round.
 
+## Rust
+
+**When:** the tree holds a `Cargo.toml`, a `.rs` file is read or touched, or the user asks for Rust. The gate comes first, then four commands, then the rules by ID. A crate, a binary and a workspace take the same gate; a workspace adds one answer — which member owns the change.
+
+### The build loop
+
+Four commands, in this order, before any Rust code is handed back. Fix what they report; a warning you silenced is a rule that stopped running.
+
+| Run | Catches | Green does not prove |
+| --- | --- | --- |
+| `cargo fmt --check` | formatting, and every file the formatter would rewrite | the code is idiomatic |
+| `cargo clippy --all-targets --all-features -- -D warnings` | idiom, needless allocation, an `as` that loses data — on tests, benches and examples too | behaviour |
+| `cargo test` | the behaviour you asserted | the behaviour you did not |
+| `cargo doc --no-deps` | broken intra-doc links, a public item nobody can find | the docs are true |
+
+Libraries run all four. A binary or an app runs three and adds a run: the command, its exit code, the first wrong line of its output quoted (`workspace.md` § Runs). A green build is neither a V case nor a run.
+
+### Lints
+
+- Fix the lint. Silence it only where it is wrong, with `#[expect(clippy::x, reason = "…")]` on the narrowest item — `expect` warns again when the lint stops firing, so the suppression removes itself.
+- `#[allow]` belongs to generated code and macro output, never to hand-written code.
+- Never `#![deny(warnings)]` in source: the next toolchain adds a warning and the build breaks. Warnings-as-errors live in CI as `-- -D warnings`.
+- Configure lints once, in `Cargo.toml` `[lints]` or `[workspace.lints]` — not as attributes scattered per crate.
+- `expect` needs `rust-version = "1.81"` or later. Below it, `allow` with the reason in a comment is the honest form.
+
+### The API, one line each
+
+- Public functions take `&str`, `&[T]`, `impl AsRef<_>` or `impl IntoIterator<Item = _>` — never `&String` or `&Vec<T>`.
+- No `bool` parameter in a public signature: two functions, or an enum.
+- Every public type derives `Debug` and the common traits that apply; a hand-written `Ord` ships with matching `PartialEq` and `Hash`, or it lies.
+- Errors implement `Error + Display + Send + Sync + 'static`; `thiserror` in a library, `anyhow` at the top of a binary.
+- No `.clone()` whose only job is to satisfy the borrow checker — restructure the ownership, or take a reference.
+- No glob imports, no prelude of your own, no third-party type in a public signature.
+- Public items carry a one-line summary and `# Errors` / `# Panics` where they apply.
+- Put the invariant in the type — newtype a `String` when two of them are not the same thing — rather than defending it at every call site.
+
+### Unsafe, by ID
+
+Every `unsafe` block is one of three things: an abstraction safe code cannot express, a foreign call, or the hardware. A review cites the ID, never a feeling.
+
+| ID | Checks |
+| --- | --- |
+| `rust/unsafe-safety-09` | the block carries `// SAFETY:` naming the invariant that holds |
+| `rust/unsafe-safety-10` | an `unsafe fn` carries `# Safety` listing what the caller must uphold |
+| `rust/unsafe-safety-05` | a `Send`/`Sync` impl has an argument, and it is in the comment |
+| `rust/unsafe-ptr-03` | `PhantomData` matches what the type owns and how it drops |
+| `rust/unsafe-mem-01` | `repr` is stated on anything crossing a boundary |
+| `rust/unsafe-mem-06` | `MaybeUninit` is initialised before it is read, and dropped once |
+| `rust/unsafe-ffi-01` | no `String` or `&str` across the boundary; lengths travel with the pointer |
+| `rust/unsafe-ffi-04` | a panic cannot cross it; `catch_unwind` or abort |
+| `rust/unsafe-ffi-07` | the foreign signature is quoted from its own header, with the version |
+| `rust/unsafe-general-03` | no two live references alias, one of them mutable |
+
+`unsafe` stays in the smallest module that can uphold its invariant, behind a safe API, with `unsafe_op_in_unsafe_fn` enabled. Run it under Miri; fuzz a parser that reads untrusted input before shipping it.
+
+### Crates and the workspace
+
+- Ranges, never `*` and never a needless `"="`. Commit `Cargo.lock` for a binary, leave it out for a published library.
+- Audit before adding: `cargo tree --duplicates`, `cargo deny check`, `cargo udeps`, `cargo audit`. A dependency without a version, a licence and a reason is a decision nobody made.
+- Features are additive and bare-named (`std`, `serde`, `test-util`): never gate a struct field or a trait method; put fakes behind `test-util`.
+- A workspace is what the manifest already says: `[workspace]` with members under `crates/<name>/`, and a `lints/` member when the project ships its own clippy config. A new crate is a member, not a second `target/`.
+- State the MSRV and the edition; do not inherit either by accident. A new crate takes the latest stable edition.
+- `target/` is build output: never committed, never copied, never read in place of a result (`workspace.md` § The tree).
+
+### Tests
+
+- Unit tests in `#[cfg(test)] mod tests { use super::*; }` for private internals; integration tests in `tests/` for anything reachable through the public API — prefer `tests/` when either would do.
+- Doc examples are tests: a `///` block that does not compile fails the build, so write the one a reader will copy.
+- Pin current behaviour with a test before changing a module that has none.
+- Assert properties — a round trip, monotonicity, idempotence — not implementation shape. A test that changes when a private helper is renamed guards nothing.
+- A failing test comes before the fix; a fix without one is a symptom waiting for its second report (§ Debug).
 ## React
 
 **When:** writing, reviewing or refactoring React or Next.js for performance. Ordered by impact — waterfalls and bundle size beat micro-optimisations every time.
@@ -105,4 +176,4 @@ Four rules that hold in every phase: **condition-based waiting** — never sleep
 
 **Prune tests that guard nothing.** Keep a test only if it changes when the intended behaviour changes, and fails when that behaviour regresses; if another test already guards the same behaviour, delete the copy. Delete tests that depend on **the past** — asserting that removed code stays gone; restoring it would be a decision, not a regression. **The shape** — file layout, internal names, call order, private helpers; they fail on refactors that change nothing observable. **The framework** — that the ORM maps, the router routes, the library works. **Trivia** — getters, constants, config echoes, constructors. A test that guards no behaviour is not free: it costs runtime, and it teaches the next person to edit assertions until the build turns green.
 
-<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests -->
+<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests; morganlinton/BeautifulRust (MIT) — rust-best-practices § 2, § 8, § 11, § 13; actionbook/rust-skills (MIT) — unsafe-checker rules, m01–m15 -->
