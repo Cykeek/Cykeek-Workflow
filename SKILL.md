@@ -136,6 +136,7 @@ Three rules. The goal names the problem, not the screen — "contractors cannot 
 | dashboard or app class | density modes, table and chart rules, the chart section of `design.md` |
 | `class: non-visual` | drop every visual row; keep craft and release; write `DESIGN.md` only if UI is planned |
 | RN/Expo | drop web-only rows; motion follows platform timing, not the web ladder |
+| native window (GPUI) | keep density, elevation and type; tokens resolve through `references/gpui.md` § Tokens; drop the web viewport ladder |
 
 A marketing prototype must end up materially shorter than a production dashboard. If it does not, tailoring failed. Tailoring decides which rows survive; it never rewrites a row.
 
@@ -198,7 +199,7 @@ These are why a 52-skill setup can be worse than none. Encode them in the genera
 
 ## The references
 
-Fourteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
+Fifteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
 
 | File | Read it for |
 | --- | --- |
@@ -209,6 +210,7 @@ Fourteen files ship beside this one, each a hub that opens with an index: read t
 | `references/motion-stack.md` | GSAP mechanics, ScrollTrigger, and a scroll-driven page — the score, the shapes, the devices, the timeline, the diagnosis |
 | `references/graphics.md` | WebGL and shaders, SVG and Lottie, glass, ASCII, page transitions |
 | `references/code.md` | the code gate, the ladder, the moments, changing code, debugging, Rust builds, React, release |
+| `references/gpui.md` | the native design system — the mental model, tokens with a mechanism each, components and states, focus and keys, lists, frames, tests, the twelve GPUI traps |
 | `references/review.md` | reviewing a change, a design review against the thirteen criteria, auditing a repo, the `shortcut:` ledger |
 | `references/security.md` | a security audit or question — the gate, the verdicts, the coverage ledger, the classes by surface |
 | `references/agents.md` | splitting across agents, the research card, git — the gate, the message, the attribution scrub |
@@ -268,6 +270,8 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | React diagnostics before commit | `references/code.md` § React | `react-doctor` | prototype delivery |
 | Production failure handling, or tests that guard nothing | `references/code.md` § Release | `release-it`, `prune-tests` | prototype delivery |
 | A Rust crate, binary, workspace, or a build failure — borrowck, lifetime, trait bound, `E0xxx` | `references/code.md` § Rust, and § Debug for the cause | `clean-code` | an API recalled from memory, a fix before the cause is named |
+| A GPUI window, view, component or token — a native Rust screen | `references/gpui.md` § The gate, then § Tokens or § The component | `gpui-test` | a web mental model ported to native, or a raw px |
+| A GPUI app's structure, focus, keys, lists, frame pacing or tests | `references/gpui.md` § The tree, § Interaction, § Frames, § Testing | `gpui-test`, `gpui-bench` | a retained-state construction inside `render`, or an unvirtualized list |
 | Review a diff, a commit or a PR | `references/review.md` § A change | `ponytail-review` | a finding with no concrete case |
 | Answering a code review | `references/review.md` § Receiving | — | agreeing before checking the code |
 | Audit a whole codebase, or find what to delete | `references/review.md` § A repo | `ponytail-audit` | file-by-file reading with no ranking |
@@ -275,8 +279,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | A security audit, pen test, "find vulnerabilities", or report files requested | `references/security.md` § Gate, then § Phases; classes from § Classes | — | a finding with no principal, control or crossed boundary |
 | A security question, a triage, or a change to auth, sessions, permissions, uploads, payments or secrets | `references/security.md` § Verdicts, then § Classes | — | a severity on an unproven claim, or probing a live system |
 | An Android app or module — `settings.gradle`, `AndroidManifest.xml`, `gradlew` present, or the user asks for one | `references/platform.md` § Android | — | Android advice in a web project, or an API recalled from memory |
-| shadcn components, or choosing a UI library | `references/platform.md` § Libraries | `shadcn`, `pick-ui-library` | loading both |
-| Project uses `@ui-sdk/*`, or toasts | `references/platform.md` § Libraries | `ui-sdk`, `ask-sonner` | — |
+| shadcn components, a UI library to choose, `@ui-sdk/*` or toasts | `references/platform.md` § Libraries | `shadcn`, `pick-ui-library`, `ui-sdk`, `ask-sonner` | loading both |
 | Figma to code | `references/platform.md` § Figma | `figma-design-to-code` | `figma-use` |
 | Write into Figma | outside this skill's scope — say so | `figma-use` | `figma-design-to-code` |
 | Work that splits across agents | `references/agents.md` § Contract, after the domain row | subagent tools, if present | two workers writing one file |
@@ -464,14 +467,11 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | `references/process.md` | every task | 300 lines |
 | `references/design.md` | when its routing row names it | 300 lines |
 | `references/code.md` | when its routing row names it | 260 lines |
-| `references/motion.md` | when its routing row names it | 300 lines |
-| `references/motion-stack.md` | when its routing row names it | 230 lines |
-| `references/graphics.md` | when its routing row names it | 190 lines |
-| `references/review.md` | when its routing row names it | 120 lines |
-| `references/security.md` | when its routing row names it | 260 lines |
+| `references/motion.md`, `references/motion-stack.md`, `references/graphics.md` | when their routing row names them | 300, 230 and 190 lines |
+| `references/review.md`, `references/security.md` | when their routing row names them | 120 and 260 lines |
 | `references/agents.md` | when its routing row names it | 300 lines |
-| `references/platform.md` | when its routing row names it | 200 lines |
-| `references/domain.md` | when its routing row names it | 60 lines |
+| `references/platform.md`, `references/domain.md` | when their routing row names them | 200 and 60 lines |
+| `references/gpui.md` | when its routing row names it | 300 lines |
 | `references/ui-traps.md` | when a review or spec cites a trap | 140 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
 | installed skills | only when the reference hands off | at most one at once |

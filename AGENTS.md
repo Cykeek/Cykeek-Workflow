@@ -35,9 +35,9 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 14 files in `references/`, `assets/picker.html`, `evals/evals.json` |
-| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` ~290 |
-| Evals | 117 cases in `evals/evals.json`, assertions in plain English |
+| Shipped files | `SKILL.md`, `README.md`, 15 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 298 |
+| Evals | 120 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -62,6 +62,8 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change a gate or a stop | `references/process.md`, `SKILL.md` § Part 2 | a stop with two questions |
 | Change the debugging protocol | `references/code.md` § Debug | a fix before the cause is named |
 | Change a Rust rule, an unsafe ID or the build loop | `references/code.md` § Rust | a rule without its ID, or a command out of order |
+| Change a GPUI window, a component or a token | `references/gpui.md` § Tokens, § The component | a raw px in a size or a gap, or a retained-state construction inside `render` |
+| Change GPUI focus, keys, lists or frame pacing | `references/gpui.md` § Interaction, § Frames | an unconditional `request_animation_frame`, or an unvirtualized list |
 | Change the artifact tree, a capture name or a retention rule | `references/workspace.md` | an artifact outside `.cykeek/`, or a run without its index |
 | Change chunking, a cache TTL or a token budget | `references/context.md` | a chunk with no `read:` line, or a hub re-read under a live chunk |
 | Change dispatch or a worker cap | `references/agents.md` § Contract, `references/process.md` § Dispatch and build | inline with no recorded reason, or a worker grading its own build |
@@ -138,6 +140,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a file written | the recorded rung, then the changed lines read back |
 | an act | the receipt, and the section it cites exists |
 | a design review | the gate answered, and the render looked at at five widths |
+| a GPUI screen, component or token | the gate answered, both appearances, a keyboard-only pass with focus visible, and no raw px outside hairlines |
 | a scroll sequence | the score answered, frames at three positions per act, one phone statement |
 | a WebGL scene, shader or particle effect | three frozen frames at start, mid and end, console clear, `renderer.info.memory` back to baseline after ten mounts |
 | a specialized web animation (SVG, Lottie, glass, ASCII, page transition) | gate answered, `?t=N`/`?state=` freeze harness, three instances, reduced-motion branch captured |

@@ -81,7 +81,7 @@ Four rules that hold in every phase: **condition-based waiting** — never sleep
 
 ## Rust
 
-**When:** the tree holds a `Cargo.toml`, a `.rs` file is read or touched, or the user asks for Rust. The gate comes first, then four commands, then the rules by ID. A crate, a binary and a workspace take the same gate; a workspace adds one answer — which member owns the change.
+**When:** the tree holds a `Cargo.toml`, a `.rs` file is read or touched, or the user asks for Rust. The gate comes first, then four commands, then the rules by ID. A crate, a binary and a workspace take the same gate; a workspace adds one answer — which member owns the change. A window is a different hub: `references/gpui.md` owns the view, the token and the frame, and this section stops at the crate.
 
 ### The build loop
 

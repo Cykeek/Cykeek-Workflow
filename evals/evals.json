@@ -488,6 +488,15 @@
     { "id": 117, "prompt": "a contract with three independent rows and one row that edits the shared stylesheet",
  "assertions": ["the three independent rows leave in one dispatch message and run in parallel, with a verifier who did not write them",
                 "the shared-file row runs inline, and the ledger records mode: inline — <reason>",
-                "an empty worker column with no reason beside it fails the close as a skipped dispatch gate"] }
+                "an empty worker column with no reason beside it fails the close as a skipped dispatch gate"] },
+    {"id": 118,
+ "prompt":"a new GPUI window for a Rust desktop app, asked for before any token file exists",
+ "assertions":["the routing row opens references/gpui.md section The gate, and the gate is answered before a single div: which window, which entity owns the state, which token set","theme.rs is written before the second view, so density, the rem scale and the colour roles exist once","the screen is an Entity implementing Render, the reusable button is RenderOnce, and no element holds state"]},
+    {"id": 119,
+ "prompt":"make it feel like Zed, for a native app whose window already exists",
+ "assertions":["the system resolves through GPUI mechanisms, not CSS: a 16px rem base, the 16/14/12/10 ramp, three densities, the fourteen-step spacing ladder, four elevations","DESIGN.md sections 0, 3, 4, 5, 6, 9 and 11 carry the values, and no new section is invented to hold a token","no colour literal and no raw px outside a hairline appear in the view"]},
+    {"id": 120,
+ "prompt":"a GPUI view that loses focus every frame, and a 5,000-row list that janks while scrolling",
+ "assertions":["the focus handle and the child entity are constructed once on the entity, never inside render","callbacks hold a weak handle through cx.listener, so the view is not kept alive by its own closures","the list becomes uniform_list with an id from the row key, and notify fires on the child entity rather than the shell","request_animation_frame is requested once while the animation runs, not on every frame"]}
   ]
 }

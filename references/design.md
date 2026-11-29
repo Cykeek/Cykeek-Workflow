@@ -201,6 +201,8 @@ The project's tokens are the source — this section owns that rule (§ Style de
 
 **Tolerances.** Colour merges inside delta E OKLCh 2 and spacing merges inside 2px are decisions. Border width, weight and easing have no tolerance — those are gates.
 
+**On a native window.** The same roles resolve through GPUI mechanisms — density, the 16px rem base, the text ramp, the spacing ladder, four elevations — at `references/gpui.md` § Tokens. The card, the states and the review are unchanged; only the mechanism is different.
+
 ## One change
 
 One change lands at its layer and sweeps every consumer in the same change: a token rename moves every surface that uses it, and a primitive's contract bug is fixed in the primitive with every caller found — patching one caller leaves the rest broken. "Legacy did it too" never keeps a data bug; a behaviour fix is announced, never a quiet change.
