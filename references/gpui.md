@@ -70,7 +70,7 @@ The design system, with a mechanism for every role. This is the section that mak
 | Appearance | one pair, tested together | light and dark from the same roles; a colour literal is a bug in both |
 | Hairline | the only `px` | a 1px border or divider, because 1px is a device fact, not a token |
 
-Two rules keep it a system. **A value that appears twice is a token; a token that appears once is a constant with a comment.** And **a role that needs a new step is a role that was not designed yet** — add the role, not a thirteenth colour.
+Two rules keep it a system. **A value that appears twice is a token; a value that appears once is a constant, named for what it is.** And **a role that needs a new step is a role that was not designed yet** — add the role, not a thirteenth colour.
 
 Zed's `ui` crate is the reference implementation and not a dependency: the name `ui` on crates.io is an empty crate. Copy the shape into `theme.rs` — a `Density` enum, a text ramp, a spacing ladder that resolves through density, four elevations, colour roles — and keep the names, because they are what a later reader searches for.
 

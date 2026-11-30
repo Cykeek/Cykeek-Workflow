@@ -1,6 +1,6 @@
 # Code
 
-**Index** — Gate · Moments · Ladder · Changing code · Debug · Rust · React · Release. Read the sections the routing row names, not the file.
+**Index** — Gate · Comments · Moments · Ladder · Changing code · Debug · Rust · React · Release. Read the sections the routing row names, not the file.
 
 ## Gate
 
@@ -16,9 +16,19 @@ Five answers, one line each, before the first line of code. A one-line fix gets 
 
 An answer you cannot fill means the design is not ready, and the move is to read the code, not to write it. The gate is also the receipt's body (`process.md` § Receipt): the same five answers, cited, before any write. Business logic and data flows live in `domain.md`, behind a gate that keeps them shut on a landing page.
 
+## Comments
+
+**Zero.** A source file is code and blank lines. The sentence you were about to write is the name of a function that does not exist yet: extract it, rename the symbol, or delete the code the comment apologises for.
+
+- Counted as a comment: `//`, `/* */`, `#`, `<!-- -->`, a doc comment, a banner, `TODO`, `FIXME`, `NOTE`, `HACK`, a commented-out line or block, a changelog at the top of a file, an author or ticket note.
+- Commented-out code is deleted. Git keeps the history; the file keeps nothing.
+- A deferral goes where the next session reads it: a `TODO` is a row in `.cykeek/verify/<task>.md`, a shortcut is `shortcut: <limit>, <when to upgrade>` in the same ledger, a reason is one line of the reply. The review reads the ledger, never the tree for markers.
+- Four exceptions, each one a thing a tool consumes: a licence header the licence text demands; a directive the file cannot work without (`// eslint-disable-next-line`, `# noqa`, `// @ts-expect-error`, `# type: ignore`, the `#!` line); a `// SAFETY:` block above a Rust `unsafe` where the crate enables `undocumented_unsafe_blocks`; a one-line `///` summary on a public Rust item, because `cargo doc` publishes it.
+- The check: the review greps the added lines of the diff for comment syntax in each language touched; one hit that is not on that list is a Must fix, and the fix is a rename or a deletion, not a better comment.
+
 ## Moments
 
-Five moments of writing code, then the untangle goal. **Naming and shape** — *when a name needs a comment, a comment explains the flow, or a reader must scroll to follow one function.* One term per concept, everywhere; a name that reveals mechanism instead of meaning is a defect even when it compiles — rename before deeper work. Write for local reasoning: a reader understands the function without loading the file. A comment earns its place by carrying what the code cannot — rationale, a contract, an invariant, an external constraint; a comment that restates the code changes only when the code does, so it has no reason of its own to exist. When the comment grows to justify an awkward interface, fix the interface. Match the surrounding conventions: consistency beats preference, and surprise is complexity even when short.
+Five moments of writing code, then the untangle goal. **Naming and shape** — *when a name needs a comment, a comment explains the flow, or a reader must scroll to follow one function.* One term per concept, everywhere; a name that reveals mechanism instead of meaning is a defect even when it compiles — rename before deeper work. Write for local reasoning: a reader understands the function without loading the file. A comment is not the tool for a name that is wrong (§ Comments); when the comment grows to justify an awkward interface, fix the interface, not the sentence. Match the surrounding conventions: consistency beats preference, and surprise is complexity even when short.
 
 **Routines** — *when a routine mixes setup, validation, computation and side effects, or one function both answers and mutates.* Small is not the metric; one level of abstraction and a small interface is — a tidy body behind a leaky signature is still shallow. Few, meaningful parameters: a clump of primitives carrying one concept becomes a type, a boolean flag is two functions wearing one name. Guard clauses flatten nesting; name the predicate instead of explaining it in a comment. Separate commands from queries — a hidden side effect in a function that "just returns" is the expensive bug. Keep the happy path readable; assert programmer assumptions and make invalid states unrepresentable rather than defended at every call site. Handle an error once, at the abstraction that can act on it, with its diagnostic context intact; retries, sleeps and swallowed exceptions are requirements the design missed — say which, then fix the design.
 
@@ -28,7 +38,7 @@ Five moments of writing code, then the untangle goal. **Naming and shape** — *
 
 **Judgment** — *when the request sounds like an implementation detail, or the fix would multiply future cost.* Own the outcome: surface the tradeoff and the risk instead of blaming the tool, the framework default or the deadline. Restate the durable need before building the proposed solution. A quick fix that raises future maintenance cost is a bad bargain — leave untouched code alone and touched code better. Automate the repeated, the error-prone and the easily forgotten, and version the script. Measure before optimising. Understand a tool, a generated file or a formal method before relying on it.
 
-**Untangle** (this section) — *when "the codebase is a mess."* A goal, not a task — run it to the end. 1 **Ask** what else is in scope besides structure — comments that restate code, tests that guard nothing — and do only what was chosen. 2 **List every problem, change nothing.** For each piece ask: should these change together? There are three failures. A **hidden link**: a copy, a global set by another module, a call order callers must know. A **needless link**: a caller reaching into internals, stable code importing volatile code, a shallow module. **Surplus**: a wrapper that only forwards, config for something that never varies, dead code. Add every **special case** — an `if` for one value, a parameter for one caller, a swallowed exception, a retry or sleep, a disabled test. 3 **Redesign from first principles**, as if today's requirements were known from the start; look for the one fix behind several problems — it rarely resembles them. 4 **Fix the list.** A structural fix removes special cases on the way. Do not go bug-hunting separately. 5 **Re-check with subagents** until nothing worth fixing is left. Keep a decision log — problems first, each fix placed above the problems it solves — because compaction loses reasons, not code. Script a skeleton with the bodies removed and a dependency graph, so the whole system fits in one view. Done means: the fewest special cases remain, a typical change lands in one place, nothing imports something more volatile than itself, and intended behaviour is unchanged.
+**Untangle** (this section) — *when "the codebase is a mess."* A goal, not a task — run it to the end. 1 **Ask** what else is in scope besides structure — commented-out code, tests that guard nothing — and do only what was chosen. 2 **List every problem, change nothing.** For each piece ask: should these change together? There are three failures. A **hidden link**: a copy, a global set by another module, a call order callers must know. A **needless link**: a caller reaching into internals, stable code importing volatile code, a shallow module. **Surplus**: a wrapper that only forwards, config for something that never varies, dead code. Add every **special case** — an `if` for one value, a parameter for one caller, a swallowed exception, a retry or sleep, a disabled test. 3 **Redesign from first principles**, as if today's requirements were known from the start; look for the one fix behind several problems — it rarely resembles them. 4 **Fix the list.** A structural fix removes special cases on the way. Do not go bug-hunting separately. 5 **Re-check with subagents** until nothing worth fixing is left. Keep a decision log — problems first, each fix placed above the problems it solves — because compaction loses reasons, not code. Script a skeleton with the bodies removed and a dependency graph, so the whole system fits in one view. Done means: the fewest special cases remain, a typical change lands in one place, nothing imports something more volatile than itself, and intended behaviour is unchanged.
 
 ## Ladder
 
@@ -48,7 +58,7 @@ Scope is every place the change must reach — callers, tests, fixtures, config,
 - Moved or merged code keeps its validation and error handling. Between two options of equal size, take the one that is correct on the edges.
 - Bug fix: fix the root cause once in the shared code — the caller scan and the workaround deletion live in § Debug.
 - Logic with a branch, a loop, a parser, money or security gets its check written first, watched failing, then the smallest code that passes; code written before its test is deleted. Trivial changes need none.
-- A shortcut with a known limit is marked `shortcut: <the limit>, <when to upgrade>`, so "later" has a trigger.
+- A shortcut with a known limit is a `shortcut: <the limit>, <when to upgrade>` row in the run's ledger, never a comment, so "later" has a trigger the next session can grep.
 
 Never cut to be lazy: validation at trust boundaries (assert programmer assumptions there), error handling that prevents data loss, security, accessibility, what the hardware needs calibrated, anything the user asked for.
 
@@ -104,7 +114,7 @@ Libraries run all four. A binary or an app runs three and adds a run: the comman
 - `#[allow]` belongs to generated code and macro output, never to hand-written code.
 - Never `#![deny(warnings)]` in source: the next toolchain adds a warning and the build breaks. Warnings-as-errors live in CI as `-- -D warnings`.
 - Configure lints once, in `Cargo.toml` `[lints]` or `[workspace.lints]` — not as attributes scattered per crate.
-- `expect` needs `rust-version = "1.81"` or later. Below it, `allow` with the reason in a comment is the honest form.
+- `expect` needs `rust-version = "1.81"` or later. Below it, upgrade the toolchain; an `allow` with no reason is how a lint stops running.
 
 ### The API, one line each
 
@@ -125,7 +135,7 @@ Every `unsafe` block is one of three things: an abstraction safe code cannot exp
 | --- | --- |
 | `rust/unsafe-safety-09` | the block carries `// SAFETY:` naming the invariant that holds |
 | `rust/unsafe-safety-10` | an `unsafe fn` carries `# Safety` listing what the caller must uphold |
-| `rust/unsafe-safety-05` | a `Send`/`Sync` impl has an argument, and it is in the comment |
+| `rust/unsafe-safety-05` | a `Send`/`Sync` impl has an argument, and it is in the `// SAFETY:` block |
 | `rust/unsafe-ptr-03` | `PhantomData` matches what the type owns and how it drops |
 | `rust/unsafe-mem-01` | `repr` is stated on anything crossing a boundary |
 | `rust/unsafe-mem-06` | `MaybeUninit` is initialised before it is read, and dropped once |

@@ -26,11 +26,13 @@ Five targets, one protocol. A change → § A change. A render → § Design rev
 | Speed | a real slowdown is a problem; work repeated in a hot loop is a suggestion, and some software counts every millisecond |
 | Lean | code that should not exist: dead code, a speculative option, a helper the repo already has, a dependency for a few lines, an abstraction with one implementation, near-copies that must change together, one function doing unrelated jobs |
 
+**The zero-comment pass.** Grep the added lines for comment syntax in each language touched (`code.md` § Comments). A hit outside the four machine-read kinds is a Must fix, and the fix is a rename or a deletion.
+
 **3. Before it is a finding.**
 
 - It needs a concrete case: this input, that situation, this wrong result. No case, no finding.
 - Re-read and confirm: the caller exists, the value can be empty, the code is really unused.
-- A `shortcut:` comment that names its limit is a decision, not a finding, unless the load already crosses it.
+- A `shortcut:` row in the ledger that names its limit is a decision, not a finding, unless the load already crosses it.
 - The smallest fix that works, preferring one that deletes. No style taste, no "consider", no vague worry.
 
 **4. The report.** Short sentences, everyday words, a technical term explained once — the reader may never have seen this code. Open with `What this change does:` in two or three sentences. Then the findings in **Must fix** (bug, security, data loss, breaks at the expected load), **Should fix** (risky code without a test, real slowness, duplication, mixed jobs, code that should not exist) and **Nice to have** (small speed-ups, shorter forms), skipping an empty group and numbering across all of them so the user can say "fix 2 and 5".
@@ -83,10 +85,12 @@ Same six lenses, same four-part finding, same evidence rule. Ranked most importa
 
 ## The ledger
 
-Grep the tree for deferred shortcuts, skipping `.git` and what `.gitignore` covers:
+Shortcuts live in the ledger, never in the source: `.cykeek/verify/<task>.md`, one row per file and principle — `<file>, <what was simplified>. ceiling: <the limit>. upgrade: <the trigger to revisit>`. A row naming no trigger gets a `no-trigger` tag; those are the ones that rot silently. End with `<N> shortcuts, <M> with no trigger.`; clean: `No shortcut debt. Clean ledger.` Write it to a file only when asked.
+
+A marker still sitting in code is debt someone else left, and grepping finds it — skipping `.git` and what `.gitignore` covers:
 
 `git grep --no-index --exclude-standard -nE '(#|//|/[*]) ?(shortcut|ponytail):'`
 
-One row per marker, grouped by file: `<file>:<line>, <what was simplified>. ceiling: <the limit named>. upgrade: <the trigger to revisit>`. The convention is `shortcut: <the limit>, <when to upgrade>`, so both come from the comment; a user may name their own marker word, and then grep that. A marker naming no trigger gets a `no-trigger` tag — those are the ones that rot silently. End with `<N> markers, <M> with no trigger.`; clean: `No shortcut debt. Clean ledger.` Write it to a file only when asked.
+Each hit is a finding: the limit moves into the ledger and the comment is deleted. A user may name their own marker word, and then grep that.
 
 <!-- source: review.md + design.md's former Review section — DietrichGebert/ponytail (MIT): SKILL.md, AGENTS.md, skills/ponytail-review, ponytail-audit, ponytail-debt; frontend-design, design-taste-frontend, unslop-ui, web-design-guidelines, checklist-design, emil-design-eng, apple-design; the severity ladder and thirteen criteria — design.how (MIT, Arlan Marat): ui-review -->

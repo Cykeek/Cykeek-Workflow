@@ -37,7 +37,7 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 16 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 303 |
-| Evals | 125 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 126 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -85,6 +85,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the Windows hub | `references/windows.md`, `SKILL.md` routing row | a WinUI or WinRT claim from memory, or a packaged and an unpackaged path in one workflow |
 | Change the Windows debug or triage route | `references/windows.md` § Debugging | a fix before the dump's kind, symbols and build are named |
 | Change the lean ladder or the review report | `references/code.md` § Ladder, `references/review.md` | a finding with no concrete case |
+| Change the comment rule, or where a shortcut is recorded | `references/code.md` § Comments, `references/review.md` § The ledger | a comment where a name belongs, or a marker left in the source |
 | Commit, amend or push | `references/agents.md` § Git | a commit nobody asked for, a push nobody asked for |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
 
@@ -153,6 +154,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a chunk | ≤15 lines, one `read:` line, one `reuse:` line, no hub copied into it |
 | a dispatch | the ledger's `mode:` line and its worker column agree; empty with no reason is a FAIL |
 | picker still works | open it, capture at 390 and 1440, check the three variants and the keys |
+| no comments in a diff | the review greps the added lines for comment syntax in each language touched | zero outside the four machine-read kinds |
 | a commit | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
