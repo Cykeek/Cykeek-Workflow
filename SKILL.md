@@ -136,7 +136,7 @@ Three rules. The goal names the problem, not the screen — "contractors cannot 
 | dashboard or app class | density modes, table and chart rules, the chart section of `design.md` |
 | `class: non-visual` | drop every visual row; keep craft and release; write `DESIGN.md` only if UI is planned |
 | RN/Expo | drop web-only rows; motion follows platform timing, not the web ladder |
-| native window (GPUI) | keep density, elevation and type; tokens resolve through `references/gpui.md` § Tokens; drop the web viewport ladder |
+| native desktop — GPUI or a Windows app | keep density, elevation and type; tokens resolve through `references/gpui.md` § Tokens or `references/windows.md` § Design in XAML; drop the web viewport ladder, keep the Windows DPI and high-contrast checks |
 
 A marketing prototype must end up materially shorter than a production dashboard. If it does not, tailoring failed. Tailoring decides which rows survive; it never rewrites a row.
 
@@ -199,7 +199,7 @@ These are why a 52-skill setup can be worse than none. Encode them in the genera
 
 ## The references
 
-Fifteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
+Sixteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
 
 | File | Read it for |
 | --- | --- |
@@ -217,6 +217,7 @@ Fifteen files ship beside this one, each a hub that opens with an index: read th
 | `references/context.md` | chunks, the index, fork, cache TTL — what a session keeps instead of a transcript |
 | `references/workspace.md` | the `.cykeek/` tree, run directories, artifact names, retention, the clean check |
 | `references/platform.md` | Android, Figma and component libraries |
+| `references/windows.md` | a Windows app or product — the three-answer gate, the toolchain audit, packaging and identity, signing, XAML mechanics and landmines, launch verification, the WinDbg ladder and the ten triage rows |
 | `references/domain.md` | domain modelling and data systems |
 
 ## The routing table
@@ -279,6 +280,8 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | A security audit, pen test, "find vulnerabilities", or report files requested | `references/security.md` § Gate, then § Phases; classes from § Classes | — | a finding with no principal, control or crossed boundary |
 | A security question, a triage, or a change to auth, sessions, permissions, uploads, payments or secrets | `references/security.md` § Verdicts, then § Classes | — | a severity on an unproven claim, or probing a live system |
 | An Android app or module — `settings.gradle`, `AndroidManifest.xml`, `gradlew` present, or the user asks for one | `references/platform.md` § Android | — | Android advice in a web project, or an API recalled from memory |
+| A Windows app, installer, MSIX, package identity, Store submission, or a framework's Windows packaging — `Package.appxmanifest`, `winapp.yaml` or `net*-windows` present, or the user asks for one | `references/windows.md` § The gate, then § Packaging and identity or § Signing | `winui-app`, `winapp-package`, `winapp-signing`, `winapp-identity` | a WinUI or WinRT claim from memory, or the packaged and unpacked paths mixed in one workflow |
+| A Windows crash, hang, bugcheck or dump | `references/windows.md` § Debugging | `windbg-diagnostic-method`, `windbg-*-triage` | a fix before the dump's kind, symbols and build are named |
 | shadcn components, a UI library to choose, `@ui-sdk/*` or toasts | `references/platform.md` § Libraries | `shadcn`, `pick-ui-library`, `ui-sdk`, `ask-sonner` | loading both |
 | Figma to code | `references/platform.md` § Figma | `figma-design-to-code` | `figma-use` |
 | Write into Figma | outside this skill's scope — say so | `figma-use` | `figma-design-to-code` |
@@ -301,7 +304,7 @@ A build that compiles and a suite that passes prove the code runs. They prove no
 | V2 | `/pricing` | 390 | tiers stack, no horizontal scroll | FAIL |
 | V3 | hero CTA hover | 1440 | hover fill, press feedback, no layout shift | UNVERIFIED |
 
-On Android the viewport column is the window class and its size, and the render path is an emulator, a device or Robolectric — `platform.md` § Android.
+On Android the viewport column is the window class and its size, and the render path is an emulator, a device or Robolectric — `platform.md` § Android. On Windows it is the DPI scale and the theme, and the render path is the installed package — `windows.md` § Launch verification and testing.
 
 Three states and no others: PASS, FAIL with the measured delta, UNVERIFIED with the missing capability. A suite holding a single FAIL or a single UNVERIFIED is a failing suite. There is no mostly done.
 
@@ -460,19 +463,16 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | design card, top of `DESIGN.md` | before any visual act | 12 lines + version |
 | scroll score, `references/motion-stack.md` § The scroll score | before the first scroll act | 5 answers |
 | fidelity gate, `references/motion.md` § Clone | before cloning a shared reference | 3 answers, a spec row per property |
-| android gate, `references/platform.md` § Android | before any Android act | 3 answers |
+| platform gate, `references/platform.md` § Android, `references/windows.md` § The gate | before any Android or Windows act | 3 answers |
 | security gate, `references/security.md` § Gate | before an audit or a trust-boundary claim | 5 answers, one ledger unit per surface |
 | show block, `references/process.md` § Stops | at every stop | 5 lines, one question |
 | git gate, `references/agents.md` § Git | before any git write | 5 answers |
-| `references/process.md` | every task | 300 lines |
-| `references/design.md` | when its routing row names it | 300 lines |
-| `references/code.md` | when its routing row names it | 260 lines |
+| `references/process.md`, `references/design.md` | every task, or when its routing row names it | 300 lines each |
+| `references/code.md`, `references/gpui.md` | when their routing row names them | 260 and 300 lines |
 | `references/motion.md`, `references/motion-stack.md`, `references/graphics.md` | when their routing row names them | 300, 230 and 190 lines |
-| `references/review.md`, `references/security.md` | when their routing row names them | 120 and 260 lines |
+| `references/review.md`, `references/security.md`, `references/ui-traps.md` | when their routing row names them, or a review cites a trap | 120, 260 and 140 lines |
 | `references/agents.md` | when its routing row names it | 300 lines |
-| `references/platform.md`, `references/domain.md` | when their routing row names them | 200 and 60 lines |
-| `references/gpui.md` | when its routing row names it | 300 lines |
-| `references/ui-traps.md` | when a review or spec cites a trap | 140 lines |
+| `references/platform.md`, `references/domain.md`, `references/windows.md` | when their routing row names them | 200, 60 and 300 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
 | installed skills | only when the reference hands off | at most one at once |
 

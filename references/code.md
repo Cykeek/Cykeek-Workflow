@@ -77,6 +77,8 @@ Every reply ends with one or two lines: what you skipped or did not check, and t
 
 **When no cause is found.** After the budget — three rounds — stop. Report what was ruled out, what remains untested, and the one observation that would decide it, then ask. Do not harden the symptom, do not add a retry to silence it, and do not ship a guess wrapped in a confident sentence.
 
+**On Windows.** A crash, hang or bugcheck is a dump problem before it is a code problem: `windows.md` § Debugging holds the ladder, the normalization and the ten triage rows, and a mechanism named before the dump's kind, symbols and build are known is the guess this section refuses.
+
 Four rules that hold in every phase: **condition-based waiting** — never sleep and hope: wait for the condition, with a timeout that names what never arrived. **Defence in depth is not a fix** — a guard at the boundary is worth adding beside the cause fix, never instead of it. **Trace, do not guess** — one log line at the boundary beats three hypotheses, and it comes back out before the commit. **Symptoms name the phase** — a crash is usually Locate work; a wrong number is usually Explain work; match the phase to the symptom before spending a round.
 
 ## Rust

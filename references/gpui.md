@@ -50,6 +50,7 @@ tests/             #[gpui::test] beside the module it tests
 
 - One screen per file, `src/views/`, named for what the user calls it.
 - `src/components/` holds no `Entity` field and no `subscribe`. A component that needs either is a view; move it.
+- Shipping it on Windows: the packaging, identity and signing path is `windows.md` § Packaging and identity. The UI rules here do not change.
 - `theme.rs` before the third view. Tokens invented per-file become four greys that almost match.
 - `src/<name>.rs` as the lib root, never `mod.rs` — the Zed house rule, and the one that survives a rename.
 - Actions live in one file with their bindings, so the keyboard map is readable in one place and testable without a window.

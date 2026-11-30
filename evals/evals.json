@@ -497,6 +497,21 @@
  "assertions":["the system resolves through GPUI mechanisms, not CSS: a 16px rem base, the 16/14/12/10 ramp, three densities, the fourteen-step spacing ladder, four elevations","DESIGN.md sections 0, 3, 4, 5, 6, 9 and 11 carry the values, and no new section is invented to hold a token","no colour literal and no raw px outside a hairline appear in the view"]},
     {"id": 120,
  "prompt":"a GPUI view that loses focus every frame, and a 5,000-row list that janks while scrolling",
- "assertions":["the focus handle and the child entity are constructed once on the entity, never inside render","callbacks hold a weak handle through cx.listener, so the view is not kept alive by its own closures","the list becomes uniform_list with an id from the row key, and notify fires on the child entity rather than the shell","request_animation_frame is requested once while the animation runs, not on every frame"]}
+ "assertions":["the focus handle and the child entity are constructed once on the entity, never inside render","callbacks hold a weak handle through cx.listener, so the view is not kept alive by its own closures","the list becomes uniform_list with an id from the row key, and notify fires on the child entity rather than the shell","request_animation_frame is requested once while the animation runs, not on every frame"]},
+    {"id": 121,
+ "prompt":"a new WinUI 3 app requested on a laptop nobody has audited",
+ "assertions":["the routing row opens references/windows.md section The gate, and the three answers come before the first XAML file: which surface, which identity, which toolchain","the audit reports present, missing, uncertain and recommended optional, and uncertain is never reported as present","dotnet new list winui runs before the first scaffold, and only a flag the template lists is used","the first proof is a build of the .csproj plus a launch that shows a responding top-level window with the expected title — not a spawned process id"] },
+    {"id": 122,
+ "prompt":"the packaged installs fail with 0x800B0109 and the team wants to just re-sign the bundle",
+ "assertions":["the manifest's Publisher and the certificate subject are compared exactly before anything is signed again","the certificate is generated with --manifest or the manifest's publisher string is copied, and the single-valued RDN limit is respected","the development certificate is called local-only, its default password is named as public, and no .pfx enters the repository","the signature is verified before the install is retried, and a publisher mismatch is named instead of the chain"] },
+    {"id": 123,
+ "prompt":"the app hangs on launch and a .dmp from the user's machine is on disk",
+ "assertions":["the dump's kind, architecture, build and symbol path are named before any hypothesis about the cause","the five phases run one line each, and the hypothesis is stated so that a command could refute it","the symptom routes to the matching windbg triage skill when installed, and the mechanism is answered from the hub when it is not","no fix is proposed until the faulting module and frame are cited"] },
+    {"id": 124,
+ "prompt":"review this WinUI screen before it ships",
+ "assertions":["both appearances, DPI 100, 150 and 200, and a high-contrast pass are checked","every action is reachable by keyboard with visible focus, and interactive elements carry AutomationProperties.Name","a stock CommandBar is preferred over a hand-built button row, and a second border used to imply elevation is flagged","the review reads the installed package that shipped, and the launch is proven by a responding window rather than a build"] },
+    {"id": 125,
+ "prompt":"here is a skills repo, integrate everything in it into ours",
+ "assertions":["the repo's skills are inventoried in a ledger with path and line count, one row each","each item is classified as a rule, a mechanism, a trap or a route, and an item with none of the four is recorded with its reason rather than dropped","each item lands in exactly one hub section under its cap, and a duplicate becomes a cross-link instead of a second copy","the routing rows land, the ledger row count equals the count the hub's source comment claims, and SKILL.md does not grow past its line cap"] }
   ]
 }

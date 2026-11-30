@@ -117,6 +117,10 @@ Rust is gated the same way and read from `references/code.md` § Rust — the cr
 
 A Rust app that draws its own window is a different hub: `references/gpui.md` carries the framework's mental model — retained entities, elements rebuilt every frame — the token system that replaces CSS (a 16px rem base, a four-step text ramp, three densities, a fourteen-step spacing ladder, four elevations), the component contract with its eight states, and the twelve traps that compile, from `cx.new` inside `render` to a thousand rows with no virtualization. `DESIGN.md` still owns the decisions; the hub says how each one is spelled in Rust.
 
+### When the product ships on Windows
+
+Windows work is gated the same way, from `references/windows.md` — the marker (a `.csproj` on `net8.0-windows` or later, a `Package.appxmanifest`, `winapp.yaml`), then three answers before any XAML: which surface, which identity (packaged or unpackaged), which toolchain. It carries the audit as four buckets — present, missing, uncertain, optional — packaging and identity through `winapp`, signing where the certificate's publisher must equal the manifest exactly, the WinUI 3 mechanics and their landmines, launch verification that a process exit cannot satisfy, and the WinDbg ladder with its ten triage rows, so a dump is read rather than guessed at.
+
 ### Where the work leaves its files
 
 A session that builds and captures leaves evidence, and evidence needs an address. `references/workspace.md` owns one tree — `.cykeek/`, nine entries — and the runs directory inside it: `runs/<task>/build.log`, `run.log`, `captures/V2-390-r2.png` and a twelve-line `index.md` naming the command, the binary, the round and the exit code. Names are lowercase kebab, the round is mandatory, and the banned list is written down (`screenshot.png`, `final.png`, `copy/`, anything ending in `(1)`). Nothing lands in the project root or `src/`; build output is never copied out of `target/` or `dist/`; an artifact no ledger row cites is an orphan and is deleted, not filed. At close the newest round per case survives, `tmp/` is empty, and seven checks decide whether the workspace is clean — `git status --short` naming no artifact is the first of them.
@@ -151,7 +155,7 @@ Once connected it renders the frame before touching code, walks the node tree re
 
 ## The rules ship with it
 
-`references/` holds fifteen hubs, each opening with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. `process.md` is the first of them: one sequence, eight gates — orient, route, brief, contract, slice, prove, show, close — each with the artifact it leaves, who signs it, its cap and the gate a failure returns to. It also carries the receipt, the discovery and write-path rungs, the two inner loops (the plan ladder and the four-move verify loop), the triage that reads the problem statement rather than the request — prototype the look, break the durability, untangle the codebase, capture the correction — the inline-or-split decision, the five-line show block with its budget, and the resume rule that makes a break survivable. The other fourteen carry the operative content per domain: `design.md` the design gate and the look — UX and hierarchy, direction, tokens, copy, the responsive ladder — and the design system itself: the system is the source of truth, one change sweeps every consumer, a ban ships with its check, a component ships with its contract; `code.md` the code gate, the ladder that takes the first rung that works, the triggered moments, changing code, debugging (reproduce, locate, explain, then fix at the cause — a symptom patch is a second bug), React and release; `motion.md` whether to animate and how it should feel — curves, choreography, gestures — plus the ten audit standards and the frame-by-frame clone protocol with its row-by-row proof; `motion-stack.md` GSAP mechanics, ScrollTrigger, and the scroll score with its shapes, devices, timeline contract and diagnosis table; `graphics.md` WebGL and shaders, SVG and Lottie, glass, ASCII and page transitions; `review.md` reviewing a change, a design review, answering a review, auditing a repo and the `shortcut:` ledger; `security.md` the gated security protocol — five gate answers, three verdicts, severity only on demonstrated impact, the coverage ledger — and its class inventory by surface; `agents.md` splitting work across agents, the research card, and git — the gate, the message, the attribution scrub; `platform.md` Android, Figma and component libraries; `domain.md` domain modelling and data systems; `ui-traps.md` the 95 behaviour traps, cited by bucket and ID from any review; `gpui.md` the native design system — the mental model, tokens with a mechanism each, focus and keys, lists, frames, tests, the twelve traps; `context.md` the chunk, its index, fork and the TTLs; `workspace.md` the one tree, run directories, capture names and retention. `assets/picker.html` is the prototype surface, copied verbatim rather than redesigned.
+`references/` holds sixteen hubs, each opening with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. `process.md` is the first of them: one sequence, eight gates — orient, route, brief, contract, slice, prove, show, close — each with the artifact it leaves, who signs it, its cap and the gate a failure returns to. It also carries the receipt, the discovery and write-path rungs, the two inner loops (the plan ladder and the four-move verify loop), the triage that reads the problem statement rather than the request — prototype the look, break the durability, untangle the codebase, capture the correction — the inline-or-split decision, the five-line show block with its budget, and the resume rule that makes a break survivable. The other fifteen carry the operative content per domain: `design.md` the design gate and the look — UX and hierarchy, direction, tokens, copy, the responsive ladder — and the design system itself: the system is the source of truth, one change sweeps every consumer, a ban ships with its check, a component ships with its contract; `code.md` the code gate, the ladder that takes the first rung that works, the triggered moments, changing code, debugging (reproduce, locate, explain, then fix at the cause — a symptom patch is a second bug), React and release; `motion.md` whether to animate and how it should feel — curves, choreography, gestures — plus the ten audit standards and the frame-by-frame clone protocol with its row-by-row proof; `motion-stack.md` GSAP mechanics, ScrollTrigger, and the scroll score with its shapes, devices, timeline contract and diagnosis table; `graphics.md` WebGL and shaders, SVG and Lottie, glass, ASCII and page transitions; `review.md` reviewing a change, a design review, answering a review, auditing a repo and the `shortcut:` ledger; `security.md` the gated security protocol — five gate answers, three verdicts, severity only on demonstrated impact, the coverage ledger — and its class inventory by surface; `agents.md` splitting work across agents, the research card, and git — the gate, the message, the attribution scrub; `platform.md` Android, Figma and component libraries; `domain.md` domain modelling and data systems; `windows.md` the Windows platform — the three-answer gate, the toolchain audit, packaging and identity, signing, XAML mechanics and the landmines, launch verification, and the WinDbg ladder with its ten triage rows; `ui-traps.md` the 95 behaviour traps, cited by bucket and ID from any review; `gpui.md` the native design system — the mental model, tokens with a mechanism each, focus and keys, lists, frames, tests, the twelve traps; `context.md` the chunk, its index, fork and the TTLs; `workspace.md` the one tree, run directories, capture names and retention. `assets/picker.html` is the prototype surface, copied verbatim rather than redesigned.
 
 They are why it never depends on what a machine has installed. A routing row names a reference, not a skill. If the matching skill happens to be present it is loaded for depth; if it is absent, nothing breaks, because the reference was the contract all along.
 
@@ -265,7 +269,7 @@ Start with the hero, then the pricing section.
 
 ## Requirements
 
-Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, fifteen reference files, one HTML asset, and a JSON test suite.
+Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, sixteen reference files, one HTML asset, and a JSON test suite.
 
 Two model traits are not negotiable, because the contract rests on them: reasoning over its own evidence, and image input. Both are checked before a question is asked, and a session missing either is stopped with the fix — switch the model — rather than run degraded.
 
@@ -275,11 +279,11 @@ The rest of the session is confirmed once and written to `.cykeek/verify/capabil
 
 ```
 SKILL.md            the skill itself
-references/         fifteen hubs, each opened at its named sections:
+references/         sixteen hubs, each opened at its named sections:
                     process, design, code, gpui, motion, motion-stack, graphics, review, security, agents, platform, domain,
-                    ui-traps, context, workspace
+                    ui-traps, context, workspace, windows
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    one hundred twenty cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    one hundred twenty-five cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
@@ -289,7 +293,8 @@ evals/evals.json    one hundred twenty cases: cold start, tailoring, merge safet
                     the harness gate and the serial sentence, resume from the ledger,
                     hub sections and hub caps, the design-system rules and the trap IDs,
                     Rust builds and unsafe IDs, chunked context, artifact discipline, dispatch by default,
-                    GPUI windows, the native token ladder and the frame traps
+                    GPUI windows, the native token ladder and the frame traps, Windows packaging,
+                    signing, launch proof and the dump ladder
 README.md           this file
 ```
 

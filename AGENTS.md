@@ -35,9 +35,9 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 15 files in `references/`, `assets/picker.html`, `evals/evals.json` |
-| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 298 |
-| Evals | 120 cases in `evals/evals.json`, assertions in plain English |
+| Shipped files | `SKILL.md`, `README.md`, 16 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 303 |
+| Evals | 125 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -82,6 +82,8 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the web-animation domain | `references/graphics.md`, then `references/motion.md` § Curves | a specialized surface before the gate, or a duplicated motion rule |
 | Change the motion clone protocol | `references/motion.md` § Clone | a clone verdict without row numbers |
 | Change the Android hub | `references/platform.md` § Android, `SKILL.md` routing row | an Android API recalled from memory |
+| Change the Windows hub | `references/windows.md`, `SKILL.md` routing row | a WinUI or WinRT claim from memory, or a packaged and an unpackaged path in one workflow |
+| Change the Windows debug or triage route | `references/windows.md` § Debugging | a fix before the dump's kind, symbols and build are named |
 | Change the lean ladder or the review report | `references/code.md` § Ladder, `references/review.md` | a finding with no concrete case |
 | Commit, amend or push | `references/agents.md` § Git | a commit nobody asked for, a push nobody asked for |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
@@ -114,6 +116,7 @@ A change is done when: `SKILL.md` and `README.md` agree; every count matches; `e
 ## 9. Never
 
 - Add a reference without a routing row, a budget entry and a source line.
+- Absorb a shared skill repo without the ledger, the coverage count and the routing rows.
 - Renumber, rename or reorder without grepping `SKILL.md`, `README.md` and `evals/` for the old shape.
 - Let the two copies drift. The install folder and this repo hold the same bytes, `.git*` excepted.
 - Introduce a dependency, a lockfile or a generated artifact.
@@ -140,6 +143,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a file written | the recorded rung, then the changed lines read back |
 | an act | the receipt, and the section it cites exists |
 | a design review | the gate answered, and the render looked at at five widths |
+| a Windows app, installer or dump | the gate answered, the packaging model named, the certificate's publisher equal to the manifest's, and the dump's kind, symbols and build stated before any fix |
 | a GPUI screen, component or token | the gate answered, both appearances, a keyboard-only pass with focus visible, and no raw px outside hairlines |
 | a scroll sequence | the score answered, frames at three positions per act, one phone statement |
 | a WebGL scene, shader or particle effect | three frozen frames at start, mid and end, console clear, `renderer.info.memory` back to baseline after ten mounts |
@@ -166,5 +170,18 @@ Split is the default: independent rows leave in one dispatch message, up to thre
 ## 13. Research
 
 A request naming a technology you cannot state from memory starts with a card, not a contract: check the repository and `node_modules` first, frame one claim, climb from versioned docs to real implementations, and write `.cykeek/research/<slug>.md` — nine slots, 25 lines, each answered or named `unknown`. Five queries maximum. No dependency enters without a version, a licence and a cleanup path; a twenty-line spike proves the API before the app is touched. Search results never enter the transcript. The card carries `fetched:` and `ttl:` — 7 days for crate docs, 30 for stable std, 365 for release notes, 0 for the project's own config — and a card inside its window is read, not rebuilt (`references/context.md` § Cache).
+
+## 14. Absorbing a shared skill repo
+
+When the user shares a skill repo, the unit is not a link: every skill lands somewhere, or the ledger says why not.
+
+1. **Inventory** — every skill, its path and its line count, one row each in `.cykeek/verify/absorb-<domain>.md`.
+2. **Classify** — each item is a *rule* (changes a decision), a *mechanism* (a command, version, key or API), a *trap* (symptom → fix), or a *route* (depth that only matters installed). An item that is none of the four is recorded as not absorbed, with the reason.
+3. **Allocate** — one hub section per item, under that hub's cap, never two. A duplicate becomes a cross-link: Windows design defers to `design.md` § System, native tokens to `gpui.md` § Tokens.
+4. **Compress** — the decision, the mechanism that enforces it, the failure it prevents. A table where three items share fields, one line per trap, no copied tutorial.
+5. **Route** — `SKILL.md` rows keyed by the artifact being produced, naming the upstream skill as depth that happens to be installed.
+6. **Prove** — the ledger's rows equal the count the hub's source comment claims, and the hub's index reaches every one of them.
+
+The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines, and a session reads one section of it.
 
 <!-- cykeek:end -->
