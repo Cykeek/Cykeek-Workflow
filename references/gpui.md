@@ -174,7 +174,7 @@ A native design review adds six checks to `review.md` § Design review, and none
 2. Keyboard only — Tab reaches every control, focus is visible on each, Escape leaves a modal and returns focus.
 3. All eight states drawn for one component, in a file or a demo window, not described.
 4. The density switch: compact does not clip a label, comfortable does not double a gap.
-5. The minimum window size: nothing truncates, no horizontal scroll appears, the resize grip still lands.
+5. The window sizes it ships in, captured: the default size and the minimum. Nothing truncates, no horizontal scroll appears, the resize grip still lands.
 6. No raw pixel in a size, a gap or a font; hairlines excepted. A `px(12.)` in a view is a token that escaped.
 
 ## Never

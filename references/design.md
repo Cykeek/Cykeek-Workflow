@@ -12,7 +12,7 @@ Five answers, one line each, under the receipt, before the first layout decision
 2. **Hierarchy** — what the screen makes obvious first, then the next three, in order. Two things competing for first means there is no first.
 3. **Flow and states** — where the user enters, the steps, where they leave; and loading, empty, error, permission, denied, success. A state left undesigned is one the user meets first; § UX owns the state rule.
 4. **Origin and refusal** — the subject's world the look comes from: its trade, materials, vernacular. Name the three defaults refused from § Style, and what replaces them.
-5. **Proof** — rendered at 320, 390, 768, 1024 and 1440; keyboard pass; contrast; every state; and the capture looked at, not the diff.
+5. **Proof** — rendered in the windows the product ships in, measured rather than assumed, plus the ladder states it claims; keyboard pass; contrast; every state; and the capture looked at, not the diff.
 
 ## Card
 
@@ -28,7 +28,7 @@ The one     the single memorable element, and where it sits
 Palette     one accent, the neutral ramp, what is never used
 Type        faces, the scale rule, what is never used
 Refused     the three defaults refused, and what replaces them
-Widths      320 390 768 1024 1440 — what changes at each; Android uses window classes, `platform.md` § Prove it
+Widths      320 390 768 1024 1440 — what changes at each; a capture is a measured window, never a forced width; Android uses window classes, `platform.md` § Prove it
 States      loading · empty · error · denied · success
 Review      audit or critique; the reviewer is never the builder
 ```

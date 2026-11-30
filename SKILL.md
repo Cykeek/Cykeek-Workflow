@@ -40,7 +40,7 @@ The OS costs no call: the shell tool and the shape of the cwd answer it. The scr
 ```
 Cykeek will not run in this session: <what is missing>.
 - Model: <id, or unknown> — <reasoning not reported | the image probe returned no image>.
-- Why it blocks: <the reference and every V case are read at 1440 and 390 | the contract is only as strong as the model holding the goal>.
+- Why it blocks: <the reference and every V case are read in the windows the product ships | the contract is only as strong as the model holding the goal>.
 - Fix: switch to a model whose card lists reasoning and image input, then re-run. Nothing has been changed.
 ```
 
@@ -298,13 +298,13 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 
 A build that compiles and a suite that passes prove the code runs. They prove nothing about what it looks like. So every visual target is a test case in the same suite as the code tests, and it blocks completion exactly the way a red unit test does.
 
-| ID | Stop | Viewport | Assertion | Status |
+| ID | Stop | Window | Assertion | Status |
 | --- | --- | --- | --- | --- |
-| V1 | `/pricing` | 1440 | three tiers, 24px gutters, equal card heights | PASS |
-| V2 | `/pricing` | 390 | tiers stack, no horizontal scroll | FAIL |
-| V3 | hero CTA hover | 1440 | hover fill, press feedback, no layout shift | UNVERIFIED |
+| V1 | `/pricing` | 1536×824 @1.25 | three tiers, 24px gutters, equal card heights | PASS |
+| V2 | `/pricing` | 390×844 @3 | tiers stack, no horizontal scroll | FAIL |
+| V3 | hero CTA hover | 1536×824 @1.25 | hover fill, press feedback, no layout shift | UNVERIFIED |
 
-On Android the viewport column is the window class and its size, and the render path is an emulator, a device or Robolectric — `platform.md` § Android. On Windows it is the DPI scale and the theme, and the render path is the installed package — `windows.md` § Launch verification and testing.
+A window is measured, never imposed: `innerWidth × innerHeight`, `devicePixelRatio`, the zoom, the surface chrome and the theme, written down before the capture and named in the cell — `1536×824 @1.25 · Chrome`; one call settles it on the web: `[innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]`. A 1536-px screen at 125% zoom reports 1229 CSS px, so a layout that switches at 1280 has already switched, and the number belongs in the cell as the window reports it, not as the screen is sold. Capture the product in the windows it is actually used in; never resize it to a number it never runs at, because the layout you then judge is a layout nobody sees. The ladder's widths are design states to check, and the measured window is the proof. A delta is fixed in the rule the window exposed, never in a media query, a `clamp()` or a breakpoint invented so a screenshot matches its case. On Android the window is the window class and its size, rendered through an emulator, a device or Robolectric — `platform.md` § Android. On Windows it is the window in px, the DPI scale and the theme, rendered through the installed package — `windows.md` § Launch verification and testing.
 
 Three states and no others: PASS, FAIL with the measured delta, UNVERIFIED with the missing capability. A suite holding a single FAIL or a single UNVERIFIED is a failing suite. There is no mostly done.
 
@@ -315,15 +315,15 @@ Three states and no others: PASS, FAIL with the measured delta, UNVERIFIED with 
 1. **Match** — every V case reads PASS.
 2. **Approval** — the user explicitly accepts the remaining deltas, recorded as accepted deviations with the date, the reason and the stop, in `DESIGN.md` under the reference profile and in `HEARTBEAT.md` as a confirmation.
 
-Silence is not approval. A green build is not approval. "Tests pass" is not approval. An agent that has not seen the page has not finished, however clean the diff. **Plateau.** If two consecutive rounds reduce no delta, stop and bring the list to the user — which cases, which viewport, what was tried — as a question rather than a handoff. That is the only way a round ends without one of the two conditions above.
+Silence is not approval. A green build is not approval. "Tests pass" is not approval. An agent that has not seen the page has not finished, however clean the diff. **Plateau.** If two consecutive rounds reduce no delta, stop and bring the list to the user — which cases, which window, what was tried — as a question rather than a handoff. That is the only way a round ends without one of the two conditions above. **Show it.** A visual claim travels with its capture: the measured window on the line above the image, the delta in the sentence below it, two images at most — the case that moved and the one that is riskiest. A described screenshot is a claim about an image nobody saw.
 
 **The loop.**
 
 1. Turn the brief or the attachment into numbered cases: one observable assertion each.
 2. Discover the surface, and mark unmappable cases UNVERIFIED.
 3. Dive the stops in order — reached the way a user would, by nav, hash or scroll — capturing each separately. A single full-page screenshot is not a dive.
-4. Compare and record PASS or the measured delta. Measured, not "looks close".
-5. Fix the deltas, and only the deltas.
+4. Read the capture back before judging it: the window, its DPR, the theme, the scroll position, and the one thing in the image you did not expect. Then record PASS or the measured delta — two numbers where they differ. The expectation is a hypothesis; the capture is the evidence.
+5. Fix the deltas, and only the deltas, in the layout rule the window exposed — never by retuning a breakpoint until the screenshot agrees.
 6. Re-dive from the first case. A fix at one stop routinely breaks another.
 7. Repeat until one of the two exit conditions holds.
 
@@ -380,7 +380,7 @@ A system, not a mood board. Fifteen sections, cap 300 lines.
 | 11 | Component contracts | the seeded index at `.cykeek/components/index.md` — one canonical per family, with its path — plus the schema |
 | 12 | Composition patterns | page, dashboard shell, auth, empty, error, loading |
 | 13 | Content voice | plain language, forbidden filler, heading and CTA conventions |
-| 14 | Acceptance checks | emitted as numbered V cases: stop, viewport, assertion, status |
+| 14 | Acceptance checks | emitted as numbered V cases: stop, measured window, assertion, status |
 
 A component spec is written **before** the component is coded, one file each, sixty lines: purpose, anatomy, tokens consumed, states (default, hover, press, focus, disabled, loading, empty, error), responsive behaviour per breakpoint, motion, accessibility, anti-patterns, acceptance checks, open questions.
 
@@ -393,7 +393,7 @@ Lives in `DESIGN.md` section 10, summarised in `AGENTS.md`.
 - Touch targets 44 by 44. Every hover-only affordance needs a press or always-visible equivalent, and hover motion is gated behind `prefers-hover-capable` media queries: `(hover: hover) and (pointer: fine)`.
 - Dashboards: sidebar becomes a bottom bar or sheet; KPI grid 4 then 2 then 1; wide tables become card-per-row or horizontal scroll with a sticky first column, chosen per table and never mixed; legends move below the plot; charts reflow instead of shrinking labels.
 - Bind the phone fixes: no sticky hover, no tap-highlight flash, `100dvh` not `100vh`, inputs 16px or larger so iOS does not zoom, no pull-to-refresh hijack, safe-area insets on notch and gesture bar.
-- Verify every screen at 360, 768 and 1440 with no horizontal scroll and no clipped control.
+- Verify every screen in the windows it ships in: 360, 768 and 1440 are the states to check, measured in the real window, never sizes the product is forced into. No horizontal scroll, no clipped control.
 
 ## Reference clone protocol
 
@@ -434,7 +434,7 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 - Never promote without showing the diff; keep the evidence line. A contradicting rule supersedes the old one.
 ```
 
-**Capture rules.** Corrections are always captured — highest signal, no confirmation needed. Confirmations only when explicit: perfect, ship it, yes that is it — never inferred from silence. Decisions with a stated reason become candidates too. An approved visual delta counts as a confirmation: record the case, the stop and the viewport. Five signals, and the spoken one is the minority: an explicit correction, a silent edit to a value the agent wrote, a repeated nudge (record where it landed, not the steps), a revert or a rejected variant, a confirmed non-obvious choice. Filter before writing: would a fresh agent make this mistake on a different component? If a violation can be matched in code, prefer a check — a lint rule, a banned token, a test — because a check runs every session and a sentence in a long file gets skipped. Never capture transient task state, secrets, or anything about installed skills.
+**Capture rules.** Corrections are always captured — highest signal, no confirmation needed. Confirmations only when explicit: perfect, ship it, yes that is it — never inferred from silence. Decisions with a stated reason become candidates too. An approved visual delta counts as a confirmation: record the case, the stop and the measured window. Five signals, and the spoken one is the minority: an explicit correction, a silent edit to a value the agent wrote, a repeated nudge (record where it landed, not the steps), a revert or a rejected variant, a confirmed non-obvious choice. Filter before writing: would a fresh agent make this mistake on a different component? If a violation can be matched in code, prefer a check — a lint rule, a banned token, a test — because a check runs every session and a sentence in a long file gets skipped. Never capture transient task state, secrets, or anything about installed skills.
 
 **Promotion** writes only inside the `cykeek:begin` and `cykeek:end` markers in `AGENTS.md` and `DESIGN.md`, plus a dated record in `.cykeek/decisions/`. Everything outside the markers belongs to the user.
 
@@ -488,7 +488,7 @@ If a generated file exceeds its cap, tailoring failed — cut rows, do not cut r
 Seven questions. A "no" is not a note to make later.
 
 - Every act carried a receipt, or the session says which rule it read before acting.
-- Every claim of verified names a viewport and what was actually seen there; every V case reads PASS, or the deviation is recorded and approved with a date.
+- Every claim of verified names a measured window and what was actually seen there; every V case reads PASS, or the deviation is recorded and approved with a date.
 - Every artifact sits under `.cykeek/` and every capture is cited by a ledger row.
 - Nothing was written outside the `cykeek:begin` / `cykeek:end` markers, and nothing was installed.
 - `HEARTBEAT.md` holds this session's corrections, or says there were none.

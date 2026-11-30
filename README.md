@@ -33,7 +33,7 @@ Seven phases, in order, with a proof pass before the handoff.
 5. **Write** — creates its own files freely, appends marked blocks to a token stylesheet or Tailwind theme after showing the diff, and never touches dependencies, lockfiles, lint config or existing source, and keeps its own four artifacts local with one marked `.gitignore` block.
 6. **Hand off** — the nine checks, then three lines: what was written, which route the next task should take, and the one next action.
 
-After setup, every task runs through eight gates — orient, route, brief, contract, slice, prove, show, close — and the first act opens with one receipt line naming the card version and the section of `AGENTS.md` being followed. A gate that fails returns to the gate the process names, never to the top, and a change that fits in one round skips the brief and stops once, with the result. **Slice** is where the work splits, and splitting is the default: with agents available the session becomes an orchestrator that writes a contract whose rows are simultaneously the work orders and the tests, takes back one eight-line outcome per round, answers it with one-line orders instead of rebuilds, and holds every worker alive until you have seen the result. The states are fixed, `PLANNED` to `SHIPPED`, and all of it lives in `.cykeek/verify/<task>.md` — which is why a restarted worker resumes instead of being re-briefed. Without subagents — or for the three cases that run inline, each recorded as `mode: inline — <reason>` in the ledger — the same states run serially, by hand, in the same file. A UI task splits by lens instead of by row: **UX** (the job, the one action, hierarchy order, every state), **Direction** (the references studied, the competitor read, palette and type), **Build** (one section, from the design card and the system) and **Review** (the render at five widths, keyboard, contrast, the deltas named) — three workers at most, and the one who builds never grades.
+After setup, every task runs through eight gates — orient, route, brief, contract, slice, prove, show, close — and the first act opens with one receipt line naming the card version and the section of `AGENTS.md` being followed. A gate that fails returns to the gate the process names, never to the top, and a change that fits in one round skips the brief and stops once, with the result. **Slice** is where the work splits, and splitting is the default: with agents available the session becomes an orchestrator that writes a contract whose rows are simultaneously the work orders and the tests, takes back one eight-line outcome per round, answers it with one-line orders instead of rebuilds, and holds every worker alive until you have seen the result. The states are fixed, `PLANNED` to `SHIPPED`, and all of it lives in `.cykeek/verify/<task>.md` — which is why a restarted worker resumes instead of being re-briefed. Without subagents — or for the three cases that run inline, each recorded as `mode: inline — <reason>` in the ledger — the same states run serially, by hand, in the same file. A UI task splits by lens instead of by row: **UX** (the job, the one action, hierarchy order, every state), **Direction** (the references studied, the competitor read, palette and type), **Build** (one section, from the design card and the system) and **Review** (the render in the windows it ships in, keyboard, contrast, the deltas named) — three workers at most, and the one who builds never grades.
 
 Re-running it is a refresh, not a rebuild. It diffs the disk against the manifest the first run wrote, reports the rows that went stale, asks only about the changed facts, and produces no diff at all if nothing changed.
 
@@ -89,17 +89,19 @@ The point is that you explain something once. The next session starts already kn
 
 A build that compiles and a suite that passes prove the code runs. They prove nothing about what it looks like — and "tests pass" is the most common way an agent declares a screen finished without ever loading it.
 
-So visual checks are test cases. Each is a stop, a viewport, an assertion and a status, and a suite holding a single FAIL or UNVERIFIED is a failing suite:
+So visual checks are test cases. Each is a stop, a measured window, an assertion and a status, and a suite holding a single FAIL or UNVERIFIED is a failing suite:
 
-| ID | Stop | Viewport | Assertion | Status |
+| ID | Stop | Window | Assertion | Status |
 | --- | --- | --- | --- | --- |
-| V1 | `/pricing` | 1440 | three tiers, 24px gutters, equal heights | PASS |
-| V2 | `/pricing` | 390 | tiers stack, no horizontal scroll | FAIL |
-| V3 | hero CTA hover | 1440 | hover fill, press feedback, no shift | UNVERIFIED |
+| V1 | `/pricing` | 1536×824 @1.25 | three tiers, 24px gutters, equal heights | PASS |
+| V2 | `/pricing` | 390×844 @3 | tiers stack, no horizontal scroll | FAIL |
+| V3 | hero CTA hover | 1536×824 @1.25 | hover fill, press feedback, no shift | UNVERIFIED |
+
+A window is measured, not imposed. Before the first capture the agent writes down what the window actually is — `innerWidth × innerHeight`, `devicePixelRatio`, the zoom, the browser or native chrome, the theme — and the case names that window, `1536×824 @1.25`, never a target width. The capture is taken at the size the product is really used at, because a layout judged at a size nobody runs is a layout nobody has seen. And when the image disagrees with the expectation, the image wins about what is and the design wins about what should be: the delta is recorded as two numbers, the expectation named as the hypothesis it was, and the fix lands in the layout rule the window exposed — never in a media query, a `clamp()` or a breakpoint added until the screenshot agrees. That reflex is how an agent breaks a page that was right. The capture then travels with the claim — the window on the line above the image, the delta in the sentence below it — because a described screenshot is a claim about an image nobody saw.
 
 The run continues until one of two things happens: every case reads PASS, or you explicitly accept the remaining deltas, which are then recorded with the date and the reason. Silence is not approval, and a green build is not approval.
 
-If two rounds reduce nothing, it stops and brings you the list — which case, which viewport, what it tried — instead of handing back something it has not looked at.
+If two rounds reduce nothing, it stops and brings you the list — which case, which window, what it tried — instead of handing back something it has not looked at.
 
 ### When you hand it a video
 

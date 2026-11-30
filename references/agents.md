@@ -12,7 +12,7 @@ Read when the work splits across agents. The orchestrator's job is not the work:
 | `PLANNED` | the contract exists and every row has an assertion | ledger | `ASSIGNED` |
 | `ASSIGNED` | one order batch, at most three rows, each with a retest scope | ledger | `BUILT` |
 | `BUILT` | every ordered row's code exists, nothing outside them touched | diff | `CHECKED` |
-| `CHECKED` | each row measured at its viewport, plus reduced-motion | ledger | `ACCEPTED` or `BUILT` |
+| `CHECKED` | each row measured in its window, plus reduced-motion | ledger | `ACCEPTED` or `BUILT` |
 | `ACCEPTED` | all rows PASS and the orchestrator viewed two cases itself | ledger | `APPROVED` |
 | `APPROVED` | the user said yes after seeing one capture | thread | `SHIPPED` |
 | `SHIPPED` | clean sweep done, workers released, ledger closed | ledger | — |
@@ -75,7 +75,7 @@ A UI task is one piece of work seen from four angles. When workers exist they ar
 | UX | the job, the one action, the screen inventory, hierarchy order, every state | eight lines, states included | a colour, a font or a layout |
 | Direction | the references studied, the competitor read, palette and type, tokens | the design card | another site's layout, copy or skin |
 | Build | one section per order, from the card and the system | the diff | deciding the look |
-| Review | the render at five widths, keyboard, contrast, states | the deltas, in a Before/After table | grading its own build |
+| Review | the render in the windows it ships in, keyboard, contrast, states | the deltas, in a Before/After table | grading its own build |
 
 - At most three workers, one Build and one Review, never the same agent. UX rides with Direction on a new screen; alone when only the look changes.
 - Every return opens with the design card version. A lens that returns no artifact did not run.
@@ -99,7 +99,7 @@ Three, and they are not judgement calls: two rounds with no net delta, four roun
 
 - Spawn a worker to answer what the ledger already says.
 - Let two workers write one file. One writer, many readers.
-- Accept a PASS without a viewport and a number.
+- Accept a PASS without a measured window and a number.
 - Ask the user without a capture.
 - Re-run a suite for one row.
 - Respawn an idle worker. A send-back reuses it.

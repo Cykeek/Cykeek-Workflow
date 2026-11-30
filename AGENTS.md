@@ -36,8 +36,8 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 16 files in `references/`, `assets/picker.html`, `evals/evals.json` |
-| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 303 |
-| Evals | 126 cases in `evals/evals.json`, assertions in plain English |
+| Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
+| Evals | 127 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -143,7 +143,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a claim about the session | the preflight verdict: model traits, render path, subagents, write path |
 | a file written | the recorded rung, then the changed lines read back |
 | an act | the receipt, and the section it cites exists |
-| a design review | the gate answered, and the render looked at at five widths |
+| a design review | the gate answered, the measured window named before any finding, and the render looked at in the windows the product ships |
 | a Windows app, installer or dump | the gate answered, the packaging model named, the certificate's publisher equal to the manifest's, and the dump's kind, symbols and build stated before any fix |
 | a GPUI screen, component or token | the gate answered, both appearances, a keyboard-only pass with focus visible, and no raw px outside hairlines |
 | a scroll sequence | the score answered, frames at three positions per act, one phone statement |

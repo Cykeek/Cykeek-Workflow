@@ -72,7 +72,7 @@ contract: v3 · 2026-11-28
 task: checkout-empty-states
 gate: 5 Slice · round 2
 ledger: .cykeek/verify/checkout-empty-states.md
-proof: capture 390 — disabled, 400 ms PASS
+proof: capture 390×844 @3 — disabled, 400 ms PASS
 next: contract row 4, then prove at 1440
 mode: split
 updated: 2026-11-28 14:02
@@ -197,7 +197,7 @@ Five lines, nothing else, at every stop:
 ```
 State:   built, awaiting your call
 Changed: src/settings/SaveBar.tsx:12-40 — save disables while the request is in flight
-Proof:   pnpm test settings → 4 passed; capture 390 — disabled for the 400 ms round trip
+Proof:   pnpm test settings → 4 passed; capture 390×844 @3 — disabled for the 400 ms round trip
 Next:    focus ring, then the empty state
 Ask:     ship this, or change the copy first?
 ```

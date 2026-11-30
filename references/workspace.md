@@ -40,6 +40,7 @@ task: checkout-empty-states
 command: cargo run --quiet -- --checkout empty
 binary: target/debug/cykeek-sample
 round: 2 · 2026-11-28 14:02
+window: 1536x824 @1.25 · chrome · dark
 exit: 0
 cases: V1 1440 PASS · V2 390 PASS · V3 1440 UNVERIFIED — no hover on a headless run
 captures: captures/V1-1440-r2.png, captures/V2-390-r2.png
@@ -50,7 +51,7 @@ Twelve lines is the cap; these nine are the ones a later session would otherwise
 
 ## Names
 
-`<case>-<width>-r<round>` — the case ID from the V table, the viewport, the round it belongs to. `V2-390-r3.png` reads as a sentence; `Screenshot 2026-11-28 140233.png` reads as a filing problem.
+`<case>-<width>-r<round>` — the case ID from the V table, the measured window's CSS width, the round it belongs to. `V2-390-r3.png` reads as a sentence; `Screenshot 2026-11-28 140233.png` reads as a filing problem. The width is what the window measured, not what the case wished for: height, DPR, zoom and surface live in the run's `index.md`, because 1536 at 0.75 zoom is 1152 and signs a different layout.
 
 - Directories and files: lowercase kebab, no spaces, no capitals, no dates in the name. The ledger carries the date; the filename carries the identity.
 - Round numbers are mandatory. A capture without `r<n>` cannot be told from its replacement, which is how `final.png` and `final-final.png` are born.
@@ -78,7 +79,7 @@ Twelve lines is the cap; these nine are the ones a later session would otherwise
 | --- | --- | --- | --- |
 | Build | the project's own command, from the manifest or `README` | `build.log` | the command differs from the one written down |
 | Run | the binary or the dev server, once | `run.log` | no exit code recorded |
-| Capture | one per case, at the case's width | `captures/<case>-<width>-r<round>.png` | captured at a width no case names |
+| Capture | one per case, inside the window the case measured | `captures/<case>-<width>-r<round>.png` | a window resized to fit the case, or no measurement in `index.md` |
 | Record | PASS, or the measured delta, with the path | `verify/<task>.md` | no path cited, or an adjective instead of a number |
 | Prune | superseded rounds, `tmp/` | — | anything still outside `.cykeek/` |
 
