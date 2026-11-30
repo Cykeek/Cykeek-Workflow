@@ -29,15 +29,15 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 
 **Done means.** A change lands when the skill's own rules survive contact: budgets hold, every claim matches a file, evals cover the behaviour, and an agent reading only `SKILL.md` could reproduce the intent.
 
-**This is not** a website, an app, a framework, or a bundle of the 52 skills it folds in. It is Markdown, one HTML demo, and a JSON test suite.
+**This is not** a website, an app, a framework, or a bundle of the upstream skills it folds in. It is Markdown, one HTML demo, and a JSON test suite.
 
 | Fact | Value |
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 17 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 18 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 130 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 132 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -62,6 +62,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change a gate or a stop | `references/process.md`, `SKILL.md` § Part 2 | a stop with two questions |
 | Change the debugging protocol | `references/code.md` § Debug | a fix before the cause is named |
 | Change a Rust rule, an unsafe ID or the build loop | `references/code.md` § Rust | a rule without its ID, or a command out of order |
+| Change the Rust domain — a borrowck fix, a mutability primitive, an async task or an FFI boundary | `references/rust.md` § Ownership, § Async, § Unsafe and FFI | a `.clone()` added to satisfy the borrow checker, or an `unsafe` block cited without an ID |
 | Change a GPUI window, a component or a token | `references/gpui.md` § Tokens, § The component | a raw px in a size or a gap, or a retained-state construction inside `render` |
 | Change GPUI focus, keys, lists or frame pacing | `references/gpui.md` § Interaction, § Frames | an unconditional `request_animation_frame`, or an unvirtualized list |
 | Change the artifact tree, a capture name or a retention rule | `references/workspace.md` | an artifact outside `.cykeek/`, or a run without its index |
@@ -159,6 +160,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | no comments in a diff | the review greps the added lines for comment syntax in each language touched | zero outside the four machine-read kinds |
 | a commit | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished |
 | a version bump or a release | the surface named, the delta classified, one source of truth, and the file, tag, changelog and artifact carrying the same string |
+| a Rust borrowck fix or an FFI boundary | the `E0xxx` named, the fix restructuring ownership rather than cloning, the four commands quoted, and every `unsafe` block cited by ID |
 | an interface an agent drives | every snapshot label present, a bare input or button reported as the finding, and the agent test run beside the measured window |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
@@ -188,6 +190,6 @@ When the user shares a skill repo, the unit is not a link: every skill lands som
 5. **Route** — `SKILL.md` rows keyed by the artifact being produced, naming the upstream skill as depth that happens to be installed.
 6. **Prove** — the ledger's rows equal the count the hub's source comment claims, and the hub's index reaches every one of them.
 
-The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines, and a session reads one section of it.
+The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines and thirty-nine became one of 179, and a session reads one section of it.
 
 <!-- cykeek:end -->

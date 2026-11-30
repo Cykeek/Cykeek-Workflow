@@ -28,6 +28,8 @@ Five targets, one protocol. A change → § A change. A render → § Design rev
 
 **The zero-comment pass.** Grep the added lines for comment syntax in each language touched (`code.md` § Comments). A hit outside the four machine-read kinds is a Must fix, and the fix is a rename or a deletion.
 
+**The Rust pass.** A Rust diff names its E-code and the mechanism that fixed it, holds no guard across an `.await`, cites every `unsafe` block by ID, and comes with the four commands' exit codes (`code.md` § Rust, `rust.md`). A `.clone()` where the borrow checker asked a question is a Must fix.
+
 **3. Before it is a finding.**
 
 - It needs a concrete case: this input, that situation, this wrong result. No case, no finding.

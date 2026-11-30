@@ -186,7 +186,7 @@ A visible artifact that ends without a visual test having run is not finished, a
 
 ## Conflict rules
 
-These are why a 52-skill setup can be worse than none. Encode them in the generated `AGENTS.md` too.
+These are why a pile of installed skills can be worse than none. Encode them in the generated `AGENTS.md` too.
 
 1. **The reference is already loaded; a live skill is the exception.** Load at most one per turn, and only when the reference explicitly hands off to it.
 2. **Never load a reviewing skill and a building skill for the same artifact** in one turn.
@@ -199,7 +199,7 @@ These are why a 52-skill setup can be worse than none. Encode them in the genera
 
 ## The references
 
-Seventeen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
+Eighteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
 
 | File | Read it for |
 | --- | --- |
@@ -210,6 +210,7 @@ Seventeen files ship beside this one, each a hub that opens with an index: read 
 | `references/motion-stack.md` | GSAP mechanics, ScrollTrigger, and a scroll-driven page — the score, the shapes, the devices, the timeline, the diagnosis |
 | `references/graphics.md` | WebGL and shaders, SVG and Lottie, glass, ASCII, page transitions |
 | `references/code.md` | the code gate, the zero-comment rule, the ladder, the moments, changing code, debugging, Rust builds, React, versioning, release |
+| `references/rust.md` | the Rust domain — borrowck by E-code, interior mutability, async and cancellation, types as proof, performance, the FFI boundary, the domains and the twelve Rust traps |
 | `references/gpui.md` | the native design system — the mental model, tokens with a mechanism each, components and states, focus and keys, lists, frames, tests, the twelve GPUI traps |
 | `references/review.md` | reviewing a change, a design review against the thirteen criteria, auditing a repo, the `shortcut:` ledger |
 | `references/security.md` | a security audit or question — the gate, the verdicts, the coverage ledger, the classes by surface |
@@ -265,13 +266,12 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | SVG draw-on, path morph, animated icon, Lottie or dotLottie | `references/graphics.md` § SVG and Lottie | `svg-animation`, `lottie-animation` | raw `d` morph with mismatched point counts, or re-exporting per brand |
 | Frosted glass, an ASCII field, or a Next page transition | `references/graphics.md` § Glass, § ASCII, § Page transitions | `glassmorphism`, `ascii-animation`, `page-transition-animation` | backdrop-filter over a flat background, square-pixel sampling without cell-aspect correction, or `layout.tsx` for per-route enter |
 | Any code change, before the first line | `references/code.md` § Gate, then § Comments before the file is handed back | `clean-code`, `code-complete` | narrating the gate instead of answering it, or a comment where a name belongs |
-| A fix growing past its problem, or "this is over-engineered" | `references/code.md` § Ladder | `ponytail` | planning the bigger version first |
-| A smell, a cleanup, a rewrite tempting | `references/code.md` § Changing code | `refactoring`, `refactoring-guru` | rewriting |
+| A fix growing past its problem, a smell, a cleanup, or "this is over-engineered" | `references/code.md` § Ladder, then § Changing code | `ponytail`, `refactoring`, `refactoring-guru` | rewriting, or planning the bigger version first |
 | A bug, a failure, a wrong result | `references/code.md` § Debug | — | a fix before the cause is named |
 | Boundary, layering, module or API shape | `references/code.md` § Moments | `a-philosophy-of-software-design`, `clean-architecture` | pattern-first |
 | React diagnostics before commit | `references/code.md` § React | `react-doctor` | prototype delivery |
 | Production failure handling, or tests that guard nothing | `references/code.md` § Release | `release-it`, `prune-tests` | prototype delivery |
-| A Rust crate, binary, workspace, or a build failure — borrowck, lifetime, trait bound, `E0xxx` | `references/code.md` § Rust, and § Debug for the cause | `clean-code` | an API recalled from memory, a fix before the cause is named |
+| A Rust crate, binary, workspace, or a build failure — borrowck, lifetime, trait bound, `E0xxx`, an async or FFI boundary | `references/code.md` § Rust for the loop, then `references/rust.md` § Ownership or § Async for the cause | `clean-code`, `rust-skill` | a `.clone()` added to satisfy the borrow checker, or an API recalled from memory |
 | A GPUI window, view, component or token — a native Rust screen | `references/gpui.md` § The gate, then § Tokens or § The component | `gpui-test` | a web mental model ported to native, or a raw px |
 | A GPUI app's structure, focus, keys, lists, frame pacing or tests | `references/gpui.md` § The tree, § Interaction, § Frames, § Testing | `gpui-test`, `gpui-bench` | a retained-state construction inside `render`, or an unvirtualized list |
 | Review a diff, a commit or a PR, or answer one | `references/review.md` § A change, then § Receiving | `ponytail-review` | a finding with no concrete case, or agreeing before checking the code |
@@ -472,7 +472,7 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | `references/motion.md`, `references/motion-stack.md`, `references/graphics.md` | when their routing row names them | 300, 230 and 190 lines |
 | `references/review.md`, `references/security.md`, `references/ui-traps.md` | when their routing row names them, or a review cites a trap | 120, 260 and 140 lines |
 | `references/agents.md` | when its routing row names it | 300 lines |
-| `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md` | when their routing row names them | 200, 60, 300 and 260 lines |
+| `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md`, `references/rust.md` | when their routing row names them | 200, 60, 300, 260 and 240 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
 | installed skills | only when the reference hands off | at most one at once |
 
