@@ -35,9 +35,9 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 16 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 17 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 128 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 130 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -88,6 +88,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the comment rule, or where a shortcut is recorded | `references/code.md` § Comments, `references/review.md` § The ledger | a comment where a name belongs, or a marker left in the source |
 | Commit, amend or push | `references/agents.md` § Git | a commit nobody asked for, a push nobody asked for |
 | Change the versioning rule, a bump or a release tag | `references/code.md` § Versioning | a bump decided by the size of the diff, or one version typed into five files |
+| Change the ui-sdk hub, a component rule or an agent-ready rule | `references/ui-sdk.md` § Paths, § Agent-ready | a bare `<input>` or a `role=` div next to an installed package, or an interface with no agent test |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
 
 ## 6. Ordering rules
@@ -158,6 +159,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | no comments in a diff | the review greps the added lines for comment syntax in each language touched | zero outside the four machine-read kinds |
 | a commit | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished |
 | a version bump or a release | the surface named, the delta classified, one source of truth, and the file, tag, changelog and artifact carrying the same string |
+| an interface an agent drives | every snapshot label present, a bare input or button reported as the finding, and the agent test run beside the measured window |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
 

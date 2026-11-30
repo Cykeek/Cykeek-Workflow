@@ -179,6 +179,6 @@ A toast, drawer, dropdown, dialog, combobox or command menu is weeks of edge cas
 
 ### ui-sdk
 
-When a project depends on `@ui-sdk/*`, compose its components rather than recreating behaviour it ships; when it lacks one, build the behaviour on `@ui-sdk/core` and keep accessibility, keyboard, focus and RTL intact. Check its documented patterns before inventing a local one.
+A project on `@ui-sdk/*` reads `ui-sdk.md`: compose the behaviors it ships, build the missing one on `@ui-sdk/core`, then make the page agent-ready and test its keys. Its components render no styles of their own — the look is still `design.md`'s.
 
 <!-- source: the Android hub (android/skills, Apache-2.0, developer.android.com — 37 skills across 19 domains, distilled not copied), the Figma hub (Arlan Marat — figma-design-to-code, figma-use), and the libraries route (shadcn, ask-sonner, pick-ui-library, ui-sdk) — merged from references/android.md, references/figma.md, references/libraries.md -->

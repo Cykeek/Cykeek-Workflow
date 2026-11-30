@@ -199,7 +199,7 @@ These are why a 52-skill setup can be worse than none. Encode them in the genera
 
 ## The references
 
-Sixteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
+Seventeen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
 
 | File | Read it for |
 | --- | --- |
@@ -217,6 +217,7 @@ Sixteen files ship beside this one, each a hub that opens with an index: read th
 | `references/context.md` | chunks, the index, fork, cache TTL — what a session keeps instead of a transcript |
 | `references/workspace.md` | the `.cykeek/` tree, run directories, artifact names, retention, the clean check |
 | `references/platform.md` | Android, Figma and component libraries |
+| `references/ui-sdk.md` | the behaviors library — compose, build the missing primitive, make the interface agent-ready, test it, the ten traps |
 | `references/windows.md` | a Windows app or product — the three-answer gate, the toolchain audit, packaging and identity, signing, XAML mechanics and landmines, launch verification, the WinDbg ladder and the ten triage rows |
 | `references/domain.md` | domain modelling and data systems |
 
@@ -273,8 +274,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | A Rust crate, binary, workspace, or a build failure — borrowck, lifetime, trait bound, `E0xxx` | `references/code.md` § Rust, and § Debug for the cause | `clean-code` | an API recalled from memory, a fix before the cause is named |
 | A GPUI window, view, component or token — a native Rust screen | `references/gpui.md` § The gate, then § Tokens or § The component | `gpui-test` | a web mental model ported to native, or a raw px |
 | A GPUI app's structure, focus, keys, lists, frame pacing or tests | `references/gpui.md` § The tree, § Interaction, § Frames, § Testing | `gpui-test`, `gpui-bench` | a retained-state construction inside `render`, or an unvirtualized list |
-| Review a diff, a commit or a PR | `references/review.md` § A change | `ponytail-review` | a finding with no concrete case |
-| Answering a code review | `references/review.md` § Receiving | — | agreeing before checking the code |
+| Review a diff, a commit or a PR, or answer one | `references/review.md` § A change, then § Receiving | `ponytail-review` | a finding with no concrete case, or agreeing before checking the code |
 | Audit a whole codebase, or find what to delete | `references/review.md` § A repo | `ponytail-audit` | file-by-file reading with no ranking |
 | Where we deferred something, and the trigger to revisit | `references/review.md` § The ledger | `ponytail-debt` | treating a named limit as a bug |
 | A security audit, pen test, "find vulnerabilities", or report files requested | `references/security.md` § Gate, then § Phases; classes from § Classes | — | a finding with no principal, control or crossed boundary |
@@ -282,7 +282,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | An Android app or module — `settings.gradle`, `AndroidManifest.xml`, `gradlew` present, or the user asks for one | `references/platform.md` § Android | — | Android advice in a web project, or an API recalled from memory |
 | A Windows app, installer, MSIX, package identity, Store submission, or a framework's Windows packaging — `Package.appxmanifest`, `winapp.yaml` or `net*-windows` present, or the user asks for one | `references/windows.md` § The gate, then § Packaging and identity or § Signing | `winui-app`, `winapp-package`, `winapp-signing`, `winapp-identity` | a WinUI or WinRT claim from memory, or the packaged and unpacked paths mixed in one workflow |
 | A Windows crash, hang, bugcheck or dump | `references/windows.md` § Debugging | `windbg-diagnostic-method`, `windbg-*-triage` | a fix before the dump's kind, symbols and build are named |
-| shadcn components, a UI library to choose, `@ui-sdk/*` or toasts | `references/platform.md` § Libraries | `shadcn`, `pick-ui-library`, `ui-sdk`, `ask-sonner` | loading both |
+| shadcn components, a UI library to choose, `@ui-sdk/*`, an interface an agent must drive, or toasts | `references/platform.md` § Libraries, then `references/ui-sdk.md` § Paths | `shadcn`, `pick-ui-library`, `ui-sdk`, `ask-sonner` | loading both, or a hand-rolled `role=` next to an installed package |
 | Figma to code | `references/platform.md` § Figma | `figma-design-to-code` | `figma-use` |
 | Write into Figma | outside this skill's scope — say so | `figma-use` | `figma-design-to-code` |
 | Work that splits across agents | `references/agents.md` § Contract, after the domain row | subagent tools, if present | two workers writing one file |
@@ -472,7 +472,7 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | `references/motion.md`, `references/motion-stack.md`, `references/graphics.md` | when their routing row names them | 300, 230 and 190 lines |
 | `references/review.md`, `references/security.md`, `references/ui-traps.md` | when their routing row names them, or a review cites a trap | 120, 260 and 140 lines |
 | `references/agents.md` | when its routing row names it | 300 lines |
-| `references/platform.md`, `references/domain.md`, `references/windows.md` | when their routing row names them | 200, 60 and 300 lines |
+| `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md` | when their routing row names them | 200, 60, 300 and 260 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
 | installed skills | only when the reference hands off | at most one at once |
 
