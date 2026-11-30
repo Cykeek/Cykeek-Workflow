@@ -180,6 +180,38 @@ Every `unsafe` block is one of three things: an abstraction safe code cannot exp
 
 **Before committing.** Lint, accessibility, bundle size and architecture, in that order — then a regression check on what changed. If the project has its own check script, run it; never install a toolchain just to verify.
 
+## Tests
+
+**A test is a claim about behaviour that fails when that behaviour regresses.** One that cannot fail is a demo.
+
+| Level | Guards | How many |
+| --- | --- | --- |
+| unit | one function's contract, every branch and edge | many, fast |
+| integration | the seam — a database, an HTTP boundary, a migration | some |
+| end-to-end | the path a user takes, twice at most | few |
+
+- The name is the assertion: `rejects_an_expired_token_when_the_clock_moves` survives the failure output; `test_login_2` does not.
+- Arrange, Act, Assert, three blocks, one behaviour — a failure names one thing.
+- The edge table, every time: empty, zero, one, the boundary, the last item, non-Latin text, a very large value, absent, the wrong type.
+- Deterministic: no `sleep`, no network, no real clock, no unseeded random. A flaky test is a failing test.
+- Mock the boundary, never the subject — a test that mocks its own function tests the mock.
+- A bug fix opens with the test that reproduces it, and that test stays after the fix.
+- A plan, when the suite is the deliverable, names scope, the risk it buys down, the data and environment, and the exit criteria — every critical path passes, no high or critical bug open.
+- Coverage is a smoke alarm, not a target; prune by § Release below.
+
+## Migration
+
+**A migration is a sequence of reversible states, not one big edit.**
+
+1. Inventory first: every call site, the locked version, the API that moves, the test that covers it. A file you did not grep is a site you did not migrate.
+2. One path per module: the new code sits beside the old — a wrapper, a shim, a flag — both tested; the old goes in its own commit.
+3. A characterization test freezes today's behaviour, so "same output" is a measurement, not an opinion.
+4. Then the codemod, then a person: mechanical renames by tool, the risky list read by eye; the `TODO(migration)` queue is empty before the flag comes out.
+5. Schema follows expand → migrate → contract (`infra.md` § Release); a column rename is add → copy → switch → drop.
+6. A migration that touches forty files stops and ships four.
+7. Rollback per slice: flag off, shim out, the deleted code still in history.
+8. Risky means auth, money, a data write, a public API or a build config — those never auto-migrate.
+
 ## Versioning
 
 **A version is a promise about what a consumer must change, not a label for how much work happened.** The field holds `1.4.2` — three integers, no `v`, no `1.4`, no `1.4.2.0`.
@@ -247,4 +279,8 @@ Every `unsafe` block is one of three things: an abstraction safe code cannot exp
 
 **Prune tests that guard nothing.** Keep a test only if it changes when the intended behaviour changes, and fails when that behaviour regresses; if another test already guards the same behaviour, delete the copy. Delete tests that depend on **the past** — asserting that removed code stays gone; restoring it would be a decision, not a regression. **The shape** — file layout, internal names, call order, private helpers; they fail on refactors that change nothing observable. **The framework** — that the ORM maps, the router routes, the library works. **Trivia** — getters, constants, config echoes, constructors. A test that guards no behaviour is not free: it costs runtime, and it teaches the next person to edit assertions until the build turns green.
 
-<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests; morganlinton/BeautifulRust (MIT) — rust-best-practices § 2, § 8, § 11, § 13; actionbook/rust-skills (MIT) — unsafe-checker rules, m01–m15; semver.org 2.0.0 (CC BY 3.0); keepachangelog.com (CC BY 4.0) -->
+**Measure before and after, on the release build, with a workload that looks like traffic.** A change under five percent is noise, and a profile names the function where a guess names a hunch. Fix the largest term first — an O(n²) loop beats micro-optimizing its body — and keep the benchmark that proves the win.
+
+**The changelog is the release, in prose.** `CHANGELOG.md` keeps an `[Unreleased]` block and, per release, the date and six headings — `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`. Generate from `git log --no-merges` or Conventional Commits, then edit: a parser writes "update stuff", the note says what a consumer must do differently. Link the PR or issue, put a breaking change beside its migration guide in the same entry, and keep an empty heading rather than dropping it. A released section is immutable; fix forward.
+
+<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests; morganlinton/BeautifulRust (MIT) — rust-best-practices § 2, § 8, § 11, § 13; actionbook/rust-skills (MIT) — unsafe-checker rules, m01–m15; semver.org 2.0.0 (CC BY 3.0); keepachangelog.com (CC BY 4.0); glincker/claude-code-marketplace (Apache-2.0) — unit-test-generator, qa-engineer, changelog-generator, code-migrator, performance-optimizer -->

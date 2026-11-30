@@ -199,7 +199,7 @@ These are why a pile of installed skills can be worse than none. Encode them in 
 
 ## The references
 
-Eighteen files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
+Twenty files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
 
 | File | Read it for |
 | --- | --- |
@@ -209,7 +209,9 @@ Eighteen files ship beside this one, each a hub that opens with an index: read t
 | `references/motion.md` | whether to animate, curves, choreography, gestures, the motion audit, cloning a reference |
 | `references/motion-stack.md` | GSAP mechanics, ScrollTrigger, and a scroll-driven page — the score, the shapes, the devices, the timeline, the diagnosis |
 | `references/graphics.md` | WebGL and shaders, SVG and Lottie, glass, ASCII, page transitions |
-| `references/code.md` | the code gate, the zero-comment rule, the ladder, the moments, changing code, debugging, Rust builds, React, versioning, release |
+| `references/code.md` | the code gate, the zero-comment rule, the ladder, the moments, changing code, debugging, Rust builds, React, tests, migration, versioning, release and its changelog |
+| `references/infra.md` | building and shipping — the gate, containers, CI, Kubernetes, deploy strategies, config and secrets, hooks, docs, the traps |
+| `references/integrations.md` | external systems — API auth and retries, webhook verification, database access, vendors, the traps |
 | `references/rust.md` | the Rust domain — borrowck by E-code, interior mutability, async and cancellation, types as proof, performance, the FFI boundary, the domains and the twelve Rust traps |
 | `references/gpui.md` | the native design system — the mental model, tokens with a mechanism each, components and states, focus and keys, lists, frames, tests, the twelve GPUI traps |
 | `references/review.md` | reviewing a change, a design review against the thirteen criteria, auditing a repo, the `shortcut:` ledger |
@@ -245,8 +247,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | A UI pattern that must not ship, or a finding that needs its ID | `references/ui-traps.md`, cited from `references/review.md` § Design review | `break-ui` | a trap named without its ID |
 | A design system to build, migrate or change | `references/design.md` § System, § One change, § Components | `shadcn` | a starter system the product does not call for |
 | One animation on the web | `references/motion.md` § Whether, § Curves | `animate` | `animate-expo` |
-| GSAP is the project's library | `references/motion.md` § Curves, `references/motion-stack.md` § GSAP | `gsap-core`, `gsap-timeline` | a GSAP answer before the gate, or `.delay()` chains |
-| GSAP in React or Next | `references/motion-stack.md` § GSAP | `gsap-react` | an unscoped selector, or a tween without `ctx.revert()` |
+| GSAP is the project's library, in plain JS or React/Next | `references/motion.md` § Curves, `references/motion-stack.md` § GSAP | `gsap-core`, `gsap-timeline`, `gsap-react` | a GSAP answer before the gate, `.delay()` chains, or a tween without `ctx.revert()` |
 | Scroll reveals across a set of sections | `references/motion.md` § Curves, § Choreography; then `references/agents.md` § Contract | `find-animation-opportunities` | animating every section by default |
 | A scroll-driven page or sequence, asked for by name | `references/motion-stack.md` § The scroll score | — | a section plan before the score |
 | GSAP ScrollTrigger on that page | `references/motion-stack.md` § ScrollTrigger | `gsap-scrolltrigger` | a trigger on a timeline child, or `scrub` with `toggleActions` |
@@ -257,8 +258,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | Route, page or shared-element transitions | `references/motion.md` | `vercel-react-view-transitions` | hand-rolled `AnimatePresence` routing |
 | One animation in React Native | outside this skill's scope — say so | `animate-expo` | `animate` |
 | Motion drops frames | `references/motion.md` § Audit | `animation-performance` | `review-animations` |
-| Audit motion in one diff or across a codebase | `references/motion.md` § Audit | `review-animations`, `improve-animations` | `animate` |
-| Find where motion should exist, too much motion, or an effect to name | `references/motion.md` § Audit | `find-animation-opportunities`, `remove-animations`, `animation-vocabulary` | `improve-animations` |
+| Audit motion in a diff or a codebase, find where it should exist, or name an effect | `references/motion.md` § Audit | `review-animations`, `improve-animations`, `find-animation-opportunities`, `remove-animations`, `animation-vocabulary` | `animate`, or an audit that names no unit |
 | WebGL, GLSL, Three.js, R3F, GLTF, particles, flow field or constellation | `references/motion.md` § Whether, `references/graphics.md` § WebGL | `shader-glsl`, `threejs-animation`, `particle-system` | GPU before the gate, or two skills in one turn |
 | GLSL fragment shader or GPU transition | `references/graphics.md` § Shaders | `shader-glsl` | hand-rolled noise for a full-screen effect |
 | Three.js scene, camera, GLTF blend, instancing, R3F | `references/graphics.md` § WebGL | `threejs-animation` | `scene.remove()` as cleanup |
@@ -274,8 +274,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | A Rust crate, binary, workspace, or a build failure — borrowck, lifetime, trait bound, `E0xxx`, an async or FFI boundary | `references/code.md` § Rust for the loop, then `references/rust.md` § Ownership or § Async for the cause | `clean-code`, `rust-skill` | a `.clone()` added to satisfy the borrow checker, or an API recalled from memory |
 | A GPUI window, view, component or token — a native Rust screen | `references/gpui.md` § The gate, then § Tokens or § The component | `gpui-test` | a web mental model ported to native, or a raw px |
 | A GPUI app's structure, focus, keys, lists, frame pacing or tests | `references/gpui.md` § The tree, § Interaction, § Frames, § Testing | `gpui-test`, `gpui-bench` | a retained-state construction inside `render`, or an unvirtualized list |
-| Review a diff, a commit or a PR, or answer one | `references/review.md` § A change, then § Receiving | `ponytail-review` | a finding with no concrete case, or agreeing before checking the code |
-| Audit a whole codebase, or find what to delete | `references/review.md` § A repo | `ponytail-audit` | file-by-file reading with no ranking |
+| Review a diff, a commit or a PR, or audit a whole codebase | `references/review.md` § A change, § Receiving, or § A repo | `ponytail-review`, `ponytail-audit` | a finding with no concrete case, or file-by-file reading with no ranking |
 | Where we deferred something, and the trigger to revisit | `references/review.md` § The ledger | `ponytail-debt` | treating a named limit as a bug |
 | A security audit, pen test, "find vulnerabilities", or report files requested | `references/security.md` § Gate, then § Phases; classes from § Classes | — | a finding with no principal, control or crossed boundary |
 | A security question, a triage, or a change to auth, sessions, permissions, uploads, payments or secrets | `references/security.md` § Verdicts, then § Classes | — | a severity on an unproven claim, or probing a live system |
@@ -288,11 +287,12 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | Work that splits across agents | `references/agents.md` § Contract, after the domain row | subagent tools, if present | two workers writing one file |
 | Integrate a library or technique you do not know, or "how do other sites do X?" | `references/agents.md` § Research card, before the domain row | `find-skills` | writing the API from memory, or copying the look instead of the structure |
 | Build, run or capture an executable, and the logs and screenshots it leaves | `references/workspace.md` § Runs, § Names | — | an artifact at the repo root, or a capture no ledger row can name |
+| A build, pipeline, container, manifest, deploy, environment, secret or README | `references/infra.md` § Gate, then § Build, § CI, § Run, § Release, § Config or § Docs | `docker-wizard`, `cicd-pipeline-builder`, `k8s-generator`, `deployment-manager`, `environment-manager`, `git-hooks-manager` | a Dockerfile or pipeline pasted without the gate, or a production change with no rollback digest |
+| An external API, a webhook, a database or a vendor MCP | `references/integrations.md` § Gate, then § APIs, § Webhooks, § Data or § Vendors | `api-connector`, `database-query`, `aident-skill` | a key in the source, a write with no idempotency key, or a query with no limit |
 | A long session, or a task repeating what an earlier one read | `references/context.md` § The chunk, § Read | — | re-reading a hub a live chunk covers |
-| Any commit, amend or push | `references/agents.md` § Git | — | a commit nobody asked for, a push nobody asked for |
-| A version number, a changelog entry, a tag or a release | `references/code.md` § Versioning | — | a bump decided by the size of the diff |
+| Any commit, amend, push, version bump, changelog entry, tag or release | `references/agents.md` § Git, `references/code.md` § Versioning | — | a commit nobody asked for, or a bump decided by the size of the diff |
 | Domain rules, services or data flows | `references/domain.md` | the four DDD skills, `patterns-of-enterprise-application-architecture`, `designing-data-intensive-applications` | any UI task |
-| A skill I do not have | the reference above it still governs | `find-skills` | — |
+| An installed skill, or one I do not have | `AGENTS.md` §15 before its first command; the reference above it still governs | `find-skills` | — |
 
 ## Visual tests
 
@@ -449,7 +449,7 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | `.cykeek/state.md` | every session, third, and at every gate transition | 10 lines |
 | `.cykeek/manifest.md` | at setup, and on every refresh | 12 lines |
 | `DESIGN.md` | only for UI, visual or motion work | 300 lines |
-| `.cykeek/skills.md` | only when a route is ambiguous | 320 lines |
+| `.cykeek/skills.md` | only when a route is ambiguous, or to write an activation row | 320 lines |
 | `.cykeek/components/<name>.md` | only for the component in hand | 60 lines |
 | `.cykeek/verify/<task>.md` | while a verification is open | 40 lines |
 | `.cykeek/research/<slug>.md` | while an unknown technology is being integrated | 25 lines |
@@ -468,11 +468,11 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | show block, `references/process.md` § Stops | at every stop | 5 lines, one question |
 | git gate, `references/agents.md` § Git | before any git write | 5 answers |
 | `references/process.md`, `references/design.md` | every task, or when its routing row names it | 300 lines each |
-| `references/code.md`, `references/gpui.md` | when their routing row names them | 260 and 300 lines |
+| `references/code.md`, `references/gpui.md` | when their routing row names them | 300 lines each |
 | `references/motion.md`, `references/motion-stack.md`, `references/graphics.md` | when their routing row names them | 300, 230 and 190 lines |
 | `references/review.md`, `references/security.md`, `references/ui-traps.md` | when their routing row names them, or a review cites a trap | 120, 260 and 140 lines |
 | `references/agents.md` | when its routing row names it | 300 lines |
-| `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md`, `references/rust.md` | when their routing row names them | 200, 60, 300, 260 and 240 lines |
+| `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md`, `references/rust.md`, `references/infra.md`, `references/integrations.md` | when their routing row names them | 200, 60, 300, 260, 240, 240 and 160 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
 | installed skills | only when the reference hands off | at most one at once |
 

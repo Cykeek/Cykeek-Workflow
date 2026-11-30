@@ -190,6 +190,22 @@ The assignment a worker gets is the contract and its rows — never the session 
 
 **While building.** One artifact at a time, in the smallest slice that can be rendered and judged. The project's vocabulary first: its tokens, components, patterns; a new abstraction earns its place at the third use, not the first. Dependencies, lockfiles and config are not touched while building. Leave the project runnable at every stopping point — a half-applied refactor is a broken session. Split only independent slices; two workers on one artifact overwrite each other.
 
+## Workflows
+
+Read when several steps run as one chain — a setup, a pre-commit, a release. The unit is the contract (`agents.md` § Contract), not a YAML file.
+
+| Field | Holds |
+| --- | --- |
+| step | one owner, one artifact, one assertion — a step with no assertion is a note |
+| input | the artifact the previous step wrote, by path |
+| when | a condition on data, never on hope; an unmet condition is a recorded skip, not a silent pass |
+| on failure | stop the chain, not just the step; a retry needs a different mechanism |
+
+- Twenty steps is the ceiling; a longer chain is two chains.
+- Run each step alone once before chaining — a failure inside a chain is two failures at once.
+- Every step writes its own ledger line; the chain's state is the last line, never a summary.
+- A chain that loses an artifact between steps is broken even when every step passed.
+
 ## Stops
 
 Five lines, nothing else, at every stop:

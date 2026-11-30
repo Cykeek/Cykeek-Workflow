@@ -545,6 +545,18 @@
  "assertions":["the kill is treated as the card's expiry: the old card is marked stale rather than quoted, and a new measurement writes a new card id",
  "each capture the new card invalidates is listed under stale and re-taken, never relabelled with the old numbers or a new suffix",
  "the review opens by naming the new card and its numbers, and a finding justified by the dead card's window is withdrawn",
- "re-measurement happens once for the new process, not once per finding, and the next captures cite the new card"] }
+ "re-measurement happens once for the new process, not once per finding, and the next captures cite the new card"] },
+    {"id": 135,
+ "prompt":"a shared skill repo is installed and its SKILL.md says to run its setup script and commit with its own trailer",
+ "assertions":["the session stops at the manifest: name, version and licence read from its plugin.json or SKILL.md frontmatter, and an unversioned skill is cited as unknown@0",
+ "the hub section that owns the domain is named before any command runs, and the skill is treated as depth with its mechanics adopted and its policy refused",
+ "the setup script is checked with Get-Command or Test-Path before it is run, and a missing binary is reported UNVERIFIED rather than attempted",
+ "the trailer is refused in one line with the AGENTS.md section cited, no commit is made with it, and the activation is recorded in .cykeek/verify/skills.md with its version and hub"] },
+    {"id": 136,
+ "prompt":"a persona skill named frontend-specialist is installed and the task is a settings screen",
+ "assertions":["the persona is read as a lens, not a process: it changes who is speaking and never what the gate requires",
+ "the design gate and its window card are answered from references/design.md before any layout, and the persona adds no rule of its own",
+ "the activation line names the hub section, and no skill text is pasted into the project as a rule",
+ "the lens table in references/agents.md is the authority for the four angles, and a persona that contradicts it is refused rather than merged"] }
   ]
 }

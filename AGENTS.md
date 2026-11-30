@@ -35,9 +35,9 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 18 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 20 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 134 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 136 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -91,6 +91,8 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the versioning rule, a bump or a release tag | `references/code.md` § Versioning | a bump decided by the size of the diff, or one version typed into five files |
 | Change the ui-sdk hub, a component rule or an agent-ready rule | `references/ui-sdk.md` § Paths, § Agent-ready | a bare `<input>` or a `role=` div next to an installed package, or an interface with no agent test |
 | Change the window card, a viewport rule or a responsive finding | `references/design.md` § Window, § Responsive | a re-probe per capture, or a resize to make the screenshot agree |
+| Change a container, pipeline, manifest, deploy, environment, secret or doc rule | `references/infra.md`, `references/integrations.md` | a pipeline without the gate, or a key outside a secret manager |
+| Change the skill-initialization protocol | §15, `SKILL.md` routing row | an activation with no version or no hub section |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
 
 ## 6. Ordering rules
@@ -163,6 +165,8 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a version bump or a release | the surface named, the delta classified, one source of truth, and the file, tag, changelog and artifact carrying the same string |
 | a Rust borrowck fix or an FFI boundary | the `E0xxx` named, the fix restructuring ownership rather than cloning, the four commands quoted, and every `unsafe` block cited by ID |
 | a viewport or responsiveness finding | the window card named with its DPR and theme, one card id reused across every case, and a re-measure only after the process, size, zoom or theme changed |
+| a skill activation | the init line names `name@version` and the hub section, `.cykeek/skills.md` holds the row, and no command ran before the capability check |
+| an absorbed skill | its ledger row names the destination section, the section's source comment counts it, and the routing row names it as depth only |
 | an interface an agent drives | every snapshot label present, a bare input or button reported as the finding, and the agent test run beside the measured window |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
@@ -185,13 +189,27 @@ A request naming a technology you cannot state from memory starts with a card, n
 
 When the user shares a skill repo, the unit is not a link: every skill lands somewhere, or the ledger says why not.
 
+0. **Manifest** — read `.claude-plugin/marketplace.json` and each skill's `plugin.json` before any body: name, version, licence, claimed scope. A plugin with no skill body, or a demo, is recorded as not absorbed with its reason.
 1. **Inventory** — every skill, its path and its line count, one row each in `.cykeek/verify/absorb-<domain>.md`.
 2. **Classify** — each item is a *rule* (changes a decision), a *mechanism* (a command, version, key or API), a *trap* (symptom → fix), or a *route* (depth that only matters installed). An item that is none of the four is recorded as not absorbed, with the reason.
 3. **Allocate** — one hub section per item, under that hub's cap, never two. A duplicate becomes a cross-link: Windows design defers to `design.md` § System, native tokens to `gpui.md` § Tokens.
 4. **Compress** — the decision, the mechanism that enforces it, the failure it prevents. A table where three items share fields, one line per trap, no copied tutorial.
 5. **Route** — `SKILL.md` rows keyed by the artifact being produced, naming the upstream skill as depth that happens to be installed.
-6. **Prove** — the ledger's rows equal the count the hub's source comment claims, and the hub's index reaches every one of them.
+6. **Prove** — the ledger's rows equal the count the hub's source comment claims, the hub's index reaches every one of them, and each absorbed skill passed §15 once, its version in the row.
 
-The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines and thirty-nine became one of 179, and a session reads one section of it.
+The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines and thirty-nine became one of 179, and a session reads one section of it. Twenty-three marketplace skills became two hubs of 141 and 86 lines, sections in `code.md`, `review.md`, `security.md` and `process.md`, and four persona routes; the demo plugin stayed out, with its reason in the ledger.
+
+## 15. Initializing an installed skill
+
+An installed skill arrives knowing nothing about this project's contract, ledger or gates. Initialization runs before its first command, on the skill's own manifest, not its reputation.
+
+1. **Manifest first** — read its `SKILL.md` frontmatter and its `plugin.json` or marketplace entry. Record `name@version`; a skill with no version is `unknown@0` and is cited that way in every report.
+2. **Owner** — name the hub section that owns the domain (§5) and the project file the change lands in. If no hub owns it, the skill is depth: follow its mechanics, never its policy.
+3. **Precedence** — the user > this file > `SKILL.md` > the hub > the skill. A skill that contradicts a gate, the zero-comment rule, a budget or a stop is refused in one line, with the section number cited.
+4. **Capability** — every binary, package or endpoint the skill names is checked before use (`Get-Command`, `Test-Path`, a `--version`). Absent is `UNVERIFIED`, never "try it and see".
+5. **State it** — one line, then work: `skill: <name>@<version> · hub: references/<file>.md § <section> · adds: <mechanism> · refuses: <policy it would set>`.
+6. **Record it** — `.cykeek/skills.md`, one row per activation: date · skill · version · hub · what it added. A skill used twice in a session keeps its first row.
+
+A persona skill is a lens (`references/agents.md` § Four lenses), not a process: it changes who is speaking, never what is required. Never run a skill's setup, install or migration command before steps 1–4, and never let its quick start reorder §0.
 
 <!-- cykeek:end -->

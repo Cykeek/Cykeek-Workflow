@@ -30,6 +30,8 @@ Five targets, one protocol. A change → § A change. A render → § Design rev
 
 **The Rust pass.** A Rust diff names its E-code and the mechanism that fixed it, holds no guard across an `.await`, cites every `unsafe` block by ID, and comes with the four commands' exit codes (`code.md` § Rust, `rust.md`). A `.clone()` where the borrow checker asked a question is a Must fix.
 
+**The PR pass.** A PR answers five things before the diff is read: what changed, why now, how it was tested, what it leaves out, what to look at first. Review the scope before the code — a PR that does two things is two reviews, and one of them is unowned. Quote the check that ran; "CI is green" is the author's claim, not a measurement. Commits stay atomic and the message says why; a fix for review feedback is squashed or explained, never appended as "fix typo". A comment is resolved or deferred in § The ledger — silence is neither.
+
 **3. Before it is a finding.**
 
 - It needs a concrete case: this input, that situation, this wrong result. No case, no finding.
