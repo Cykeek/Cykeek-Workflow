@@ -209,7 +209,7 @@ Sixteen files ship beside this one, each a hub that opens with an index: read th
 | `references/motion.md` | whether to animate, curves, choreography, gestures, the motion audit, cloning a reference |
 | `references/motion-stack.md` | GSAP mechanics, ScrollTrigger, and a scroll-driven page — the score, the shapes, the devices, the timeline, the diagnosis |
 | `references/graphics.md` | WebGL and shaders, SVG and Lottie, glass, ASCII, page transitions |
-| `references/code.md` | the code gate, the zero-comment rule, the ladder, the moments, changing code, debugging, Rust builds, React, release |
+| `references/code.md` | the code gate, the zero-comment rule, the ladder, the moments, changing code, debugging, Rust builds, React, versioning, release |
 | `references/gpui.md` | the native design system — the mental model, tokens with a mechanism each, components and states, focus and keys, lists, frames, tests, the twelve GPUI traps |
 | `references/review.md` | reviewing a change, a design review against the thirteen criteria, auditing a repo, the `shortcut:` ledger |
 | `references/security.md` | a security audit or question — the gate, the verdicts, the coverage ledger, the classes by surface |
@@ -286,11 +286,11 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | Figma to code | `references/platform.md` § Figma | `figma-design-to-code` | `figma-use` |
 | Write into Figma | outside this skill's scope — say so | `figma-use` | `figma-design-to-code` |
 | Work that splits across agents | `references/agents.md` § Contract, after the domain row | subagent tools, if present | two workers writing one file |
-| Integrate a library or technique you do not know | `references/agents.md` § Research card, before the domain row | `find-skills` | writing the API from memory |
-| "How do other sites do X?" | `references/agents.md` § Research card | — | copying the look instead of the structure |
+| Integrate a library or technique you do not know, or "how do other sites do X?" | `references/agents.md` § Research card, before the domain row | `find-skills` | writing the API from memory, or copying the look instead of the structure |
 | Build, run or capture an executable, and the logs and screenshots it leaves | `references/workspace.md` § Runs, § Names | — | an artifact at the repo root, or a capture no ledger row can name |
 | A long session, or a task repeating what an earlier one read | `references/context.md` § The chunk, § Read | — | re-reading a hub a live chunk covers |
 | Any commit, amend or push | `references/agents.md` § Git | — | a commit nobody asked for, a push nobody asked for |
+| A version number, a changelog entry, a tag or a release | `references/code.md` § Versioning | — | a bump decided by the size of the diff |
 | Domain rules, services or data flows | `references/domain.md` | the four DDD skills, `patterns-of-enterprise-application-architecture`, `designing-data-intensive-applications` | any UI task |
 | A skill I do not have | the reference above it still governs | `find-skills` | — |
 

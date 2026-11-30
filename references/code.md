@@ -1,6 +1,6 @@
 # Code
 
-**Index** — Gate · Comments · Moments · Ladder · Changing code · Debug · Rust · React · Release. Read the sections the routing row names, not the file.
+**Index** — Gate · Comments · Moments · Ladder · Changing code · Debug · Rust · React · Versioning · Release. Read the sections the routing row names, not the file.
 
 ## Gate
 
@@ -180,6 +180,65 @@ Every `unsafe` block is one of three things: an abstraction safe code cannot exp
 
 **Before committing.** Lint, accessibility, bundle size and architecture, in that order — then a regression check on what changed. If the project has its own check script, run it; never install a toolchain just to verify.
 
+## Versioning
+
+**A version is a promise about what a consumer must change, not a label for how much work happened.** The field holds `1.4.2` — three integers, no `v`, no `1.4`, no `1.4.2.0`.
+
+**The gate — five answers, one line each, before a number moves.**
+
+| Ask | Answer by naming |
+| --- | --- |
+| What is the public surface? | the thing another person or system depends on, written where they can read it |
+| What did this change do to it? | added, fixed or broke — against that surface, not the diff size |
+| Which number follows? | the single bump the delta forces, from the table below |
+| Where is the one source? | the file that holds it; every other copy is derived or deleted |
+| What proves the release? | the tag, the changelog line, and the old → new pair |
+
+**The rules**, compressed from the spec: declare the surface first, then `X.Y.Z` as integers with no leading zeros and numeric order — `1.9.0 < 1.10.0`. A released version is immutable: fix forward with a new number, never republish or move a tag. `0.y.z` is initial development and promises nothing; `1.0.0` defines the API, and every later bump is judged against that surface. PATCH fixes wrong behaviour behind the same surface. MINOR adds compatibly, or marks something deprecated, and resets patch to 0. MAJOR changes the surface incompatibly and resets minor and patch to 0. A pre-release is `-` and dot-separated ASCII alphanumerics or hyphens, non-empty, with no leading zero in a numeric identifier, and it sorts below its release. Build metadata is `+` and is ignored by precedence: `1.0.0+a` and `1.0.0+b` are equal. Precedence compares major, minor and patch numerically, then identifiers left to right — numeric identifiers numerically, alphanumeric ones in ASCII order, numeric below alphanumeric, a larger set above its prefix.
+
+`1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-alpha.beta < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0` — `beta.11` above `beta.2` because numerics compare as numbers; a string sort gets this and `1.10.0` wrong.
+
+**The surface, by project.** SemVer assumes a library; every project has one, and it is whatever someone else must change to keep working.
+
+| Project | The public surface |
+| --- | --- |
+| Package, crate, library | exports, signatures, types, feature flags, MSRV, supported platforms |
+| CLI | subcommands, flags, exit codes, stdout format, config keys and defaults |
+| Service or API | routes, methods, request and response schemas, auth, error codes, rate limits |
+| Website or page | URLs, form field names, query parameters, integration hooks, structured data |
+| Dashboard or app | workflows, saved and imported data shapes, deep links, shortcuts, storage keys |
+| Windows or native app | package identity and family name, file associations, protocol activations, app-data schema, update channel |
+
+**The bump, decided.**
+
+| Delta | Number |
+| --- | --- |
+| remove or rename an export, route, flag, config key, column or storage key | MAJOR |
+| change a default, tighten validation, or drop an OS or runtime you supported | MAJOR |
+| change stored data without a migration that reads the old shape | MAJOR |
+| add an optional route, flag, parameter or import that changes nothing by default | MINOR |
+| mark something deprecated while it still works | MINOR |
+| fix wrong behaviour behind the same surface | PATCH |
+| refactor, dependency bump or performance work with no surface change | PATCH |
+| docs, tests, CI or a build script only | no release |
+
+**Deprecation is a minor, removal is a major** — docs and changelog first, one minor that still works, then remove. Removing what you deprecated in the same release is a broken promise, not a versioning slip.
+
+**The mechanics.** One source of truth (`package.json` `version`, `Cargo.toml` `[package] version` or `version.workspace = true`, .NET `<Version>` in `Directory.Build.props`), everything else derived. The tag carries the `v`, the version does not: `git tag -a v1.4.2 -m "1.4.2"`. In .NET, `AssemblyVersion` is four-part and cannot hold a pre-release, `InformationalVersion` carries `1.4.2-rc.1+sha`, and MSIX `Identity Version` is four parts with the last fixed at 0, only ever rising — a package version, not this one. Pre-releases publish to a pre-release dist-tag, never `latest` (`npm publish --tag next`). The changelog holds one section per version, newest first, grouped Added / Changed / Fixed / Deprecated / Removed / Security, with the date.
+
+**Traps.**
+
+- `SV-01` a version list sorted as strings — `1.10.0` before `1.9.0`; compare parsed integers.
+- `SV-02` `v1.2.3`, `1.2` or `1.2.3.4` stored as the version — the field holds `1.2.3`; the first is a tag name and the rest are other versioning schemes.
+- `SV-03` `01.2.3`, or `-rc.01` — leading zeros are invalid in the core and in a numeric pre-release identifier.
+- `SV-04` build metadata deciding order — `+2` does not outrank `+1`; two versions that differ only there are equal.
+- `SV-05` a major bump for a refactor, a rename no consumer sees, or a docs change — the number stops meaning anything.
+- `SV-06` a breaking change in a patch "because it is small" — release the major, or restore compatibility in a patch and warn.
+- `SV-07` a pre-release as `latest`, or one `-rc` identifier reused for different content.
+- `SV-08` the file, the tag, the changelog and the artifact disagreeing — the release failed, whatever the code does.
+
+**Never** a number with no declared surface, a released number reused, a major for appearances, a patch for a break, or a pre-release on `latest`.
+
 ## Release
 
 **When:** the work will face real traffic, real failure, or when a test suite has grown beyond what it guards.
@@ -188,4 +247,4 @@ Every `unsafe` block is one of three things: an abstraction safe code cannot exp
 
 **Prune tests that guard nothing.** Keep a test only if it changes when the intended behaviour changes, and fails when that behaviour regresses; if another test already guards the same behaviour, delete the copy. Delete tests that depend on **the past** — asserting that removed code stays gone; restoring it would be a decision, not a regression. **The shape** — file layout, internal names, call order, private helpers; they fail on refactors that change nothing observable. **The framework** — that the ORM maps, the router routes, the library works. **Trivia** — getters, constants, config echoes, constructors. A test that guards no behaviour is not free: it costs runtime, and it teaches the next person to edit assertions until the build turns green.
 
-<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests; morganlinton/BeautifulRust (MIT) — rust-best-practices § 2, § 8, § 11, § 13; actionbook/rust-skills (MIT) — unsafe-checker rules, m01–m15 -->
+<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests; morganlinton/BeautifulRust (MIT) — rust-best-practices § 2, § 8, § 11, § 13; actionbook/rust-skills (MIT) — unsafe-checker rules, m01–m15; semver.org 2.0.0 (CC BY 3.0); keepachangelog.com (CC BY 4.0) -->

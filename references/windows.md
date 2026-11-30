@@ -113,6 +113,7 @@ Read `design.md` § System for the decisions, this section for the mechanism.
 - Two packaged worktrees collide over one identity. Give each its own, or package one at a time.
 - The Store takes the same manifest and a certificate it trusts; it does not take a development certificate.
 - An installed package must be trusted to launch at all — an untrusted signature fails before the first line of the app runs.
+- `Identity Version` in the manifest is four parts, the last fixed at 0, and may only rise — it is the package version, not the product's semver, which travels in `InformationalVersion` (`code.md` § Versioning).
 
 ## Signing
 
