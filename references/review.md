@@ -51,7 +51,7 @@ Close with `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`, `Lean: -<N> lines 
 
 ## Design review
 
-A review starts by saying what it looked at: the window it was rendered in — `1536×824 @1.25`, the DPR and the theme — and whether the evidence is a screenshot, a live render, a Figma frame, or the source alone. Source alone is not a visual review — say so and ask for the render.
+A review starts by saying what it looked at: the window card it was rendered in (`design.md` § Window) — `card: w1 · 1536×824 @1.25`, DPR and theme, read once and reused — and whether the evidence is a screenshot, a live render, a Figma frame, or the source alone. A card whose process was killed is stale: re-measure, say so, and never review against the old numbers. Source alone is not a visual review — say so and ask for the render.
 
 - **Audit** — item by item against a list, each item present, partial or missing, and whether it matters (`checklist-design`, when installed). **Critique** — a quick honest pass on hierarchy, layout, type, colour, accessibility, interaction, polish. Say which one before starting.
 - Look at the render, not the diff. Say what the window shows first — its size, its theme, the state on screen, the one thing you did not expect — then hierarchy, alignment, rhythm, type scale, colour harmony, contrast, focus visibility, keyboard reach, and nothing overflowed at the width it is actually used at. A layout that only works once the window is resized to the case is the finding, not the proof.

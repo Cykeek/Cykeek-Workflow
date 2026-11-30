@@ -63,8 +63,9 @@ This is also how a subagent earns its cost. A worker whose return is a paragraph
 | a crate's docs and examples | 7 days | a minor release changes the answer |
 | release notes and a changelog | 365 days | history does not change |
 | the project's lockfile, config or source | 0 | always read the disk; a cache here is a lie |
+| a measured window card | the browser process | a resize, a zoom or a theme change replaces it; a kill is the expiry |
 
-A stale card re-checks one claim, not the topic: the nine slots stay, one line changes, and the date moves. A card rebuilt from scratch because it aged is the expensive way to do nothing.
+A stale card re-checks one claim, not the topic: the nine slots stay, one line changes, and the date moves. A card rebuilt from scratch because it aged is the expensive way to do nothing. The window card (`design.md` § Window) is the harness's version: read before every capture, rebuilt only when its process, size, zoom or theme changed.
 
 ## Budgets
 

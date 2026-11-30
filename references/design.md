@@ -1,6 +1,6 @@
 # Design
 
-**Index** — Gate · Card · UX · Direction · Style · Copy · Responsive · System · One change · Components. Read the sections the routing row names, not the file.
+**Index** — Gate · Card · UX · Direction · Style · Copy · Responsive · Window · System · One change · Components. Read the sections the routing row names, not the file.
 
 Read when building or reshaping a screen, choosing its direction, writing the copy, or reviewing a render. Motion decisions live in `motion.md`; the design-review protocol is `review.md` § Design review.
 
@@ -187,6 +187,26 @@ Report the breaks before fixing them — several are design decisions, not bugs.
 - [ ] the project's tokens, not invented values
 - [ ] the render looked at, not just built — and the deltas named
 - [ ] Android work: not this file's phone rules — window classes, dp and insets are `platform.md` § Android; 44px targets, sticky hover and `100vh` do not transfer
+
+## Window
+
+A window is measured once per process, named once, and cited for the rest of the session. The card lives at `.cykeek/verify/window.md`; a capture, a V case, a review and a report read it rather than probing again.
+
+```
+card: w1
+process: tab 7f3a · Chrome 141 · alive
+window: 1536x824 @1.25 · chrome · dark
+measured: 2026-11-28 14:02
+stale: V2-390-r2.png — resized after the capture
+```
+
+- **Order: probe → card → cases → captures → review.** A finding raised before the card exists is a hypothesis; a review that cites no card is not a review.
+- **Probe once, with one call:** `[innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]`, plus the zoom, the chrome and the theme. The first measurement writes the card; every later capture and case quotes `card: w1`, never a new probe.
+- **One live process, one card.** A second tab, browser or device gets its own id — an overwrite makes two windows look like one. A native card records the window class and size on Android, the px, DPI and theme on Windows.
+- **The card stays fresh until one of four changes:** the process is killed or restarted, the window is resized, the zoom or DPR moves, the theme flips. Then measure again, write a new `card:` id, and list every capture that no longer matches under `stale:` — a stale capture is re-taken, never relabelled.
+- **Compare the card to the layout before calling it broken.** 1229 CSS px at 125% zoom has already switched a 1280 breakpoint; the gap between the card's number and the case's expectation is the finding, and a resize that makes the screenshot agree is not.
+- **Reuse is the default.** The same window is not re-measured per finding, per stop or per round; one card covers the session, and a second probe without one of the four changes is the duplicate process to refuse.
+- **No tool, no card.** Without a browser the card reads `UNVERIFIED — no window`, every capture inherits it, and a number recalled from an earlier session is not a measurement.
 
 ## System
 

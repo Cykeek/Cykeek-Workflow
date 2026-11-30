@@ -57,7 +57,7 @@ S4 pricing  none — a static table, motion would fight scanning
 open: S3 → applier, order #4
 ```
 That status line is what the orchestrator reads. Not three reports to reconcile.
-- **Facts travel sideways, decisions travel up.** A worker may ask another for a token, a viewport result, or an interface it changed; it may not ask another to choose, approve, or restate the plan.
+- **Facts travel sideways, decisions travel up.** A worker may ask another for a token, the window card, or an interface it changed; it may not ask another to choose, approve, or restate the plan.
 - Where the harness messages peers directly, that is the same rule and this file is still the record.
 - A restarted worker resumes from this file. That is where the savings compound: nothing has to be explained twice.
 ### Receipts

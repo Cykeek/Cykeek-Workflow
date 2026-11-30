@@ -533,6 +533,18 @@
  "assertions":["the routing row opens references/code.md § Rust for the loop and references/rust.md § Ownership for the cause, and the error is answered by its E-code, not by the line the span points at","E0502 is named as an immutable borrow alive while a mutable one starts, and the fixing row is chosen: entry() instead of get-then-insert, the key computed into an owned value first, or the read's scope ended","the fix restructures the borrow or its order; the map is not cloned, no RefCell is introduced to silence the checker, and no #[allow] lands","the four commands from code.md § Rust run in order and their exit codes are quoted, with a test that fails before the fix","the report names the mechanism, cites § Ownership, and states what is still unsafe"] },
     {"id": 132,
  "prompt":"an async worker holds a std::sync MutexGuard across an .await while a C++ callback can unwind back into Rust",
- "assertions":["references/rust.md § Async is cited: the guard is scoped before the await so the future stays Send, and blocking work moves to spawn_blocking","the select! arm is checked for cancellation safety, and a bounded channel replaces the unbounded one so overload becomes backpressure","§ Unsafe and FFI is cited: catch_unwind at the boundary, repr(C) on the crossed struct, no String or Vec crossing by value, and the callback's user-data lifetime is written down","every unsafe block cites an ID from code.md § Rust and carries its SAFETY statement, and no second ID scheme is invented","a test fails before the fix, the four commands are re-run with their exit codes quoted, and what could not be checked is named"] }
+ "assertions":["references/rust.md § Async is cited: the guard is scoped before the await so the future stays Send, and blocking work moves to spawn_blocking","the select! arm is checked for cancellation safety, and a bounded channel replaces the unbounded one so overload becomes backpressure","§ Unsafe and FFI is cited: catch_unwind at the boundary, repr(C) on the crossed struct, no String or Vec crossing by value, and the callback's user-data lifetime is written down","every unsafe block cites an ID from code.md § Rust and carries its SAFETY statement, and no second ID scheme is invented","a test fails before the fix, the four commands are re-run with their exit codes quoted, and what could not be checked is named"] },
+    {"id": 133,
+ "prompt":"the pricing page looks broken at 390 in the agent's capture, and the agent opens a second tab to re-check the width",
+ "assertions":["references/design.md § Window is read before any capture, and the first call writes .cykeek/verify/window.md with card, process, window, DPR, zoom, theme and measured",
+ "a second tab is a second card with its own id, never an overwrite of the first, and the original card is cited for every case that runs in it",
+ "the finding is the gap between the card's CSS width and the layout's breakpoint — 1229 at 125% zoom has already switched a 1280 rule — and no resize, media query or clamp is added to make the screenshot agree",
+ "the card is reused for every case, stop and round in the session, and a probe that repeats without a process, size, zoom or theme change is refused as the duplicate it is"] },
+    {"id": 134,
+ "prompt":"the browser process was killed mid-review and yesterday's capture no longer matches the page",
+ "assertions":["the kill is treated as the card's expiry: the old card is marked stale rather than quoted, and a new measurement writes a new card id",
+ "each capture the new card invalidates is listed under stale and re-taken, never relabelled with the old numbers or a new suffix",
+ "the review opens by naming the new card and its numbers, and a finding justified by the dead card's window is withdrawn",
+ "re-measurement happens once for the new process, not once per finding, and the next captures cite the new card"] }
   ]
 }

@@ -204,7 +204,7 @@ Eighteen files ship beside this one, each a hub that opens with an index: read t
 | File | Read it for |
 | --- | --- |
 | `references/process.md` | every task — the eight gates, the receipt, discovery and the write path, the inner loops, triage, dispatch, stops, resume |
-| `references/design.md` | the design gate, then UX and hierarchy, direction, tokens, copy, responsive; the system — its source of truth, one change, components |
+| `references/design.md` | the design gate, then UX and hierarchy, direction, tokens, copy, responsive; the measured window and its card; the system — its source of truth, one change, components |
 | `references/ui-traps.md` | the trap catalogue — 95 behaviour traps in four buckets, each cited by ID |
 | `references/motion.md` | whether to animate, curves, choreography, gestures, the motion audit, cloning a reference |
 | `references/motion-stack.md` | GSAP mechanics, ScrollTrigger, and a scroll-driven page — the score, the shapes, the devices, the timeline, the diagnosis |
@@ -240,7 +240,7 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | Closing pass on copy and charts | `references/design.md` § Copy | `unslop-ui` | `design-taste-frontend` |
 | Design review of a screenshot or URL | `references/review.md` § Design review | `checklist-design` | `web-design-guidelines` |
 | Polish one component interaction, or a code-level UI and accessibility audit | `references/design.md` § UX | `emil-design-eng`, `web-design-guidelines` | `checklist-design` |
-| Web app on a phone | `references/design.md` § Responsive | `mobile-native` | `animate-expo` |
+| Web app on a phone, or a layout that breaks at the measured window | `references/design.md` § Responsive, then § Window | `mobile-native` | a resize to make the screenshot agree, or a re-probe per capture |
 | Worst-case data and edge cases | `references/design.md` § UX | `break-ui` | `checklist-design` |
 | A UI pattern that must not ship, or a finding that needs its ID | `references/ui-traps.md`, cited from `references/review.md` § Design review | `break-ui` | a trap named without its ID |
 | A design system to build, migrate or change | `references/design.md` § System, § One change, § Components | `shadcn` | a starter system the product does not call for |
@@ -304,7 +304,7 @@ A build that compiles and a suite that passes prove the code runs. They prove no
 | V2 | `/pricing` | 390×844 @3 | tiers stack, no horizontal scroll | FAIL |
 | V3 | hero CTA hover | 1536×824 @1.25 | hover fill, press feedback, no layout shift | UNVERIFIED |
 
-A window is measured, never imposed: `innerWidth × innerHeight`, `devicePixelRatio`, the zoom, the surface chrome and the theme, written down before the capture and named in the cell — `1536×824 @1.25 · Chrome`; one call settles it on the web: `[innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]`. A 1536-px screen at 125% zoom reports 1229 CSS px, so a layout that switches at 1280 has already switched, and the number belongs in the cell as the window reports it, not as the screen is sold. Capture the product in the windows it is actually used in; never resize it to a number it never runs at, because the layout you then judge is a layout nobody sees. The ladder's widths are design states to check, and the measured window is the proof. A delta is fixed in the rule the window exposed, never in a media query, a `clamp()` or a breakpoint invented so a screenshot matches its case. On Android the window is the window class and its size, rendered through an emulator, a device or Robolectric — `platform.md` § Android. On Windows it is the window in px, the DPI scale and the theme, rendered through the installed package — `windows.md` § Launch verification and testing.
+A window is measured, never imposed: `innerWidth × innerHeight`, `devicePixelRatio`, the zoom, the surface chrome and the theme, written down before the capture and named in the cell — `1536×824 @1.25 · Chrome`; one call settles it on the web: `[innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]`. A 1536-px screen at 125% zoom reports 1229 CSS px, so a layout that switches at 1280 has already switched, and the number belongs in the cell as the window reports it, not as the screen is sold. Capture the product in the windows it is actually used in; never resize it to a number it never runs at, because the layout you then judge is a layout nobody sees. The ladder's widths are design states to check, and the measured window is the proof. A delta is fixed in the rule the window exposed, never in a media query, a `clamp()` or a breakpoint invented so a screenshot matches its case. On Android the window is the window class and its size, rendered through an emulator, a device or Robolectric — `platform.md` § Android. On Windows it is the window in px, the DPI scale and the theme, rendered through the installed package — `windows.md` § Launch verification and testing. One probe per session, not per capture: the numbers live in a card (`design.md` § Window) that every case and capture cites, until the process is killed or the window, zoom or theme changes.
 
 Three states and no others: PASS, FAIL with the measured delta, UNVERIFIED with the missing capability. A suite holding a single FAIL or a single UNVERIFIED is a failing suite. There is no mostly done.
 
@@ -322,7 +322,7 @@ Silence is not approval. A green build is not approval. "Tests pass" is not appr
 1. Turn the brief or the attachment into numbered cases: one observable assertion each.
 2. Discover the surface, and mark unmappable cases UNVERIFIED.
 3. Dive the stops in order — reached the way a user would, by nav, hash or scroll — capturing each separately. A single full-page screenshot is not a dive.
-4. Read the capture back before judging it: the window, its DPR, the theme, the scroll position, and the one thing in the image you did not expect. Then record PASS or the measured delta — two numbers where they differ. The expectation is a hypothesis; the capture is the evidence.
+4. Read the capture back before judging it: against the window card — its numbers, DPR, theme, scroll position — and the one thing in the image you did not expect. Then record PASS or the measured delta — two numbers where they differ. The expectation is a hypothesis; the capture is the evidence.
 5. Fix the deltas, and only the deltas, in the layout rule the window exposed — never by retuning a breakpoint until the screenshot agrees.
 6. Re-dive from the first case. A fix at one stop routinely breaks another.
 7. Repeat until one of the two exit conditions holds.

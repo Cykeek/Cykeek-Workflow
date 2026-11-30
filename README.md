@@ -97,7 +97,7 @@ So visual checks are test cases. Each is a stop, a measured window, an assertion
 | V2 | `/pricing` | 390×844 @3 | tiers stack, no horizontal scroll | FAIL |
 | V3 | hero CTA hover | 1536×824 @1.25 | hover fill, press feedback, no shift | UNVERIFIED |
 
-A window is measured, not imposed. Before the first capture the agent writes down what the window actually is — `innerWidth × innerHeight`, `devicePixelRatio`, the zoom, the browser or native chrome, the theme — and the case names that window, `1536×824 @1.25`, never a target width. The capture is taken at the size the product is really used at, because a layout judged at a size nobody runs is a layout nobody has seen. And when the image disagrees with the expectation, the image wins about what is and the design wins about what should be: the delta is recorded as two numbers, the expectation named as the hypothesis it was, and the fix lands in the layout rule the window exposed — never in a media query, a `clamp()` or a breakpoint added until the screenshot agrees. That reflex is how an agent breaks a page that was right. The capture then travels with the claim — the window on the line above the image, the delta in the sentence below it — because a described screenshot is a claim about an image nobody saw.
+A window is measured, not imposed. Before the first capture the agent writes down what the window actually is — `innerWidth × innerHeight`, `devicePixelRatio`, the zoom, the browser or native chrome, the theme — and the case names that window, `1536×824 @1.25`, never a target width. The measurement is made once per browser process and kept in a card — `card: w1 · 1536×824 @1.25 · chrome · dark` — that every later capture, case and review cites, so the same window is never re-probed per screenshot; a killed process, a resize, a zoom or a theme change is what starts a new card and a new round. The capture is taken at the size the product is really used at, because a layout judged at a size nobody runs is a layout nobody has seen. And when the image disagrees with the expectation, the image wins about what is and the design wins about what should be: the delta is recorded as two numbers, the expectation named as the hypothesis it was, and the fix lands in the layout rule the window exposed — never in a media query, a `clamp()` or a breakpoint added until the screenshot agrees. That reflex is how an agent breaks a page that was right. The capture then travels with the claim — the window on the line above the image, the delta in the sentence below it — because a described screenshot is a claim about an image nobody saw.
 
 The run continues until one of two things happens: every case reads PASS, or you explicitly accept the remaining deltas, which are then recorded with the date and the reason. Silence is not approval, and a green build is not approval.
 
@@ -285,7 +285,7 @@ references/         eighteen hubs, each opened at its named sections:
                     process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    one hundred thirty-two cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    one hundred thirty-four cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
@@ -294,7 +294,7 @@ evals/evals.json    one hundred thirty-two cases: cold start, tailoring, merge s
                     the security gate, the three verdicts, the coverage ledger,
                     the harness gate and the serial sentence, resume from the ledger,
                     hub sections and hub caps, the design-system rules and the trap IDs,
-                    Rust builds, unsafe IDs, borrowck fixes and FFI boundaries, chunked context, artifact discipline, dispatch by default,
+                    Rust builds, unsafe IDs, borrowck fixes and FFI boundaries, the window card and its reuse, chunked context, artifact discipline, dispatch by default,
                     GPUI windows, the native token ladder and the frame traps, Windows packaging,
                     signing, launch proof and the dump ladder, the ui-sdk route and its agent bridge
 README.md           this file

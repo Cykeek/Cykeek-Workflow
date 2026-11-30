@@ -40,7 +40,7 @@ task: checkout-empty-states
 command: cargo run --quiet -- --checkout empty
 binary: target/debug/cykeek-sample
 round: 2 · 2026-11-28 14:02
-window: 1536x824 @1.25 · chrome · dark
+window: card w1 · 1536x824 @1.25 · chrome · dark
 exit: 0
 cases: V1 1440 PASS · V2 390 PASS · V3 1440 UNVERIFIED — no hover on a headless run
 captures: captures/V1-1440-r2.png, captures/V2-390-r2.png
@@ -56,6 +56,7 @@ Twelve lines is the cap; these nine are the ones a later session would otherwise
 - Directories and files: lowercase kebab, no spaces, no capitals, no dates in the name. The ledger carries the date; the filename carries the identity.
 - Round numbers are mandatory. A capture without `r<n>` cannot be told from its replacement, which is how `final.png` and `final-final.png` are born.
 - One capture per case per viewport per round. A second is a new round, not a suffix.
+- The width is the card's number (`design.md` § Window); a new card id — a resize, a zoom change, a kill — starts a new round, and every capture it invalidates is listed under the card's `stale:`.
 - Banned outright: `screenshot.png`, `test.png`, `final.png`, `copy/`, `old/`, `new/`, `assets/tmp/`, anything ending in `(1)`.
 
 ## Never
