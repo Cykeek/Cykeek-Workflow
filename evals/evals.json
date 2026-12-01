@@ -557,6 +557,18 @@
  "assertions":["the persona is read as a lens, not a process: it changes who is speaking and never what the gate requires",
  "the design gate and its window card are answered from references/design.md before any layout, and the persona adds no rule of its own",
  "the activation line names the hub section, and no skill text is pasted into the project as a rule",
- "the lens table in references/agents.md is the authority for the four angles, and a persona that contradicts it is refused rather than merged"] }
+ "the lens table in references/agents.md is the authority for the four angles, and a persona that contradicts it is refused rather than merged"] },
+    {"id": 137,
+ "prompt":"make this dashboard feel like Apple's liquid glass — it is a white page with a data table on it",
+ "assertions":["the gate is answered before any CSS: the backdrop is named as absent, and the flat page is reported as the blocker rather than blurred over",
+ "the answer separates frost from bend — `backdrop-filter: blur()` alone is called a frosted panel, never Liquid Glass",
+ "the bevel is quoted as the distance-field lip, x from the edge and 1 - sqrt((2 - x) * x) of the bevel, with the rim lit from one key direction",
+ "no `feTurbulence` noise is offered as refraction, and the reduced-transparency panel is named before the first line of CSS"] },
+    {"id": 138,
+ "prompt":"this React settings screen should be glass, the project already depends on glisse",
+ "assertions":["the installed library is recognized and its own rules are read, with `Glass` used for surfaces and the existing controls left as the glass they already are",
+ "what is behind the glass is marked with `data-glisse-backdrop` and served same-origin or with crossOrigin anonymous",
+ "the surface is configured through `--lg-*` variables and the `variant`, `tint` and `interactive` props, with no override of the components' own CSS",
+ "contrast is measured over the rendered backdrop, and the library's reduced-transparency and reduced-motion handling is left in place rather than re-implemented"] }
   ]
 }

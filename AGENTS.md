@@ -35,9 +35,9 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 20 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 21 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 136 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 138 cases in `evals/evals.json`, assertions in plain English |
 | Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
 
 ## 3. Session start
@@ -91,6 +91,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the versioning rule, a bump or a release tag | `references/code.md` § Versioning | a bump decided by the size of the diff, or one version typed into five files |
 | Change the ui-sdk hub, a component rule or an agent-ready rule | `references/ui-sdk.md` § Paths, § Agent-ready | a bare `<input>` or a `role=` div next to an installed package, or an interface with no agent test |
 | Change the window card, a viewport rule or a responsive finding | `references/design.md` § Window, § Responsive | a re-probe per capture, or a resize to make the screenshot agree |
+| Change a glass surface, its bevel, or a "make it Apple-like" answer | `references/glass.md` § Gate, § Bevel, § Material | `backdrop-filter` called Liquid Glass, or `feTurbulence` noise as refraction |
 | Change a container, pipeline, manifest, deploy, environment, secret or doc rule | `references/infra.md`, `references/integrations.md` | a pipeline without the gate, or a key outside a secret manager |
 | Change the skill-initialization protocol | §15, `SKILL.md` routing row | an activation with no version or no hub section |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
@@ -154,7 +155,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a GPUI screen, component or token | the gate answered, both appearances, a keyboard-only pass with focus visible, and no raw px outside hairlines |
 | a scroll sequence | the score answered, frames at three positions per act, one phone statement |
 | a WebGL scene, shader or particle effect | three frozen frames at start, mid and end, console clear, `renderer.info.memory` back to baseline after ten mounts |
-| a specialized web animation (SVG, Lottie, glass, ASCII, page transition) | gate answered, `?t=N`/`?state=` freeze harness, three instances, reduced-motion branch captured |
+| a specialized web animation (SVG, Lottie, ASCII, page transition) | gate answered, `?t=N`/`?state=` freeze harness, three instances, reduced-motion branch captured |
 | an inner loop | the named gap, the same assertion re-rendered, stop or delta recorded at round three |
 | a capture or a log | its path sits under `.cykeek/runs/<task>/`, and `verify/<task>.md` cites it |
 | a chunk | ≤15 lines, one `read:` line, one `reuse:` line, no hub copied into it |
@@ -167,6 +168,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a viewport or responsiveness finding | the window card named with its DPR and theme, one card id reused across every case, and a re-measure only after the process, size, zoom or theme changed |
 | a skill activation | the init line names `name@version` and the hub section, `.cykeek/skills.md` holds the row, and no command ran before the capability check |
 | an absorbed skill | its ledger row names the destination section, the section's source comment counts it, and the routing row names it as depth only |
+| a glass surface | the gate answered, the backdrop marked and readable, the bevel profile quoted, contrast measured over the rendered backdrop, and the reduced-transparency and no-WebGL2 fallbacks captured |
 | an interface an agent drives | every snapshot label present, a bare input or button reported as the finding, and the agent test run beside the measured window |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
@@ -197,7 +199,7 @@ When the user shares a skill repo, the unit is not a link: every skill lands som
 5. **Route** — `SKILL.md` rows keyed by the artifact being produced, naming the upstream skill as depth that happens to be installed.
 6. **Prove** — the ledger's rows equal the count the hub's source comment claims, the hub's index reaches every one of them, and each absorbed skill passed §15 once, its version in the row.
 
-The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines and thirty-nine became one of 179, and a session reads one section of it. Twenty-three marketplace skills became two hubs of 141 and 86 lines, sections in `code.md`, `review.md`, `security.md` and `process.md`, and four persona routes; the demo plugin stayed out, with its reason in the ledger.
+The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines and thirty-nine became one of 179, and a session reads one section of it. Twenty-three marketplace skills became two hubs of 141 and 86 lines, sections in `code.md`, `review.md`, `security.md` and `process.md`, and four persona routes; the demo plugin stayed out, with its reason in the ledger. One glass skill became a hub of 175 lines, and the library it documents stayed a route.
 
 ## 15. Initializing an installed skill
 

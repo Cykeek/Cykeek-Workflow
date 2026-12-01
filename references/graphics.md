@@ -2,7 +2,7 @@
 
 **Index** — WebGL · Shaders · SVG and Lottie · Glass · ASCII · Page transitions. Read the sections the routing row names, not the file.
 
-Read when the request names WebGL, GLSL, a shader, Three.js, R3F, GLTF, instancing, particles, a flow field, a constellation background, SVG, Lottie, glass, ASCII, page transitions or micro-interactions. `motion.md` § Whether still runs first (merged from both sources, stated once): a 100+/day action or a decorative fade does not become right because it can be drawn on the GPU, and a decorative SVG, a Lottie loop on a first visit, or a frosted glass panel over a flat background is wrong before it is specialized. This file is the gate and the router; the skills the rows name own the depth, and this file is always read first and is the contract when they are absent. It gates five specialised surfaces and routes four core-motion jobs out.
+Read when the request names WebGL, GLSL, a shader, Three.js, R3F, GLTF, instancing, particles, a flow field, a constellation background, SVG, Lottie, ASCII, page transitions or micro-interactions; a glass surface is `glass.md`'s hub, reached from § Glass here. `motion.md` § Whether still runs first (merged from both sources, stated once): a 100+/day action or a decorative fade does not become right because it can be drawn on the GPU, and a decorative SVG, a Lottie loop on a first visit, or a frosted glass panel over a flat background is wrong before it is specialized. This file is the gate and the router; the skills the rows name own the depth, and this file is always read first and is the contract when they are absent. It gates five specialised surfaces and routes four core-motion jobs out.
 
 **Gate — GPU or not** (runs for § WebGL, § Shaders). Four answers, one line each, before code. **1 Job** — what the scene does: background atmosphere, a product in 3D, a generative transition, an emitter, an explanation. "It would look cool" is not a job. **2 Cheaper path** — a gradient, a parallax layer, a few hundred canvas dots stay in CSS or 2D canvas (`motion.md` § Curves). GPU is for per-pixel full-screen work, real 3D, or thousands of elements. **3 Tier** — one HTML file with a CDN importmap for a standalone shader, scene or effect; the project's bundler and stack for an embedded one. Never a bundler for a single file. **4 Budget** — draw calls, pixel-ratio cap, texture count, particle count, and the disposal owner. A scene without an owner leaks VRAM across mounts.
 
@@ -87,12 +87,7 @@ Read when the request names SVG stroke draw-on, path morph, motion-along-path, L
 
 ## Glass
 
-Read when the request names frosted glass or Apple liquid glass. Depth (if installed): `glassmorphism`; without it this section is the contract.
-
-- Believable glass needs four properties together: frost (`backdrop-filter: blur(16px) saturate(160%)`), translucency (alpha ~0.08–0.18 bg), edge of glass (brighter border + lit `::before` ring), and depth (layered `box-shadow` drop + inset highlight/shade).
-- Liquid glass: `feDisplacementMap` + animated `feTurbulence` via SVG `filter` layered over `backdrop-filter`. Slow churn (`dur: 12–20s`), subtle scale (8–14). One element only — each glass layer re-blurs everything behind it.
-- Limits: cap the blur count, animate `transform`/`background`/`box-shadow` on hover (cheap) rather than the radius (expensive). Always `prefers-reduced-transparency` → solid panel, `prefers-reduced-motion` → stop the sweep.
-- **Never:** backdrop-filter over a flat background → a real busy background; large blur radius animation → animate `transform` instead.
+Read when the request names glass, frosted glass or Apple's Liquid Glass. The material is optics, not a filter, so it has its own hub: `references/glass.md` § Gate, then § Bevel, § Layers and the three implementation paths. Two rules stay here, because this file's gate already asks them: glass needs a real backdrop — `backdrop-filter` over a flat page is an outline, no matter the radius — and noise is not refraction — `feTurbulence` is a material of its own, not the bevel.
 
 ## ASCII
 
