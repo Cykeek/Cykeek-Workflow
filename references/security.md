@@ -28,6 +28,8 @@ Freshness: read prior ledgers first — same-source confirmations are re-verifie
 
 Evidence rules: evidence states what ran, the exact input, the limits, and the minimum output — a link, a guess, or the ambient environment is not evidence; credentials and unrelated host paths are never captured. A verdict names its unit; a conclusion names the phase and unit it settles. An unverified code path is `needs_validation` with the exact missing verification named: a deployment, proxy, identity-provider, browser, broker or certificate fact outside source is neither present nor absent, and needs the exact missing observation and a safe owner-observed check. No installs and no dependency fetching during an audit.
 
+Shipped-artifact investigation routes through `rea-targets.md` § Scope and gate; evidence claims through `rea-evidence.md` § Coverage and § Claims. Require lawful ownership/authorization for the exact target and action; ask if unclear, refuse unauthorized/unlawful access. Artifact inspection never authorizes execution, live access or bypass. Complete source stays with ordinary source tools; this audit's sandbox and no-live-probing limits remain binding.
+
 ## Verdicts
 
 Six parts, one sentence each, before anything is a finding: the lower-trust principal and its starting capability; the accepted value, action or selector; the control that should have rejected or bound it; the exact source path after that decision; the affected principal or resource; the observed or owner-observable result.

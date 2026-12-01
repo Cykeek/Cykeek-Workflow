@@ -10,7 +10,7 @@ This file governs **this repository** — the Cykeek skill itself — not the pr
 2. Before any act that changes state — write, delete, build, run, install, dispatch — produce one line:
    `Rules: AGENTS.md v<n> · <section cited> · owns: <concept> · refuse: <what> · proof: <check>`
 3. Before the first line of code: the five answers at `references/code.md` § Gate.
-4. Never: install a dependency, edit outside the markers, touch a file no rule names, ship unverified.
+4. Agent-authored communication — replies, progress, questions, reports and handoffs — is English-only. Preserve caller text and explicitly requested product/localization content. Never install a dependency, edit outside the markers, touch an unnamed file, or ship unverified.
 5. Re-read this whole file when: session start, compaction, a report returns, any fail, any correction.
 
 Card v1 · 2026-11-27
@@ -19,7 +19,7 @@ Card v1 · 2026-11-27
 
 Cykeek is one agent skill that makes a coding agent run a project the way a careful engineer would: set it up once, then work task by task under a written contract. This repo *is* the skill — clone it into a skills folder and it works, with nothing installed.
 
-Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here yields only to an explicit, recorded decision in `HEARTBEAT.md`.
+Precedence: the user's instruction, then this file, then `SKILL.md`, the owning hub, installed depth. Record explicit deviations in `HEARTBEAT.md`.
 
 ## 2. Goal and facts
 
@@ -35,10 +35,10 @@ Precedence: this file, then the user's instruction, then `SKILL.md`. A rule here
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 21 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 25 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 138 cases in `evals/evals.json`, assertions in plain English |
-| Install | the same files, this one included, at `~/.agents/skills/cykeek/` — only `.git*` stays behind |
+| Evals | 142 cases in `evals/evals.json`, assertions in plain English |
+| Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
 
@@ -95,6 +95,10 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change a container, pipeline, manifest, deploy, environment, secret or doc rule | `references/infra.md`, `references/integrations.md` | a pipeline without the gate, or a key outside a secret manager |
 | Change the skill-initialization protocol | §15, `SKILL.md` routing row | an activation with no version or no hub section |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
+| Reverse-engineer software or supplied artifacts | `references/rea-targets.md`, then the named REA hub | an unauthorized target, an unbounded run, or an inferred API claim |
+| Preserve or compare REA investigation evidence | `references/rea-evidence.md` § Record identity, § Coverage, § Claims | absence/equivalence from partial evidence, or cleanup inferred from cancellation |
+| Capture or replay a desktop/web task for an agent environment | `references/rea-environments.md` § Consent, then the relevant section | credentials in chat, unconsented state, or a replay claim without a fresh witness |
+| Change an REA-specific bug-fix, CI, tool, optimization or changelog workflow | `references/rea-development.md`, then the relevant section | a false-green test, unmeasured performance claim, or unverified attribution |
 
 ## 6. Ordering rules
 
@@ -126,7 +130,7 @@ A change is done when: `SKILL.md` and `README.md` agree; every count matches; `e
 - Add a reference without a routing row, a budget entry and a source line.
 - Absorb a shared skill repo without the ledger, the coverage count and the routing rows.
 - Renumber, rename or reorder without grepping `SKILL.md`, `README.md` and `evals/` for the old shape.
-- Let the two copies drift. The install folder and this repo hold the same bytes, `.git*` excepted.
+- Let shipped files drift. Repo/install file sets and bytes match; `.git*` and local `.cykeek/` are excluded.
 - Introduce a dependency, a lockfile or a generated artifact.
 - Leave a stale count in prose — "twelve files" after the thirteenth lands is a bug.
 - Commit or push without being asked, or push twice for one instruction.
@@ -166,12 +170,14 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a version bump or a release | the surface named, the delta classified, one source of truth, and the file, tag, changelog and artifact carrying the same string |
 | a Rust borrowck fix or an FFI boundary | the `E0xxx` named, the fix restructuring ownership rather than cloning, the four commands quoted, and every `unsafe` block cited by ID |
 | a viewport or responsiveness finding | the window card named with its DPR and theme, one card id reused across every case, and a re-measure only after the process, size, zoom or theme changed |
-| a skill activation | the init line names `name@version` and the hub section, `.cykeek/skills.md` holds the row, and no command ran before the capability check |
+| a skill activation | the init line names `name@version` and the hub section, `.cykeek/verify/skills.md` holds the row, and no command ran before the capability check |
 | an absorbed skill | its ledger row names the destination section, the section's source comment counts it, and the routing row names it as depth only |
 | a glass surface | the gate answered, the backdrop marked and readable, the bevel profile quoted, contrast measured over the rendered backdrop, and the reduced-transparency and no-WebGL2 fallbacks captured |
 | an interface an agent drives | every snapshot label present, a bare input or button reported as the finding, and the agent test run beside the measured window |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
+| English-only workspace communication | every agent-authored reply, report, question and handoff is English; caller text and requested product/localization content remain intact |
+| REA investigation | target authorization, evidence identity/coverage, cleanup and fresh replay are stated; no target execution is implied by a documentation check |
 
 Only three states: PASS, FAIL with the measured difference, UNVERIFIED when the capability is absent. "Looks right" is not one of them.
 
@@ -210,7 +216,7 @@ An installed skill arrives knowing nothing about this project's contract, ledger
 3. **Precedence** — the user > this file > `SKILL.md` > the hub > the skill. A skill that contradicts a gate, the zero-comment rule, a budget or a stop is refused in one line, with the section number cited.
 4. **Capability** — every binary, package or endpoint the skill names is checked before use (`Get-Command`, `Test-Path`, a `--version`). Absent is `UNVERIFIED`, never "try it and see".
 5. **State it** — one line, then work: `skill: <name>@<version> · hub: references/<file>.md § <section> · adds: <mechanism> · refuses: <policy it would set>`.
-6. **Record it** — `.cykeek/skills.md`, one row per activation: date · skill · version · hub · what it added. A skill used twice in a session keeps its first row.
+6. **Record it** — `.cykeek/verify/skills.md`, one row per activation: date · skill · version · hub · what it added. Move legacy `.cykeek/skills.md` rows without loss; never overwrite existing history. A skill used twice in a session keeps its first row.
 
 A persona skill is a lens (`references/agents.md` § Four lenses), not a process: it changes who is speaking, never what is required. Never run a skill's setup, install or migration command before steps 1–4, and never let its quick start reorder §0.
 

@@ -18,7 +18,7 @@ Three files, each with one job:
 
 ## Start here
 
-Two situations decide the path, and the first call is which one this is. No `AGENTS.md` in the project: run **Part 1**, seven phases, and stop at the end of it. `AGENTS.md` already there: skip Part 1, read `AGENTS.md` then `HEARTBEAT.md` status and pending, and run **Part 2** for the task in hand. Part 1 is a procedure, Part 2 a loop; the sections after them are lookup, read when their subject comes up and not before.
+No `AGENTS.md`: run **Part 1**, seven phases, then stop. Otherwise read `AGENTS.md`, `HEARTBEAT.md` status and pending, then **Part 2** for this task. Later sections are lookup only. All agent-authored communication and workspace prose — replies, progress, questions, plans, reports, handoffs, subagent assignments and outcomes — is English-only across sessions and compaction. Preserve caller text, identifiers, paths and explicitly requested product/localization content; their language never changes this communication rule.
 
 ## Preflight — before anything else
 
@@ -199,8 +199,7 @@ These are why a pile of installed skills can be worse than none. Encode them in 
 
 ## The references
 
-Twenty-one files ship beside this one, each a hub that opens with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. They hold the operative content — numbers, thresholds, decision order, stop conditions — distilled from the design, motion, engineering and architecture practice this skill encodes. They are why a routing row never dies when a machine lacks a skill.
-
+Twenty-five files ship beside this one, each a hub with an index: read the named sections only; a hub past its cap splits. They carry decisions, thresholds and stops, not prerequisites. Missing optional skills or analysis engines never invalidate a route: use supported source/static evidence, report missing capability as UNVERIFIED, install nothing.
 | File | Read it for |
 | --- | --- |
 | `references/process.md` | every task — the eight gates, the receipt, discovery and the write path, the inner loops, triage, dispatch, stops, resume |
@@ -224,10 +223,13 @@ Twenty-one files ship beside this one, each a hub that opens with an index: read
 | `references/ui-sdk.md` | the behaviors library — compose, build the missing primitive, make the interface agent-ready, test it, the ten traps |
 | `references/windows.md` | a Windows app or product — the three-answer gate, the toolchain audit, packaging and identity, signing, XAML mechanics and landmines, launch verification, the WinDbg ladder and the ten triage rows |
 | `references/domain.md` | domain modelling and data systems |
-
+| `references/rea-targets.md` | authorized shipped-artifact investigation; resolve one target, preserve identity, route by format, qualify coverage and static/runtime claims |
+| `references/rea-evidence.md` | evidence identity and parent links, coverage, claims, unknowns, recovery and verified cleanup |
+| `references/rea-environments.md` | consent, secrets, web/desktop capture, persistence, grading, export and fresh replay |
+| `references/rea-development.md` | investigation-tool bug fixes, analysis optimization, served contracts, CI protection and changelog attribution |
 ## The routing table
 
-Rows are keyed by the artifact being produced, not by a skill. Read the file in the second column. A skill name in the third column is depth when it happens to be installed, and never a precondition — if it is absent, the reference is the whole contract and the row still works. **Precedence when guidance conflicts:** project conventions in `AGENTS.md` and `DESIGN.md` first, then a live skill on its own subject, then the reference, and the non-negotiables as a floor nothing crosses without a recorded convention.
+Rows name artifacts, not skills; the third column is optional depth, never a precondition. Precedence: user > project `AGENTS.md`/`DESIGN.md` > this skill > hub > installed skill. REA applies to authorized shipped artifacts or runtime behavior, not complete-source work. Before execution, name target, action, side effects, cleanup owner and finite stop; static permission never grants runtime/live access. Preserve producer/parent IDs, provenance, coverage and unknowns; partial evidence proves neither absence nor equivalence. Timeout/cancel never proves cleanup. Environment replay needs consent, protected secrets, seed/end/near-miss grading, persistence and a fresh witness. Development needs independent expected results, base-failing regression, controlled CI perturbation, equivalent-task measurements and verified credits. No engine means UNVERIFIED runtime claims, not installation.
 
 | Task | Read | Then, if installed | Never |
 | --- | --- | --- | --- |
@@ -278,6 +280,12 @@ Rows are keyed by the artifact being produced, not by a skill. Read the file in 
 | Where we deferred something, and the trigger to revisit | `references/review.md` § The ledger | `ponytail-debt` | treating a named limit as a bug |
 | A security audit, pen test, "find vulnerabilities", or report files requested | `references/security.md` § Gate, then § Phases; classes from § Classes | — | a finding with no principal, control or crossed boundary |
 | A security question, a triage, or a change to auth, sessions, permissions, uploads, payments or secrets | `references/security.md` § Verdicts, then § Classes | — | a severity on an unproven claim, or probing a live system |
+| Investigate an authorized binary, app, APK, firmware, archive or shipped web artifact | `references/rea-targets.md` § Scope and gate, § Resolve the target, § Route by artifact, § Preserve identity, § Static and runtime boundaries, § Format limits, § Proof | `reverse-engineer-anything` | REA for complete source, unauthorized access, or runtime from static permission |
+| Preserve, compare or recover investigation evidence | `references/rea-evidence.md` § Record identity, § Coverage, § Claims, § Recovery | `reverse-engineer-anything` | absence/equivalence from partial records, or cancellation called cleanup |
+| Capture or replay a web/desktop task or agent environment | `references/rea-environments.md` § Consent, then § Web recording or § Desktop capture, § Witness | `reverse-engineer-anything` | unconsented state, secrets in chat, or replay without a fresh witness |
+| Fix an investigation-tool bug or design its public tool contract | `references/rea-development.md` § Bug fixes or § Tool design | `rea-bug-fix`, `rea-tool-design` | fixture-shaped behavior, false-green tests, or guessed served schemas |
+| Optimize analysis cost or audit investigation CI/tests | `references/rea-development.md` § Analysis optimization or § CI and tests audit, § Measurement | `rea-analysis-optimization`, `rea-ci-tests-audit` | incomparable tasks, unmeasured savings, or an audit without perturbation |
+| Write an investigation-tool changelog | `references/rea-development.md` § Changelog, then `references/agents.md` § Git | `rea-changelog-update` | unverified credits or publication without permission |
 | An Android app or module — `settings.gradle`, `AndroidManifest.xml`, `gradlew` present, or the user asks for one | `references/platform.md` § Android | — | Android advice in a web project, or an API recalled from memory |
 | A Windows app, installer, MSIX, package identity, Store submission, or a framework's Windows packaging — `Package.appxmanifest`, `winapp.yaml` or `net*-windows` present, or the user asks for one | `references/windows.md` § The gate, then § Packaging and identity or § Signing | `winui-app`, `winapp-package`, `winapp-signing`, `winapp-identity` | a WinUI or WinRT claim from memory, or the packaged and unpacked paths mixed in one workflow |
 | A Windows crash, hang, bugcheck or dump | `references/windows.md` § Debugging | `windbg-diagnostic-method`, `windbg-*-triage` | a fix before the dump's kind, symbols and build are named |
@@ -341,10 +349,10 @@ These hold even when no skill is loaded. Keep the list at twenty lines; the long
 
 ## What `AGENTS.md` contains
 
-Fourteen sections, in this order. Cap 240 lines.
+Sixteen sections, numbered 0–15, in this order. Cap 240 lines.
 
-0. **Rules card** — twelve lines, first, before anything else: the precedence order; the receipt line and when one is required; the two gates — code before the first line, design before the first visual decision; the never-list; the five events that force a full re-read. It is what an agent reads before it acts, so it survives a long session and a compaction that the rest of the file does not.
-1. **Header** — what the file is, precedence of project over user defaults, how to regenerate, and one resolved line `Reference library: <absolute path to the installed cykeek folder>` so every routing row's `references/...` path can be opened from this project without invoking the skill. Resolve it once at setup from the install location and write it literally, never `~/.agents/...` and never a guess.
+0. **Rules card** — twelve lines, first: precedence; receipt before state changes; code/design gates; English-only agent communication and workspace prose, including assignments/outcomes across sessions and compaction, preserving caller text and requested product localization; never-list; full re-read at session start, compaction, returned report, failure and correction. Paste this language rule in every worker's assignment; user or product language never silently replaces it.
+1. **Header** — what the file is, precedence of user instructions over the project contract, how to regenerate, and one resolved line `Reference library: <absolute path to the installed cykeek folder>` so every routing row's `references/...` path can be opened from this project without invoking the skill. Resolve it once at setup from the install location and write it literally, never `~/.agents/...` and never a guess.
 2. **Goal and facts** — the goal sentence, who it is for, what done means, what this is not, then stack and versions, package manager, scripts, directories, UI, styling and motion libraries, delivery mode, the contract version, and the manifest at `.cykeek/manifest.md`.
 3. **Session start** — five files, in this order, then act: this file (240), `HEARTBEAT.md` status and pending (40), `.cykeek/state.md` (10), `.cykeek/context/index.md` (12), `.cykeek/verify/capability.md` (16). `DESIGN.md` only when the task touches UI, visual or motion. The preflight verdict lives in `.cykeek/verify/capability.md`; the OS and the proven write path are written at the end of this section and are used before any probe. Restate the goal in one line before starting, so the session is aimed before it is busy.
 4. **Working loop** — the eight gates in order (`references/process.md` § The eight gates): orient (goal, routing row, harness verdict), route (one hub at its index, the mode), brief (five lines), contract (the row table, every row falsifiable), slice (one row, one owner — dispatched by default, `mode: inline — <reason>` when not), prove (the assertion re-run and quoted), show (the five-line block, one question), close (the sweep, the ledger, one local commit). One line per gate; a gate that fails returns to the gate `references/process.md` names, and the agent waits at a stop with the show block. Compress for small changes; proof is never the gate that gets skipped.
@@ -354,9 +362,11 @@ Fourteen sections, in this order. Cap 240 lines.
 8. **Gates and definition of done** — per task class.
 9. **Never** — the automatic blocks: an unasked commit or push, an agent trailer, an edit outside the markers, an install, an unverified ship, a cykeek file in a commit.
 10. **Heartbeat** — when to capture, when to promote, which file to edit.
-11. **Verification** — the preflight verdict (model, reasoning, image, render, then the discovered names), the state pointer and the manifest as evidence of what was generated, the V-case schema, the gate, the two exit conditions, the ledger path, the commit read back — subject, why, no trailer, still local — and for a cloned reference the spec rows, the timing numbers and the sheets.
+11. **Verification** — the preflight verdict, pointer/manifest, V cases and exit conditions, ledger and commit readback; cloned-reference rows, timing and sheets; check English-only agent communication/workspace prose while preserving caller text and requested localization; REA claims name authorization, evidence identity/coverage, cleanup and fresh replay, never implying runtime proof from documentation checks.
 12. **Orchestration** — the contract table, whose rows are the work orders and the tests at once; the seven states from `PLANNED` to `SHIPPED`; the ledger at `.cykeek/verify/<task>.md`; the caps (40-line contract, 12-line assignment, 8-line outcome, 3 rows per batch, 4 rounds); the three stops; the rule that whoever builds never grades; keep-alive until the user approves; only the orchestrator commits, and only locally; and the serial path only on the explicit sentence `run it serially`, recorded as a deviation.
 13. **Research** — when a request names a technology the agent cannot state from memory: the card at `.cykeek/research/<slug>.md` with its nine slots, the source ladder, the five-query cap, the spike before integration, and the rule that no dependency enters without a version, a licence and a cleanup path.
+14. **Absorbing a shared skill repo** — manifest before bodies: name/version/licence/scope; inventory every skill's path and lines in `verify/absorb-<domain>.md`; classify rule/mechanism/trap/route or record exclusion; allocate each decision to one hub section; compress, route as optional depth, prove coverage against source comments and initialize each skill through §15. No copied engines or dependencies.
+15. **Initializing an installed skill** — before its first command: read frontmatter plus available plugin/marketplace manifest; record `name@version` or `unknown@0`; name owning hub section and destination; enforce user > project > this skill > hub > installed skill; check binaries/packages/endpoints without installing; state `skill: <name>@<version> · hub: <section> · adds: <mechanism> · refuses: <policy>`; append date/skill/version/hub/addition to `.cykeek/verify/skills.md`, once per activation. A persona is a lens, never policy.
 
 Wrap the generated region in `<!-- cykeek:begin -->` and `<!-- cykeek:end -->`.
 
@@ -444,36 +454,26 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 
 | Read | When | Cap |
 | --- | --- | --- |
-| `AGENTS.md` | every session, first | 240 lines |
-| `HEARTBEAT.md` status and pending | every session, second | 40 lines |
-| `.cykeek/state.md` | every session, third, and at every gate transition | 10 lines |
-| `.cykeek/manifest.md` | at setup, and on every refresh | 12 lines |
+| `AGENTS.md`, `HEARTBEAT.md` status and pending | every session, first then second | 240 and 40 lines |
+| `.cykeek/state.md`, `.cykeek/manifest.md` | third/every gate; setup/refresh respectively | 10 and 12 lines |
 | `DESIGN.md` | only for UI, visual or motion work | 300 lines |
-| `.cykeek/skills.md` | only when a route is ambiguous, or to write an activation row | 320 lines |
+| `.cykeek/verify/skills.md` | an ambiguous route or activation; preserve/move legacy `.cykeek/skills.md` rows | 320 lines |
 | `.cykeek/components/<name>.md` | only for the component in hand | 60 lines |
 | `.cykeek/verify/<task>.md` | while a verification is open | 40 lines |
 | `.cykeek/research/<slug>.md` | while an unknown technology is being integrated | 25 lines |
 | `.cykeek/context/index.md`, then one chunk | every session after the pointer, then when its row is reached | 12 lines · 15 lines |
 | `.cykeek/runs/<task>/index.md` and its captures | while a build or a run is open | 12 lines · one capture per case per round |
 | `.cykeek/verify/capability.md` | once per session, written by Preflight | 16 lines |
-| rules card, top of `AGENTS.md` | before any act that changes state | 12 lines |
-| code gate, `references/code.md` § Gate | before the first line of code | 5 answers |
-| lean ladder, `references/code.md` § Ladder | before a fix that is not one line | the rung it stopped on |
-| design gate, `references/design.md` § Gate | before the first visual decision | 5 answers |
-| design card, top of `DESIGN.md` | before any visual act | 12 lines + version |
-| scroll score, `references/motion-stack.md` § The scroll score | before the first scroll act | 5 answers |
-| fidelity gate, `references/motion.md` § Clone | before cloning a shared reference | 3 answers, a spec row per property |
-| platform gate, `references/platform.md` § Android, `references/windows.md` § The gate | before any Android or Windows act | 3 answers |
-| security gate, `references/security.md` § Gate | before an audit or a trust-boundary claim | 5 answers, one ledger unit per surface |
-| show block, `references/process.md` § Stops | at every stop | 5 lines, one question |
-| git gate, `references/agents.md` § Git | before any git write | 5 answers |
-| `references/process.md`, `references/design.md` | every task, or when its routing row names it | 300 lines each |
-| `references/code.md`, `references/gpui.md` | when their routing row names them | 300 lines each |
-| `references/motion.md`, `references/motion-stack.md`, `references/graphics.md` | when their routing row names them | 300, 230 and 190 lines |
-| `references/review.md`, `references/security.md`, `references/ui-traps.md` | when their routing row names them, or a review cites a trap | 120, 260 and 140 lines |
-| `references/agents.md` | when its routing row names it | 300 lines |
+| rules card / design card | before state changes / visual acts | 12 lines / 12 + version |
+| code gate / lean ladder (`code.md` § Gate, § Ladder) | before code / a multi-line fix | 5 answers / first working rung |
+| design / scroll / fidelity gates (`design.md` § Gate, `motion-stack.md` § The scroll score, `motion.md` § Clone) | before visuals / scroll / clone | 5 / 5 / 3 answers + property rows |
+| platform / security / git gates (`platform.md` § Android, `windows.md` § The gate, `security.md` § Gate, `agents.md` § Git) | before platform work / audit or boundary claim / git write | 3 / 5 + ledger per surface / 5 answers |
+| show block (`process.md` § Stops) | every stop | 5 lines, one question |
+| `references/process.md`, `references/design.md`, `references/code.md`, `references/gpui.md`, `references/agents.md`, `references/motion.md` | named routing sections only | 300 lines each |
+| `references/motion-stack.md`, `references/graphics.md`, `references/review.md`, `references/security.md`, `references/ui-traps.md` | named routing sections, or a cited trap | 230, 190, 120, 260 and 140 lines |
 | `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md`, `references/rust.md`, `references/infra.md`, `references/integrations.md`, `references/glass.md` | when their routing row names them | 200, 60, 300, 260, 240, 240, 160 and 200 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
+| `references/rea-targets.md`, `references/rea-evidence.md`, `references/rea-environments.md`, `references/rea-development.md` | authorized investigation, capture/replay or investigation-tool development | 300 lines each |
 | installed skills | only when the reference hands off | at most one at once |
 
 If a generated file exceeds its cap, tailoring failed — cut rows, do not cut rules. A hub over its cap is two hubs.

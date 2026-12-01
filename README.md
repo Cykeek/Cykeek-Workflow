@@ -41,7 +41,7 @@ Re-running it is a refresh, not a rebuild. It diffs the disk against the manifes
 
 ### `AGENTS.md`
 
-The process contract, capped at 240 lines. It opens with a twelve-line **rules card** — precedence, the receipt, the two gates, the never-list, and the five events that force a full re-read — then thirteen more sections: goal and facts, session-start order, the working loop, the active routing table, ordering rules, twenty non-negotiables, gates and definition of done, an automatic-never list, the heartbeat protocol, the verification rules, how the work splits across agents, and the research protocol.
+The process contract, capped at 240 lines. Sixteen sections start with a twelve-line **rules card**: precedence, receipt, gates, English-only agent communication and workspace prose across sessions and workers, the never-list and full re-read triggers. Caller text and requested product localization stay intact. The remaining sections cover goal/facts, session start, working loop, routing, ordering, non-negotiables, completion gates, prohibitions, heartbeat, verification, orchestration, research, shared-skill absorption and installed-skill initialization.
 
 The non-negotiables are the rules that hold even when no skill is loaded — the ones that decide whether the output looks like a considered interface or like everything else an agent produces on a first attempt.
 
@@ -125,7 +125,7 @@ Windows work is gated the same way, from `references/windows.md` — the marker 
 
 ### Where the work leaves its files
 
-A session that builds and captures leaves evidence, and evidence needs an address. `references/workspace.md` owns one tree — `.cykeek/`, nine entries — and the runs directory inside it: `runs/<task>/build.log`, `run.log`, `captures/V2-390-r2.png` and a twelve-line `index.md` naming the command, the binary, the round and the exit code. Names are lowercase kebab, the round is mandatory, and the banned list is written down (`screenshot.png`, `final.png`, `copy/`, anything ending in `(1)`). Nothing lands in the project root or `src/`; build output is never copied out of `target/` or `dist/`; an artifact no ledger row cites is an orphan and is deleted, not filed. At close the newest round per case survives, `tmp/` is empty, and seven checks decide whether the workspace is clean — `git status --short` naming no artifact is the first of them.
+A session that builds and captures leaves evidence under `.cykeek/`, nine entries owned by `references/workspace.md`. Each `runs/<task>/` has logs, captures and a twelve-line `index.md`; capture names include case, measured width and round. Nothing lands in the root or `src/`, and build output stays in its toolchain directory. Retain cited investigation producers, parent links, coverage and replay-stage witnesses; a newer screenshot cannot replace them. Prune only task-owned generated artifacts after acceptance and dependency checks, never supplied originals or protected secrets. Seven checks establish workspace cleanliness, not live-resource cleanup.
 
 ### Cheap sessions
 
@@ -157,7 +157,7 @@ Once connected it renders the frame before touching code, walks the node tree re
 
 ## The rules ship with it
 
-`references/` holds twenty-one hubs, each opening with an index: read the sections the routing row names, not the file, and a hub past its cap is two hubs. `process.md` is the first of them: one sequence, eight gates — orient, route, brief, contract, slice, prove, show, close — each with the artifact it leaves, who signs it, its cap and the gate a failure returns to. It also carries the receipt, the discovery and write-path rungs, the two inner loops (the plan ladder and the four-move verify loop), the triage that reads the problem statement rather than the request — prototype the look, break the durability, untangle the codebase, capture the correction — the inline-or-split decision, the five-line show block with its budget, and the resume rule that makes a break survivable. The other twenty carry the operative content per domain: `design.md` the design gate and the look — UX and hierarchy, direction, tokens, copy, the responsive ladder — and the design system itself: the system is the source of truth, one change sweeps every consumer, a ban ships with its check, a component ships with its contract; `code.md` the code gate, the ladder that takes the first rung that works, the triggered moments, changing code, debugging (reproduce, locate, explain, then fix at the cause — a symptom patch is a second bug), React, versioning (a version is a promise about what a consumer must change — the bump the delta forces, the surface by project, the traps) and release; `rust.md` the Rust domain under `code.md`'s loop — borrowck by E-code, the mutability primitives, async and cancellation, types as proof, performance, the FFI boundary, the domains and the twelve traps; `motion.md` whether to animate and how it should feel — curves, choreography, gestures — plus the ten audit standards and the frame-by-frame clone protocol with its row-by-row proof; `motion-stack.md` GSAP mechanics, ScrollTrigger, and the scroll score with its shapes, devices, timeline contract and diagnosis table; `graphics.md` WebGL and shaders, SVG and Lottie, ASCII and page transitions; `glass.md` the material — why it needs a backdrop, the bevel profile that bends the rim, the eight layers, the CSS, SVG, shader and library paths, and the twelve traps; `review.md` reviewing a change, a design review, answering a review, auditing a repo and the `shortcut:` ledger; `security.md` the gated security protocol — five gate answers, three verdicts, severity only on demonstrated impact, the coverage ledger — and its class inventory by surface; `agents.md` splitting work across agents, the research card, and git — the gate, the message, the attribution scrub; `platform.md` Android, Figma and component libraries; `ui-sdk.md` the behaviors library — composing its components, building the primitive it lacks, the agent bridge that lets an agent find and drive the page, and the ten traps; `domain.md` domain modelling and data systems; `windows.md` the Windows platform — the three-answer gate, the toolchain audit, packaging and identity, signing, XAML mechanics and the landmines, launch verification, and the WinDbg ladder with its ten triage rows; `ui-traps.md` the 95 behaviour traps, cited by bucket and ID from any review; `gpui.md` the native design system — the mental model, tokens with a mechanism each, focus and keys, lists, frames, tests, the twelve traps; `context.md` the chunk, its index, fork and the TTLs; `workspace.md` the one tree, run directories, capture names and retention; `infra.md` containers, CI, Kubernetes, releases with their expand-migrate-contract order, config and secrets, hooks and docs, with twelve traps; `integrations.md` API auth and retries, webhooks, databases and vendors, with ten traps. `assets/picker.html` is the prototype surface, copied verbatim rather than redesigned.
+`references/` holds twenty-five indexed hubs; read only named sections. `process.md` owns the eight gates. Design, motion, graphics, glass, code, Rust, platforms, review, security, agents, context, workspace, infrastructure and integrations retain their existing owners. Four REA hubs absorb `morluto/rea` v7.0.0 (MIT), pinned at `6d2404983fbc2d5d9778510cecb49e20bc08d948`: `rea-targets.md` routes authorized shipped artifacts, not complete-source repositories; `rea-evidence.md` preserves identity, coverage, claims and recovery; `rea-environments.md` covers consent, protected state, web/desktop capture, grading, export and fresh replay; `rea-development.md` covers independent bug-fix, optimization, tool-contract, CI and changelog proof. The six upstream skills stay optional depth; no engine is installed or target execution inferred. `assets/picker.html` remains verbatim prototype chrome.
 
 They are why it never depends on what a machine has installed. A routing row names a reference, not a skill. If the matching skill happens to be present it is loaded for depth; if it is absent, nothing breaks, because the reference was the contract all along.
 
@@ -252,7 +252,7 @@ It detects an empty directory, so it asks only what it cannot infer. You answer 
 AGENTS.md      214 lines    18 routes active    delivery: production
 DESIGN.md      287 lines    motion: expressive   density: comfortable
 HEARTBEAT.md     34 lines    pending: 0
-.cykeek/         2 files    skills.md, components/
+.cykeek/                    verify/skills.md, components/, state and manifest
 
 Assumptions: no reference supplied, so the design system starts neutral.
 
@@ -271,7 +271,7 @@ Start with the hero, then the pricing section.
 
 ## Requirements
 
-Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty reference files, one HTML asset, and a JSON test suite.
+Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty-five reference files, one HTML asset, and a JSON test suite.
 
 Two model traits are not negotiable, because the contract rests on them: reasoning over its own evidence, and image input. Both are checked before a question is asked, and a session missing either is stopped with the fix — switch the model — rather than run degraded.
 
@@ -281,11 +281,11 @@ The rest of the session is confirmed once and written to `.cykeek/verify/capabil
 
 ```
 SKILL.md            the skill itself
-references/         twenty-one hubs, each opened at its named sections:
+references/         twenty-five hubs, each opened at its named sections:
                     process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
-                    domain, ui-traps, context, workspace, windows, infra, integrations, glass
+                    domain, ui-traps, context, workspace, windows, infra, integrations, glass, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    one hundred thirty-eight cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    one hundred forty-two cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
@@ -296,7 +296,7 @@ evals/evals.json    one hundred thirty-eight cases: cold start, tailoring, merge
                     hub sections and hub caps, the design-system rules and the trap IDs,
                     Rust builds, unsafe IDs, borrowck fixes and FFI boundaries, the window card and its reuse, chunked context, artifact discipline, dispatch by default,
                     GPUI windows, the native token ladder and the frame traps, Windows packaging,
-                    signing, launch proof and the dump ladder, the ui-sdk route and its agent bridge
+                    signing, launch proof and the dump ladder, the ui-sdk route and its agent bridge, authorized artifact investigation, evidence/recovery, replay, tool development and English-only communication
 README.md           this file
 ```
 

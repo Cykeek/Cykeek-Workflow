@@ -23,7 +23,7 @@ One vocabulary, and only one: the old six moves are these gates — Frame is Ori
 
 **The mode** (gate 2, one word) is the flow `§ Triage` names, or `build` for a plain artifact request; system work answers use, build, move or audit instead.
 
-Reading order is fixed: metadata → routing row → one hub at its named sections → the regions those name. Never the reverse, never a folder listing to find what you already know the name of. Narrate decisions, not steps; let code and diffs carry the detail. Stop when the gates are done — length is not thoroughness, and extra sections are extra surface to be wrong on.
+Reading order: metadata → routing row → named hub sections → named regions; never a folder listing for a known path. Agent-authored replies, questions, progress, plans, workspace prose, reports, handoffs and worker assignments/outcomes are English-only across sessions and compaction. Preserve caller text and requested product/localization content; their language never silently replaces this rule. Narrate decisions, not steps; stop when the gates are done.
 
 ## Receipt
 
@@ -186,7 +186,7 @@ Read when the request is a **problem**, not an instruction. "This feels slow", "
 
 **Dispatch is the default.** Two or more rows with independent assertions and one owner each is a split, and independent rows leave in one dispatch message so they run at once — up to three workers. A capability file still reading `deferred` is proved here, before this decision; a failure now is the stop setup did not take. Inline is legal in three cases — one row, two rows sharing a file, evidence already in the ledger — and the ledger carries `mode: inline — <reason>`. A split that would cost more than it saves is a fourth: name the reason, never leave it implied. Both modes run the same gates; the mode changes who builds, not the order.
 
-The assignment a worker gets is the contract and its rows — never the session history (`agents.md` § Contract). One consolidated outcome comes back per round: state, counts, deltas, blocker. Accept, or return the delta to the same worker with its retest scope and nothing else. A built row is reviewed twice: against its contract assertion, then with `review.md`. No state is entered without its artifact; the states live in the ledger's rows, inside gates 5 and 6. Keep every worker alive until the user has seen the result; only the orchestrator commits, and only locally.
+A worker gets the contract, its rows and the rules card including English-only communication, never session history (`agents.md` § Contract). One English outcome per round: state, counts, deltas, blocker. Accept, or return only the delta/retest scope to that worker. Review each built row against its assertion, then `review.md`; states require artifacts in the ledger. Keep workers until approval; only the orchestrator commits, only when asked, locally.
 
 **While building.** One artifact at a time, in the smallest slice that can be rendered and judged. The project's vocabulary first: its tokens, components, patterns; a new abstraction earns its place at the third use, not the first. Dependencies, lockfiles and config are not touched while building. Leave the project runnable at every stopping point — a half-applied refactor is a broken session. Split only independent slices; two workers on one artifact overwrite each other.
 
@@ -241,7 +241,7 @@ Hitting a cap is not permission to continue: it is a stop with the blocker named
 
 ## Resume and close
 
-Resume is a gate, not a memory test. After compaction, a returned report, a fail or a correction: read the ledger's state line, re-enter at the gate it names, refresh the receipt. The ledger is the only thing that survives a break; nothing is inferred from the transcript.
+After compaction, a returned report, failure or correction: re-read `AGENTS.md` including its English-only card, read the ledger's state, re-enter that gate, refresh the receipt. Never infer state from memory. REA runtime recovery follows `rea-evidence.md` § Recovery: preserve partial records and cleanup ownership; timeout/cancel never establishes completion or resource disposition.
 
 Close answers the same question from the other side — what does the next session need? Three lines: what changed, what is verified, what is open with the next route. Persist the verification ledger so a later session resumes the same cases instead of redefining them. On a branch, exactly three options — merge locally, push and open a PR, keep as-is — then wait; discard only when asked. Off a branch: the commit, local and by `agents.md` § Git's gate, the ledger closed, and the next step in one line. A correction worth keeping goes through `§ Triage` Capture before the window closes.
 

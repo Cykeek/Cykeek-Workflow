@@ -10,7 +10,7 @@
 .cykeek/
 ├── state.md          10   the pointer: task, gate, ledger, next
 ├── manifest.md       12   what setup wrote, at which version
-├── verify/           40   one ledger per task · one capability file per session
+├── verify/           40   task ledgers · capability.md · skills.md (320)
 ├── context/          12   the index · then one 15-line chunk per workstream
 ├── research/         25   one card per unknown technology
 ├── components/       60   one spec per component
@@ -19,7 +19,7 @@
 └── tmp/                   scratch — empty at close
 ```
 
-A file that fits none of these belongs in `decisions/`, or nowhere. The tree is not a style preference: it is what makes a captured screenshot findable a week later, and what keeps an agent from writing `final-v2.png` into the project root because it had nowhere else to put it.
+A file fitting none belongs in `decisions/`, or nowhere. Activation rows live in `verify/skills.md`; move legacy `.cykeek/skills.md` preserving every row, never overwrite existing history. English-only workspace prose preserves caller text and requested localization. The tree keeps captures findable without root-level artifacts.
 
 ## Runs
 
@@ -63,15 +63,15 @@ Twelve lines is the cap; these nine are the ones a later session would otherwise
 
 - An artifact in the project root, in `src/`, in `dist/`, or anywhere a commit could pick it up. The four cykeek files are ignored by design; a screenshot beside them is not.
 - Build output copied out of `target/`, `dist/`, `node_modules/` or `.next/`. The binary stays where the toolchain put it; only its path is written down.
-- An artifact that no ledger row names. A capture with no row is an orphan, and an orphan is deleted at close, not filed.
+- An artifact that no ledger row names. A capture with no row is an orphan, not accepted evidence; delete only task-owned generated artifacts after checking dependencies (§ Retention), never a cited producer or witness.
 - A log without its command line on the first line. A log you cannot reproduce is a screenshot of a terminal.
-- A second copy kept just in case. The ledger cites one path; a duplicate is a second truth.
+- An undifferentiated second copy kept just in case. Cite each distinct producer, parent, or witness by identity; never discard distinct REA evidence as a duplicate merely because it concerns the same task.
 
 ## Retention
 
-- The newest round per case survives; superseded rounds are deleted at close, after the ledger reads PASS or the deviation is approved.
-- `tmp/` is empty at close. A target directory redirected there is deleted, not kept warm: it can be rebuilt, and a stale one hides a stale binary.
-- A run directory that `verify/<task>.md` no longer names is deleted, not archived.
+- The newest round per case survives; prune superseded generated rounds only after PASS or approved deviation. REA records retain complete producers, parent links, provenance, coverage, unknowns and seed/end/near-miss/reset witnesses needed by cited claims (`rea-evidence.md` § Record identity, `rea-environments.md` § Close); a newer screenshot never replaces this evidence.
+- `tmp/` contains no disposable task scratch at close. If generated output is a cited producer, parent, or witness, preserve it or relocate it to a stable indexed path first and verify the hash and links; otherwise keep it and block close. Never infer live-resource cleanup from deleting files.
+- Delete only task-owned generated runs no ledger cites after checking investigation dependencies and acceptance. Never delete supplied originals or protected secret files; cleanup of live resources needs confirmed disposition, not cancellation or file deletion.
 - `verify/`, `context/`, `research/`, `components/` and `decisions/` are the record and are kept. `runs/` is evidence for a task, and it lives as long as the task does.
 
 ## The loop
@@ -82,7 +82,7 @@ Twelve lines is the cap; these nine are the ones a later session would otherwise
 | Run | the binary or the dev server, once | `run.log` | no exit code recorded |
 | Capture | one per case, inside the window the case measured | `captures/<case>-<width>-r<round>.png` | a window resized to fit the case, or no measurement in `index.md` |
 | Record | PASS, or the measured delta, with the path | `verify/<task>.md` | no path cited, or an adjective instead of a number |
-| Prune | superseded rounds, `tmp/` | — | anything still outside `.cykeek/` |
+| Prune | unreferenced superseded generated rounds; `tmp/` scratch only after verified relocation or dependency-free confirmation | — | a cited producer, witness, or other evidence dependency would be removed or broken |
 
 Five steps, five artifacts. A build that skipped the run is a compile check; a run that skipped the capture is a claim; a capture that skipped the record is a screenshot nobody will find.
 
@@ -93,8 +93,8 @@ Seven verdicts, each one a command or a glance, run before the task closes — t
 1. `git status --short` names no artifact.
 2. Every capture in `runs/` is cited by a ledger row, and every cited path exists.
 3. One `index.md` per run, and its `round:` matches the newest capture.
-4. `tmp/` is empty.
-5. Superseded rounds are gone.
+4. `tmp/` has no disposable scratch; retained evidence is indexed at a stable path, or close is blocked.
+5. Superseded rounds no longer needed by cited claims or evidence dependencies are gone.
 6. The project's `.gitignore` block still names `.cykeek/` — a block edited away is the one failure that survives a clean sweep.
 7. No build output was copied anywhere.
 
@@ -102,7 +102,7 @@ A red verdict is not a note for later: it is the task's close, blocked.
 
 ## Rust, concretely
 
-- `target/` stays where cargo puts it. When the project must stay spotless, set `CARGO_TARGET_DIR=.cykeek/tmp/target` for the run — and delete it at close.
+- `target/` stays where cargo puts it. When the project must stay spotless, set `CARGO_TARGET_DIR=.cykeek/tmp/target` for the run; delete it at close only after confirming no cited evidence depends on it, otherwise preserve or relocate and index that evidence before cleanup.
 - `cargo build` then `cargo run` tee'd into the log files, with the command echoed first: `cargo run --quiet 2>&1 | Tee-Object runs/<task>/run.log` on PowerShell, `| tee` on POSIX. Never paste the output into the transcript; cite the log.
 - `Cargo.lock` is source for a binary and is committed. It is not an artifact and does not belong under `runs/`.
 - A GUI window is a viewport like any other: one capture per case, at its width, named by the V table (`code.md` § Rust, then the capture rule above).

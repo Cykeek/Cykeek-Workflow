@@ -62,7 +62,7 @@ That status line is what the orchestrator reads. Not three reports to reconcile.
 - A restarted worker resumes from this file. That is where the savings compound: nothing has to be explained twice.
 ### Receipts
 
-- Every assignment pastes the project's rules card inside its twelve lines. A worker often does not inherit the parent's context, and the rules are the one thing it cannot do without.
+- Every assignment pastes the project's rules card inside its twelve lines, explicitly requiring English-only agent communication, including questions, reports and handoffs. Preserve caller text and requested product localization. A restarted worker re-reads this card; neither user language nor lost context replaces it.
 - A report opens with its receipt. One without a cited card version is returned as `no receipt` — not read, not partially accepted.
 - A receipt citing an older card than the orchestrator's means the worker acted on rules that had already changed: reissue its rows. The PASS may be real; the reasoning behind it was not current.
 - The ledger carries the round's receipt beside its rows, so a round that skipped one is visible after the session, not only during it.
