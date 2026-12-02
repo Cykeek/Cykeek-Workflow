@@ -1,8 +1,8 @@
-# Glass — Apple's Liquid Glass, in code
+# Glass — platform scope and optical approximations
 
-**Index** — Gate · Material · Bevel · Layers · CSS path · Shader path · SVG path · Library · Traps · Proof · Routes · Done. Read the sections the routing row names, not the file.
+**Index** — Gate · Apple scope · Material · Bevel · Layers · CSS path · Shader path · SVG path · Library · Traps · Proof · Routes · Done. Read the sections the routing row names, not the file.
 
-Read when the request names glass, frosted glass, Liquid Glass, iOS 26 or macOS Tahoe material, a translucent bar, sheet, card or lens, or "make it look like Apple". This file exists because the common answer is wrong: `backdrop-filter: blur()` over a flat page, called Apple glass, with no bend at the rim, no light on the edge and no backdrop to bend. Glass is a material with three optical jobs — bend, frost, light — and the CSS blur does one of them.
+Read when the request names glass, frosted glass, Liquid Glass, iOS 26 or macOS Tahoe material, a translucent bar, sheet, card or lens, or "make it look like Apple". Native Apple material and custom optical imitation are different paths: choose platform and semantic layer before effects. CSS blur supplies frost, not native Liquid Glass; the custom paths below add bend and light where the product calls for them.
 
 ## Gate
 
@@ -13,14 +13,33 @@ Five answers, one line each, before the first line of CSS:
 | What is behind the glass? | the picture, video, map or scrolling content, and the element that carries it |
 | Can those pixels be read? | same origin, or CORS with `crossOrigin="anonymous"`; an unreadable backdrop cannot be bent |
 | Which material? | `clear` over media, with bold content only; `regular` wherever body text must read |
-| Which path? | CSS frost, an SVG displacement, a WebGL shader, or a library — one, named, before code |
+| Which path? | native system control first; otherwise CSS frost, SVG displacement, WebGL shader or an existing library — one, named, before code |
 | What is the fallback? | the opaque panel for `prefers-reduced-transparency`, no WebGL 2, no `backdrop-filter` |
 
-No backdrop, no glass. A translucent panel over a white page is a grey rectangle with a border, and no amount of blur fixes it: change the page first — a photo, a video, a map, or content that scrolls under the surface.
+Custom refraction needs real backdrop pixels; without them use an opaque surface. Never add decorative media or redesign content merely to justify glass. Native controls own their rendering; the pixel-access gate applies only to custom sampling.
+
+## Apple scope
+
+For an Apple target, read `apple-design.md` § Sources and the current HIG pages linked below before a finding; these decisions do not impose Apple chrome on Android or web. Custom optical values below are project approximations, not Apple specifications.
+
+- **Layer:** the content layer uses standard materials for depth, not Liquid Glass on backgrounds, cards or list rows; glass distinguishes the floating functional layer (navigation, toolbars, sidebars, sheets and controls). A transient interactive part of a slider or toggle may become glass while activated.
+- **Restraint:** prefer native standard controls, which supply system behavior; reserve custom glass for a few important functional elements. Group with the framework's glass container, not nested panes; never wrap already-glass controls. Verify SDK/OS availability before naming APIs; temporary compatibility switches are not a migration strategy.
+- **Edges:** use a scroll edge effect to fade/blur content beneath chrome instead of painting a solid or semi-opaque substitute under it. Extend full-window backgrounds beneath sidebars, toolbars and tab bars; extend visually rich content beneath sidebars when available, giving the material something to reflect. Preserve safe-area placement of actionable content; never add decoration just to justify glass.
+- **Variant:** regular for text-heavy surfaces or risky backgrounds; clear only above rich media. Over bright media consider 35% black dimming; omit extra dimming for dark content or standard playback controls already supplying it. Do not double-dim.
+- **Color:** default to monochrome, adaptive labels (dark on light content, light on dark), including both appearance variants even in a single-appearance app. Larger surfaces need more opacity for legibility. Prefer semantic colors, not sampled colors frozen at launch.
+- **Emphasis:** keep one or two prominent primary actions per view; tint their background, not every label or control. Status/selection may use accent; move broad brand color into content. Avoid matching label/background hues; check the resting position and colorful content passing underneath.
+- **Standard materials:** choose by semantic purpose; thicker supports fine text, thinner preserves context. Use system vibrant labels/fills/separators; avoid quaternary labels over thin/ultra-thin materials. iOS/iPadOS expose four thicknesses; macOS uses purpose-named materials and behind-window/within-window blending; check the current component docs.
+- **Access:** test Reduce Transparency (readable opaque fallback), Increase Contrast (stronger differentiation), Reduce Motion (static alternative to morph/refraction), plus the system's preferred glass appearance. Do not suppress controls or essential state cues; § Proof owns captures.
+- **Targets:** current HIG Accessibility § Mobility lists default/minimum control sizes: iOS/iPadOS 44×44 / 28×28 pt; macOS 28×28 / 20×20 pt. Prefer defaults; minima are not a license to shrink controls or hit regions for the effect. Recheck other platforms separately.
+- **Flutter:** first check current Cupertino widgets; otherwise use clipped backdrop blur plus fill/border, adaptive foreground, high-contrast and animation settings. If no transparency setting is exposed, bridge the native setting or offer an opaque-surface preference; never assume high contrast equals reduced transparency.
+- **Tauri / Electron:** prefer supported native window materials; distinguish macOS vibrancy and Windows Mica/Acrylic from native Liquid Glass. CSS inside a webview needs its own accessible fallback; verify engine media-query support, bridge the native transparency setting when absent, and keep blurred regions few/small.
+- **React Native:** use an already-supported native glass/blur control; blur plus fill is an approximation. Read and subscribe to available accessibility settings, supplying opaque/static alternatives as needed. On Android prefer its own opaque/lightly translucent bars; an iOS effect is not a platform requirement.
+
+Source anchors, checked 2026-12-02: [Materials — Liquid Glass / Standard materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Color — Liquid Glass color](https://developer.apple.com/design/human-interface-guidelines/color), [Layout — Visual hierarchy](https://developer.apple.com/design/human-interface-guidelines/layout), [Branding — Best practices](https://developer.apple.com/design/human-interface-guidelines/branding), [Buttons — Style](https://developer.apple.com/design/human-interface-guidelines/buttons), [Accessibility — Mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility). Framework signatures/support tables are routes to current official docs, not copied API promises. MIT notice for the adapted curated guide: `apple-design.md`.
 
 ## Material
 
-Apple's material is four properties at once. Drop one and it reads as a plastic card.
+For custom optical imitation only: four properties guide the effect. The numeric recipes are project approximations, not Apple specifications; native system materials remain authoritative on Apple targets.
 
 | Property | What it is | What reads real |
 | --- | --- | --- |
@@ -39,7 +58,7 @@ Frost without bend is 2014 vibrancy; bend without frost is a lens; both without 
 | blur radius | the frost | 16–28 px; more and the content behind stops being recognisable |
 | rim shine | the specular strength | 0.4–0.9; at 1 the edge clips to white on a bright backdrop |
 
-**Weight carries hierarchy, and size carries weight.** A sidebar or a sheet is a heavier material than a chip: more blur, a deeper shadow, a darker tint. A light translucent surface never sits on another — depth reads as fog. A modal pairs its glass with a scrim that dims and pushes the page back; a parallel panel offsets without one and lets the page keep scrolling. Floating chrome over scrolling content takes a soft fade where they meet, not a 1 px divider. The surface also *arrives* as material: blur and scale animate together, never a plain fade.
+**Weight carries hierarchy, and size carries weight.** A sidebar or sheet needs more legibility than a chip; native components choose that treatment. Custom panes avoid stacked translucent surfaces; a modal may need a scrim, a parallel panel may not. Floating chrome uses a soft edge fade. Reduced motion gets a static alternative; custom animation avoids the blur-radius cost (§ CSS path), not a mandatory blur/scale entrance.
 
 ## Bevel
 
@@ -100,7 +119,7 @@ The no-shader route: frost and light only, and it must be named honestly — a f
 
 - **What CSS cannot do:** `backdrop-filter` accepts filter functions, not an SVG filter, so it cannot displace the live page. There is no bend, no dispersion, and no way to make a lens; the rim is faked by the inset shadow.
 - **Blur is the expensive part.** Each glass layer re-blurs everything behind it: one glass per surface, never glass inside glass, and never animate the radius — animate `transform`, `opacity` or a shadow.
-- **Always `-webkit-backdrop-filter`.** Safari ships the prefixed form only, and without it the panel is a flat tint.
+- **Prefix by supported engine versions.** Verify standard and legacy `-webkit-backdrop-filter` support; retain a prefix where needed, never assume it supplies refraction.
 - **Never `background` on top of glass with alpha 1.** The frost has to show through, or the effect disappears and only the border remains.
 
 ## Shader path
@@ -124,7 +143,7 @@ The middle route, for a static backdrop on a page that cannot ship a shader:
 
 ## Library
 
-When the project is React and a faithful implementation is acceptable, install one rather than writing the shader: **`glisse`** (MIT) implements exactly this material — the bevel profile, the dispersion, the frost, the specular rim — as components.
+When the project is React and **`glisse`** (MIT) is already available, read its installed rules before writing a shader: it supplies custom bevel, dispersion, frost and rim components, not Apple's native material. A missing library is not permission to install one.
 
 - `import { Glass } from "glisse"`; its shape comes from `border-radius`, so a circle is a lens. Props are `variant` (`regular` | `clear`), `tint`, `interactive` — nothing else.
 - Mark what is behind it: `<img data-glisse-backdrop="" …>` on the image, video, canvas or container. Unmarked, only Chromium bends the live page; marked, every browser bends the same pixels.
@@ -145,7 +164,7 @@ When the project is React and a faithful implementation is acceptable, install o
 | GL-06 | small body text on `clear` glass over a busy photo | `regular` for text; `clear` only for bold labels over media |
 | GL-07 | a cross-origin image behind glass, and no bend | same origin, or `crossOrigin="anonymous"` and CORS on the CDN |
 | GL-08 | `clip-path` or an `overflow: hidden` wrapper for the shape | set `border-radius`; the bend follows it |
-| GL-09 | Safari shows a flat tint | missing `-webkit-backdrop-filter` |
+| GL-09 | a supported browser shows only flat tint | verify standard/prefixed filter support; otherwise use the opaque fallback |
 | GL-10 | the rim lit from the wrong side, or on all four edges | one key upper-left, a weaker fill lower-right |
 | GL-11 | a translucent bar with no reduced-transparency branch | opaque `@media (prefers-reduced-transparency: reduce)` panel, verified |
 | GL-12 | a WebGL context per card, black after a dozen | one shared stage, or the CSS path; count contexts, cap at one |
@@ -168,8 +187,8 @@ When the project is React and a faithful implementation is acceptable, install o
 
 ## Done
 
-- [ ] The gate is answered, the backdrop is real and readable, and the path is named.
-- [ ] The bevel profile is the distance-field lip, the frost is saturated, and the rim is lit from one direction.
-- [ ] The proof shots exist: three states, contrast, reduced transparency, and the forced fallback.
+- [ ] The gate and Apple scope are answered; the native/custom path and semantic layer are named.
+- [ ] Custom optics only: real readable backdrop, distance-field lip, saturated frost and consistent rim light; native controls retain system rendering.
+- [ ] Relevant proof exists: states, contrast, transparency/contrast/motion settings, and custom-path fallback; no native claim inferred from a CSS approximation.
 
-<!-- source: 0kzh/glisse (MIT) — skills/glisse/rules/glass.md and theming.md for the material, backdrop and theming rules, src/internal/optics.ts for the bevel profile, dispersion, frost taps and rim light, src/glass.tsx for the component surface; iart-ai/web-animation-skills glassmorphism for the CSS frost and its limits; distilled, not copied -->
+<!-- source: 0kzh/glisse (MIT) — skills/glisse/rules/glass.md, theming.md, src/internal/optics.ts and src/glass.tsx for custom optics/components; iart-ai/web-animation-skills glassmorphism for CSS frost; dickwu/apple-design-skill@ab027f02f51572fcf494cbc182dd26b888a1d2bd — 1 curated references/hig/liquid-glass.md adapted into Apple scope under MIT, notice in apple-design.md; Apple-owned HIG pages linked, not reproduced; framework APIs and optical constants not adopted as Apple specifications -->

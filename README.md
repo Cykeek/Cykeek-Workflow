@@ -157,7 +157,7 @@ Once connected it renders the frame before touching code, walks the node tree re
 
 ## The rules ship with it
 
-`references/` holds twenty-five indexed hubs; read only named sections. `process.md` owns the eight gates. Design, motion, graphics, glass, code, Rust, platforms, review, security, agents, context, workspace, infrastructure and integrations retain their existing owners. Four REA hubs absorb `morluto/rea` v7.0.0 (MIT), pinned at `6d2404983fbc2d5d9778510cecb49e20bc08d948`: `rea-targets.md` routes authorized shipped artifacts, not complete-source repositories; `rea-evidence.md` preserves identity, coverage, claims and recovery; `rea-environments.md` covers consent, protected state, web/desktop capture, grading, export and fresh replay; `rea-development.md` covers independent bug-fix, optimization, tool-contract, CI and changelog proof. The six upstream skills stay optional depth; no engine is installed or target execution inferred. `assets/picker.html` remains verbatim prototype chrome.
+`references/` holds twenty-six indexed hubs; read only named sections. `process.md` owns the eight gates. Existing design, review and glass owners stay authoritative. `apple-design.md` distills `dickwu/apple-design-skill` at `ab027f02f51572fcf494cbc182dd26b888a1d2bd`: Apple HIG source discipline, five review lenses, cross-platform scope, focused reviews, heritage and code audits. Its MIT notice is preserved; 123 Apple-owned HIG pages stay linked-only, current official pages required for claims. Four REA hubs absorb `morluto/rea` v7.0.0 (MIT), pinned at `6d2404983fbc2d5d9778510cecb49e20bc08d948`: `rea-targets.md` routes authorized shipped artifacts, not complete-source repositories; `rea-evidence.md` preserves identity, coverage, claims and recovery; `rea-environments.md` covers consent, protected state, capture, grading, export and fresh replay; `rea-development.md` covers bug-fix, optimization, tool-contract, CI and changelog proof. Upstream skills remain optional depth; no engine or pull script runs. `assets/picker.html` remains verbatim prototype chrome.
 
 They are why it never depends on what a machine has installed. A routing row names a reference, not a skill. If the matching skill happens to be present it is loaded for depth; if it is absent, nothing breaks, because the reference was the contract all along.
 
@@ -271,7 +271,7 @@ Start with the hero, then the pricing section.
 
 ## Requirements
 
-Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty-five reference files, one HTML asset, and a JSON test suite.
+Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty-six reference files, one HTML asset, and a JSON test suite.
 
 Two model traits are not negotiable, because the contract rests on them: reasoning over its own evidence, and image input. Both are checked before a question is asked, and a session missing either is stopped with the fix — switch the model — rather than run degraded.
 
@@ -281,11 +281,11 @@ The rest of the session is confirmed once and written to `.cykeek/verify/capabil
 
 ```
 SKILL.md            the skill itself
-references/         twenty-five hubs, each opened at its named sections:
+references/         twenty-six hubs, each opened at its named sections:
                     process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
-                    domain, ui-traps, context, workspace, windows, infra, integrations, glass, rea-targets, rea-evidence, rea-environments, rea-development
+                    domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    one hundred forty-two cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    one hundred forty-three cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
@@ -296,7 +296,7 @@ evals/evals.json    one hundred forty-two cases: cold start, tailoring, merge sa
                     hub sections and hub caps, the design-system rules and the trap IDs,
                     Rust builds, unsafe IDs, borrowck fixes and FFI boundaries, the window card and its reuse, chunked context, artifact discipline, dispatch by default,
                     GPUI windows, the native token ladder and the frame traps, Windows packaging,
-                    signing, launch proof and the dump ladder, the ui-sdk route and its agent bridge, authorized artifact investigation, evidence/recovery, replay, tool development and English-only communication
+                    signing, launch proof and the dump ladder, ui-sdk and its agent bridge, authorized investigation, evidence/recovery, replay, tool development, English-only communication and Apple HIG source/scope boundaries
 README.md           this file
 ```
 

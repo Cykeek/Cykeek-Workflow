@@ -199,7 +199,7 @@ These are why a pile of installed skills can be worse than none. Encode them in 
 
 ## The references
 
-Twenty-five files ship beside this one, each a hub with an index: read the named sections only; a hub past its cap splits. They carry decisions, thresholds and stops, not prerequisites. Missing optional skills or analysis engines never invalidate a route: use supported source/static evidence, report missing capability as UNVERIFIED, install nothing.
+Twenty-six files ship beside this one, each a hub with an index: read the named sections only; a hub past its cap splits. They carry decisions, thresholds and stops, not prerequisites. Missing optional skills or analysis engines never invalidate a route: use supported source/static evidence, report missing capability as UNVERIFIED, install nothing.
 | File | Read it for |
 | --- | --- |
 | `references/process.md` | every task — the eight gates, the receipt, discovery and the write path, the inner loops, triage, dispatch, stops, resume |
@@ -208,7 +208,8 @@ Twenty-five files ship beside this one, each a hub with an index: read the named
 | `references/motion.md` | whether to animate, curves, choreography, gestures, the motion audit, cloning a reference |
 | `references/motion-stack.md` | GSAP mechanics, ScrollTrigger, and a scroll-driven page — the score, the shapes, the devices, the timeline, the diagnosis |
 | `references/graphics.md` | WebGL and shaders, SVG and Lottie, ASCII, page transitions |
-| `references/glass.md` | glass and Liquid Glass — the gate, the bevel, the layers, the CSS, shader and library paths, the traps |
+| `references/glass.md` | glass and Liquid Glass — Apple layer/color/accessibility scope first, then custom optics, CSS, shader and library paths |
+| `references/apple-design.md` | Apple HIG review/redesign — current sources, platform scope, five lenses, focused checks, heritage and code audits |
 | `references/code.md` | the code gate, the zero-comment rule, the ladder, the moments, changing code, debugging, Rust builds, React, tests, migration, versioning, release and its changelog |
 | `references/infra.md` | building and shipping — the gate, containers, CI, Kubernetes, deploy strategies, config and secrets, hooks, docs, the traps |
 | `references/integrations.md` | external systems — API auth and retries, webhook verification, database access, vendors, the traps |
@@ -217,8 +218,7 @@ Twenty-five files ship beside this one, each a hub with an index: read the named
 | `references/review.md` | reviewing a change, a design review against the thirteen criteria, auditing a repo, the `shortcut:` ledger |
 | `references/security.md` | a security audit or question — the gate, the verdicts, the coverage ledger, the classes by surface |
 | `references/agents.md` | splitting across agents, the research card, git — the gate, the message, the attribution scrub |
-| `references/context.md` | chunks, the index, fork, cache TTL — what a session keeps instead of a transcript |
-| `references/workspace.md` | the `.cykeek/` tree, run directories, artifact names, retention, the clean check |
+| `references/context.md`, `references/workspace.md` | chunks, index, fork and cache TTL; the `.cykeek/` tree, run directories, names, retention and clean check |
 | `references/platform.md` | Android, Figma and component libraries |
 | `references/ui-sdk.md` | the behaviors library — compose, build the missing primitive, make the interface agent-ready, test it, the ten traps |
 | `references/windows.md` | a Windows app or product — the three-answer gate, the toolchain audit, packaging and identity, signing, XAML mechanics and landmines, launch verification, the WinDbg ladder and the ten triage rows |
@@ -243,7 +243,7 @@ Rows name artifacts, not skills; the third column is optional depth, never a pre
 | New marketing page or site | `references/design.md`, then `references/motion.md` | `design-taste-frontend` | `unslop-ui` in the same turn |
 | Dashboard or app screen | `references/design.md` § UX | `frontend-ui-engineering` | `frontend-design` |
 | Closing pass on copy and charts | `references/design.md` § Copy | `unslop-ui` | `design-taste-frontend` |
-| Design review of a screenshot or URL | `references/review.md` § Design review | `checklist-design` | `web-design-guidelines` |
+| Design review, or Apple HIG review/redesign | `references/review.md` § Design review; Apple HIG: `references/apple-design.md` § Gate, § Sources, § Five lenses; read/cite current Apple pages, else UNVERIFIED | `checklist-design`; `apple-design` for matching Apple HIG scope | `web-design-guidelines`; Apple-only conventions on non-Apple targets |
 | Polish one component interaction, or a code-level UI and accessibility audit | `references/design.md` § UX | `emil-design-eng`, `web-design-guidelines` | `checklist-design` |
 | Web app on a phone, or a layout that breaks at the measured window | `references/design.md` § Responsive, then § Window | `mobile-native` | a resize to make the screenshot agree, or a re-probe per capture |
 | Worst-case data and edge cases | `references/design.md` § UX | `break-ui` | `checklist-design` |
@@ -266,7 +266,7 @@ Rows name artifacts, not skills; the third column is optional depth, never a pre
 | A GLSL shader, GPU transition, Three.js scene, camera move, GLTF blend, instancing or R3F | `references/graphics.md` § Shaders, § WebGL | `shader-glsl`, `threejs-animation` | hand-rolled noise for a full-screen effect, or `scene.remove()` as cleanup |
 | Particle, confetti, snow, flow field, connected dots, GPU `Points` | `references/graphics.md` § WebGL | `particle-system` | O(n²) pair checks past ~300 particles |
 | SVG draw-on, path morph, animated icon, Lottie or dotLottie | `references/graphics.md` § SVG and Lottie | `svg-animation`, `lottie-animation` | raw `d` morph with mismatched point counts, or re-exporting per brand |
-| A glass panel, bar, sheet, lens, or "Apple-like" material | `references/glass.md` § Gate, then § Bevel or § Library | `glisse`, `glassmorphism` | `backdrop-filter` alone called Liquid Glass, or `feTurbulence` noise as refraction |
+| A glass panel, bar, sheet, lens, or "Apple-like" material | `references/glass.md` § Gate, § Apple scope, § Material; custom optics: § Bevel or § Library | `glisse`, `glassmorphism` | glass in Apple's content layer; CSS frost called native Liquid Glass; noise as refraction |
 | An ASCII field, or a Next page transition | `references/graphics.md` § ASCII, § Page transitions | `ascii-animation`, `page-transition-animation` | square-pixel sampling without cell-aspect correction, or `layout.tsx` for per-route enter |
 | Any code change, before the first line | `references/code.md` § Gate, then § Comments before the file is handed back | `clean-code`, `code-complete` | narrating the gate instead of answering it, or a comment where a name belongs |
 | A fix growing past its problem, a smell, a cleanup, or "this is over-engineered" | `references/code.md` § Ladder, then § Changing code | `ponytail`, `refactoring`, `refactoring-guru` | rewriting, or planning the bigger version first |
@@ -471,7 +471,7 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | show block (`process.md` § Stops) | every stop | 5 lines, one question |
 | `references/process.md`, `references/design.md`, `references/code.md`, `references/gpui.md`, `references/agents.md`, `references/motion.md` | named routing sections only | 300 lines each |
 | `references/motion-stack.md`, `references/graphics.md`, `references/review.md`, `references/security.md`, `references/ui-traps.md` | named routing sections, or a cited trap | 230, 190, 120, 260 and 140 lines |
-| `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md`, `references/rust.md`, `references/infra.md`, `references/integrations.md`, `references/glass.md` | when their routing row names them | 200, 60, 300, 260, 240, 240, 160 and 200 lines |
+| `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md`, `references/rust.md`, `references/infra.md`, `references/integrations.md`, `references/glass.md`, `references/apple-design.md` | when their routing row names them | 200, 60, 300, 260, 240, 240, 160, 200 and 200 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
 | `references/rea-targets.md`, `references/rea-evidence.md`, `references/rea-environments.md`, `references/rea-development.md` | authorized investigation, capture/replay or investigation-tool development | 300 lines each |
 | installed skills | only when the reference hands off | at most one at once |

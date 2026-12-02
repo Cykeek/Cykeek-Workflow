@@ -35,9 +35,9 @@ Precedence: the user's instruction, then this file, then `SKILL.md`, the owning 
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 25 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 26 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 142 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 143 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -70,6 +70,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change dispatch or a worker cap | `references/agents.md` § Contract, `references/process.md` § Dispatch and build | inline with no recorded reason, or a worker grading its own build |
 | Change the security protocol or its classes | `references/security.md` | a finding with no boundary, or a severity without impact |
 | Change the design system, a token or a component's states | `references/design.md` § System, § One change, § Components | a raw value, or a change that lands on one screen |
+| Apple HIG review, an Apple-target redesign or Apple-specific accessibility | `references/apple-design.md` § Gate, § Five lenses, then the relevant source page | Apple-only conventions imposed on non-Apple targets, or a HIG claim cited from memory |
 | Add or retune a trap | `references/ui-traps.md`, `references/review.md` § Design review | a trap without its stable ID, or one that cost no real run |
 | Change what an agent is told to do in a domain | `references/process.md`, then that one hub | reading the other ten to be safe |
 | Add or retune a route | `SKILL.md` routing table + the named reference | a row naming a file that does not exist |
@@ -91,7 +92,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the versioning rule, a bump or a release tag | `references/code.md` § Versioning | a bump decided by the size of the diff, or one version typed into five files |
 | Change the ui-sdk hub, a component rule or an agent-ready rule | `references/ui-sdk.md` § Paths, § Agent-ready | a bare `<input>` or a `role=` div next to an installed package, or an interface with no agent test |
 | Change the window card, a viewport rule or a responsive finding | `references/design.md` § Window, § Responsive | a re-probe per capture, or a resize to make the screenshot agree |
-| Change a glass surface, its bevel, or a "make it Apple-like" answer | `references/glass.md` § Gate, § Bevel, § Material | `backdrop-filter` called Liquid Glass, or `feTurbulence` noise as refraction |
+| Change a glass surface, its bevel, or a "make it Apple-like" answer | `references/glass.md` § Gate, § Apple scope; custom optics: § Bevel, § Material | glass in Apple's content layer, or a custom optical recipe called an Apple specification |
 | Change a container, pipeline, manifest, deploy, environment, secret or doc rule | `references/infra.md`, `references/integrations.md` | a pipeline without the gate, or a key outside a secret manager |
 | Change the skill-initialization protocol | §15, `SKILL.md` routing row | an activation with no version or no hub section |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
@@ -154,7 +155,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a claim about the session | the preflight verdict: model traits, render path, subagents, write path |
 | a file written | the recorded rung, then the changed lines read back |
 | an act | the receipt, and the section it cites exists |
-| a design review | the gate answered, the measured window named before any finding, and the render looked at in the windows the product ships |
+| a design review | gate answered, measured window named, render seen; Apple HIG claims use a current cited page, state cross-platform scope, and mark evidence limits |
 | a Windows app, installer or dump | the gate answered, the packaging model named, the certificate's publisher equal to the manifest's, and the dump's kind, symbols and build stated before any fix |
 | a GPUI screen, component or token | the gate answered, both appearances, a keyboard-only pass with focus visible, and no raw px outside hairlines |
 | a scroll sequence | the score answered, frames at three positions per act, one phone statement |

@@ -598,6 +598,14 @@
   "the bug regression fails on the base revision for the reported cause with independent expected values; sibling callers, malformed input, cancellation and cleanup contracts remain covered",
   "optimization compares equivalent completed workflows with pinned revisions, target identity, engine/options, host, correctness oracle, resources and preserved Evidence; phase gains stay phase claims",
   "CI protection is tested by controlled isolated perturbation and fails closed on missing required reports; fake/boundary/actual-engine coverage and skips remain distinct",
-  "release notes use complete pinned history and verified attribution, preserve reversions/breaking changes and leave unresolved identities unknown; preparation grants no publication authority"] }
+   "release notes use complete pinned history and verified attribution, preserve reversions/breaking changes and leave unresolved identities unknown; preparation grants no publication authority"] },
+    {"id": 143,
+   "prompt":"review this Flutter checkout for iOS and Android against Apple HIG, improve its generic design, and absorb dickwu/apple-design-skill without copying Apple's text; only screenshots are available",
+   "assertions":["references/apple-design.md sections Gate, Sources, Scope and Five lenses are read; current official Apple pages and headings are opened and cited for Apple-specific claims, unavailable claims remain UNVERIFIED",
+   "the review orders accessibility, platform, visual craft, interaction and content; screenshot limits do not become claims about keyboard behavior, exact unsampled contrast or unshown states",
+   "Apple-only conventions apply to the iOS target, not Android requirements; framework vocabulary follows intent while shared accessibility principles remain applicable",
+   "read-only review precedes an improvement plan grounded in the product's job and identity; design.md retains tokens/window, review.md retains reporting and severity, glass.md retains material implementation and Apple scope: content/functional layers, transient control exception, native-first restraint, conditional 35% dimming, adaptive monochrome, limited primary tint, accessibility states and platform fallback distinctions; optical recipes are not Apple specifications",
+   "Apple Pay source compliance is unverified without source; code search hits alone never prove compliance or rendered behavior",
+   "the absorption inventory distinguishes 123 Apple-owned HIG pages from the curated Liquid Glass guide, preserves the upstream MIT notice for authored material, links the HIG corpus without reproducing it and never runs pull-hig.mjs"] }
   ]
 }
