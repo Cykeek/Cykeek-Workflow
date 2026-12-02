@@ -1,6 +1,6 @@
 # Code
 
-**Index** — Gate · Comments · Moments · Ladder · Changing code · Debug · Rust · React · Versioning · Release. Read the sections the routing row names, not the file.
+**Index** — Gate · Runtime evidence · Comments · Moments · Ladder · Changing code · Debug · Rust · React · Tests · Migration · Versioning · Release. Read the sections the routing row names, not the file.
 
 ## Gate
 
@@ -15,6 +15,18 @@ Five answers, one line each, before the first line of code. A one-line fix gets 
 | What proves it? | the check that fails if the answer is wrong |
 
 An answer you cannot fill means the design is not ready, and the move is to read the code, not to write it. The gate is also the receipt's body (`process.md` § Receipt): the same five answers, cited, before any write. Business logic and data flows live in `domain.md`, behind a gate that keeps them shut on a landing page.
+
+## Runtime evidence
+
+Executable work requires an isolated development run, not just compilation or a green suite. Reuse the existing logger/native facility and schema (`infra.md` § Logging); do not build an observability framework to satisfy this gate.
+
+- Before running, record the development target, isolation, readiness condition, command, actual revision including local changes, unique run ID, readable log sink/query and cleanup owner (`workspace.md` § Runs). No production target or shared user data by inference.
+- Exercise the changed path with expected success and a safe controlled failure using test data. A library uses a real caller/test harness; a CLI preserves its stdout and real exit status. No destructive fault injection or synthetic log presented as execution.
+- The agent and an independent reviewer inspect fresh success/failure logs matching the revision, run and operation correlation IDs; cite the exact query, paths and bounded findings. Readiness is observed, not inferred from a process starting.
+- Check safe fields/redaction with non-secret test markers, concurrent operation isolation, useful error/status/duration context, preserved stdout and real exit codes. No user data or secrets may be introduced merely to test logging.
+- Investigate unexpected errors and re-run the same assertion. Missing, unreadable or stale logs block acceptance; absent runtime/log capability is UNVERIFIED, never PASS. A build, mock output or old log cannot substitute.
+- Keep permanent diagnostic logging; remove only temporary debugging probes. Evidence retention and independently verified cleanup follow `workspace.md` § Retention and § Cleanup.
+- Documentation-only changes record `runtime: n/a — <reason>` with their static checks; do not invent an application run or logs for prose.
 
 ## Comments
 
@@ -89,7 +101,7 @@ Every reply ends with one or two lines: what you skipped or did not check, and t
 
 **On Windows.** A crash, hang or bugcheck is a dump problem before it is a code problem: `windows.md` § Debugging holds the ladder, the normalization and the ten triage rows, and a mechanism named before the dump's kind, symbols and build are known is the guess this section refuses.
 
-Four rules that hold in every phase: **condition-based waiting** — never sleep and hope: wait for the condition, with a timeout that names what never arrived. **Defence in depth is not a fix** — a guard at the boundary is worth adding beside the cause fix, never instead of it. **Trace, do not guess** — one log line at the boundary beats three hypotheses, and it comes back out before the commit. **Symptoms name the phase** — a crash is usually Locate work; a wrong number is usually Explain work; match the phase to the symptom before spending a round.
+Four rules that hold in every phase: **condition-based waiting** — never sleep and hope: wait for the condition, with a timeout that names what never arrived. **Defence in depth is not a fix** — a guard at the boundary is worth adding beside the cause fix, never instead of it. **Trace, do not guess** — boundary evidence beats three hypotheses; keep permanent diagnostic logging and remove only temporary probes. **Symptoms name the phase** — a crash is usually Locate work; a wrong number is usually Explain work; match the phase to the symptom before spending a round.
 
 ## Rust
 
@@ -283,4 +295,4 @@ Every `unsafe` block is one of three things: an abstraction safe code cannot exp
 
 **The changelog is the release, in prose.** `CHANGELOG.md` keeps an `[Unreleased]` block and, per release, the date and six headings — `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`. Generate from `git log --no-merges` or Conventional Commits, then edit: a parser writes "update stuff", the note says what a consumer must do differently. Link the PR or issue, put a breaking change beside its migration guide in the same entry, and keep an empty heading rather than dropping it. A released section is immutable; fix forward.
 
-<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests; morganlinton/BeautifulRust (MIT) — rust-best-practices § 2, § 8, § 11, § 13; actionbook/rust-skills (MIT) — unsafe-checker rules, m01–m15; semver.org 2.0.0 (CC BY 3.0); keepachangelog.com (CC BY 4.0); glincker/claude-code-marketplace (Apache-2.0) — unit-test-generator, qa-engineer, changelog-generator, code-migrator, performance-optimizer -->
+<!-- source: untangle-codebase, the-pragmatic-programmer, refactoring, refactoring-guru, clean-code, code-complete, a-philosophy-of-software-design, clean-architecture, working-effectively-with-legacy-code; obra/superpowers (MIT) — systematic-debugging, root-cause-tracing, defense-in-depth, condition-based-waiting; vercel-react-best-practices, react-doctor; release-it, prune-tests; morganlinton/BeautifulRust (MIT) — rust-best-practices § 2, § 8, § 11, § 13; actionbook/rust-skills (MIT) — unsafe-checker rules, m01–m15; semver.org 2.0.0 (CC BY 3.0); keepachangelog.com (CC BY 4.0); glincker/claude-code-marketplace (Apache-2.0) — unit-test-generator, qa-engineer, changelog-generator, code-migrator, performance-optimizer; Runtime evidence and durable debug logging: original workflow contract, with logging mechanics owned by infra.md § Logging -->

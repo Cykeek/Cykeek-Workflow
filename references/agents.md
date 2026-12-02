@@ -4,18 +4,18 @@
 
 ## Contract
 
-Read when the work splits across agents. The orchestrator's job is not the work: it states the contract, reads one outcome per round, and refuses a result with no number behind it. Plan expensively, execute cheaply. A contract rejected before any code costs one line; the same mistake found after the build costs three rounds. Every token spent during execution must be an order or a measurement.
+Read for task-sized delegation: bounded research/investigation, build, independent review and cleanup. The orchestrator states the contract, owns the ledger, reads one compact outcome per round and refuses unsupported results. Outcome first; decisions/tradeoffs/blockers only, no routine narration, repeated summaries, log dumps or invented percentages. Multiple statuses/metrics use `Phase | Status | Measured result | Evidence/next action`; `process.md` § Stops keeps its five lines.
 ### States
 
 | State | Enter when | Artifact | Leaves to |
 | --- | --- | --- | --- |
 | `PLANNED` | the contract exists and every row has an assertion | ledger | `ASSIGNED` |
 | `ASSIGNED` | one order batch, at most three rows, each with a retest scope | ledger | `BUILT` |
-| `BUILT` | every ordered row's code exists, nothing outside them touched | diff | `CHECKED` |
-| `CHECKED` | each row measured in its window, plus reduced-motion | ledger | `ACCEPTED` or `BUILT` |
-| `ACCEPTED` | all rows PASS and the orchestrator viewed two cases itself | ledger | `APPROVED` |
-| `APPROVED` | the user said yes after seeing one capture | thread | `SHIPPED` |
-| `SHIPPED` | clean sweep done, workers released, ledger closed | ledger | — |
+| `BUILT` | scoped artifacts exist; builder read applicable fresh success/failure logs | diff/evidence | `CHECKED` |
+| `CHECKED` | independent reviewer repeated assertions/read fresh logs; visual window/reduced-motion if applicable | ledger | `ACCEPTED` or `BUILT` |
+| `ACCEPTED` | all rows PASS, language checked, pre-show cleanup verified; orchestrator inspected simplest/riskiest cases | ledger | `APPROVED` |
+| `APPROVED` | user accepted shown proof; capture for visual work, measured check for non-visual | thread | `SHIPPED` |
+| `SHIPPED` | released-evidence cleanup independently verified, workers released, ledger closed | ledger | — |
 
 Failure edges are explicit: `CHECKED → BUILT` returns a delta to the same applier, `ACCEPTED → PLANNED` re-scopes one row, `APPROVED → CHECKED` when the user names something. No state is entered without its artifact on disk, and none is skipped.
 ### The contract
@@ -23,11 +23,11 @@ Failure edges are explicit: `CHECKED → BUILT` returns a delta to the same appl
 The plan is a table, not prose. Each row is the work order, the spec and the test at once.
 
 ```
-Row | Trigger | From → to | Duration / curve | Stagger | Reduced motion | Assertion
+Row | Scope/files | Owner | Reviewer | Input → output | Assertion | Evidence/retest
 ```
 - One row per item — **including a row that says `none`, with its reason.** Refusal is part of the plan, not an omission.
-- 40 lines, no rationale. Values, never adjectives: a row the applier must interpret is a row that will be wrong.
-- The applier and the reviewer receive this table. Nobody receives a reference the table did not name.
+- 40 lines; concrete values, not adjectives. Visual rows add trigger, duration/curve, stagger and reduced-motion; non-visual rows use checkable outputs/invariants.
+- Builder/reviewer receive the table, delegation reason, isolated dev/run/readiness/log query and revision/run/correlation identity, cleanup owner/allowlist; docs record runtime n/a with reason. Schema: `infra.md` § Logging; artifacts: `workspace.md` § Runs/Retention/Cleanup.
 - After code exists, rows are amended additively. Rewriting a row after the build is a new task.
 ### The order
 
@@ -41,12 +41,12 @@ After round one the unit of work is an order, not a rebuild:
 - A second failure on a row must name a different mechanism. A retry is a gamble, not an order.
 ### Dispatch
 
-- **Whoever builds never grades.** A built row is reviewed twice: against its contract assertion, then with `review.md`. Both name a delta; the row passes only on both.
-- The dispatcher hands a worker its contract and rows, never the session history. What the worker needs is in its twelve lines.
-- **Dispatch is the default.** Inline is legal for one row alone, rows coupled in one file, or evidence already in the ledger — and the ledger then records `mode: inline — <reason>`. Independent rows leave in one dispatch message, so they run in parallel; a send-back reuses the worker rather than respawning it.
+- **Whoever builds never grades, including inline builds.** An independent reviewer repeats the assertion, then `review.md`; both checks cite measured results. Builder and reviewer each read fresh correlated success/safe failure logs, investigate unexpected errors, repeat the same check; inspect redaction/concurrent isolation, real exit codes and preserved stdout. Missing/stale/unreadable logs are UNVERIFIED and block acceptance; docs use reasoned runtime n/a.
+- Assign contract/rows, rules card/language scope, evidence query/identity and artifact dependencies, never session history; twelve lines. Before executable changes, confirm isolated dev target readiness and readable logs, never production.
+- **Dispatch is the default, sized to the problem.** Independent investigation/research/build/review rows leave together, ≤3 active workers/3 rows per batch, one writer/file; reuse idle workers. Inline needs trivial/tightly coupled work or settled evidence plus `mode: inline — <reason>`, never row count or vague overhead. Missing capability requires § No subagents' explicit approval.
 ### The ledger
 
-`.cykeek/verify/<task>.md`, 40 lines, read before any work and written by everyone:
+`.cykeek/verify/<task>.md`, 40 lines, read before work; only the orchestrator writes it. Workers return outcomes, never competing ledger edits:
 
 ```
 state: CHECKED  round: 2  goal: "scroll reveals that explain the page, not decorate it"
@@ -59,16 +59,15 @@ open: S3 → applier, order #4
 That status line is what the orchestrator reads. Not three reports to reconcile.
 - **Facts travel sideways, decisions travel up.** A worker may ask another for a token, the window card, or an interface it changed; it may not ask another to choose, approve, or restate the plan.
 - Where the harness messages peers directly, that is the same rule and this file is still the record.
-- A restarted worker resumes from this file. That is where the savings compound: nothing has to be explained twice.
+- A restarted/resumed worker reads this file and the current rules card/explicit language scope before work; the assignment survives compaction.
 ### Receipts
 
-- Every assignment pastes the project's rules card inside its twelve lines, explicitly requiring English-only agent communication, including questions, reports and handoffs. Preserve caller text and requested product localization. A restarted worker re-reads this card; neither user language nor lost context replaces it.
-- A report opens with its receipt. One without a cited card version is returned as `no receipt` — not read, not partially accepted.
-- A receipt citing an older card than the orchestrator's means the worker acted on rules that had already changed: reissue its rows. The PASS may be real; the reasoning behind it was not current.
-- The ledger carries the round's receipt beside its rows, so a round that skipped one is visible after the session, not only during it.
+- Every assignment pastes the current rules card inside twelve lines: English-only replies/progress/questions/plans/workspace prose/assignments/outcomes across compaction/restarts; preserve quotations, identifiers, paths, raw evidence and requested localization. Only explicit user overrides change scope; record/propagate them. User/product language is no implicit override.
+- Pre-send and pre-accept language checks reject drift to the same worker before acceptance. A report opens with its receipt; missing card version returns `no receipt`, never partial acceptance.
+- A stale receipt means reissue rows; the ledger carries each round's receipt so omissions remain visible. The PASS may be real; its reasoning was not current.
 ### Four lenses
 
-A UI task is one piece of work seen from four angles. When workers exist they are agents; when they do not, one session runs the lenses in order and says so in one line.
+A UI task is one piece seen from four angles. Assign task-sized workers within the active cap; absent capability stops under § No subagents, never silently substitutes serial lenses.
 
 | Lens | Owns | Returns | Never |
 | --- | --- | --- | --- |
@@ -77,21 +76,24 @@ A UI task is one piece of work seen from four angles. When workers exist they ar
 | Build | one section per order, from the card and the system | the diff | deciding the look |
 | Review | the render in the windows it ships in, keyboard, contrast, states | the deltas, in a Before/After table | grading its own build |
 
-- At most three workers, one Build and one Review, never the same agent. UX rides with Direction on a new screen; alone when only the look changes.
-- Every return opens with the design card version. A lens that returns no artifact did not run.
+- At most three active workers, distinct Build and Review. UX rides with Direction on a new screen; reuse idle workers without assigning them review of their own edits/deletions.
+- Every return opens with the applicable card version. A lens that returns no artifact did not run.
 - All four sit behind `design.md` § The gate: five answers, one line each, under the receipt.
 ### Caps
 
 | Artifact | Cap |
 | --- | --- |
 | Contract | 40 lines |
-| Assignment to one worker | 12 lines — goal, rows, files, retest scope, report format, the rules card |
+| Assignment to one worker | 12 lines — goal/rows/files, retest, card/language scope, dev/log and artifact context |
 | Consolidated outcome | 8 lines — state, counts, deltas, blocker |
 | One order | 1 line |
 | Orchestrator reads per round | 60 lines — status, open rows, outcome |
-| Rounds before the user sees it | 1 — the first visible build |
-| Orchestrator's own visual checks | 2 — the simplest row and the riskiest |
-| Workers | 3 — build, direction, review, one each, reused; UX rides with direction |
+| Rounds before the user sees it | 1 — first visible build |
+| Orchestrator's own checks | 2 — simplest and riskiest assertions; renders when visual |
+| Workers / batch | 3 active / 3 rows — scoped roles reused; idle workers stay until approval |
+### Cleanup
+
+Automatically assign cleanup after testing/review writers and readers finish, again after acceptance releases evidence; use an available worker slot, not the read-only reviewer. Supply root, baseline/inventory allowlist, required run/workspace dependencies, source/config/tests/assets/fixtures, active processes/readers and retained reasons/release conditions (`workspace.md` § Cleanup). Exact task-owned disposables only; reject link/junction escapes. Unknown ownership stays/reports; pending approval, unresolved failures, originals and REA dependencies stay protected. A different read-only reviewer checks exact paths/bytes, links, diff and relevant smoke; deletion workers never grade themselves. Incomplete cleanup blocks close.
 ### Stops
 
 Three, and they are not judgement calls: two rounds with no net delta, four rounds in any direction, a third attempt at one row. Each one stops the loop and brings the user the list, the evidence, and the two fixes already tried. A loop that cannot fail cannot finish.
@@ -99,17 +101,17 @@ Three, and they are not judgement calls: two rounds with no net delta, four roun
 
 - Spawn a worker to answer what the ledger already says.
 - Let two workers write one file. One writer, many readers.
-- Accept a PASS without a measured window and a number.
-- Ask the user without a capture.
+- Accept a PASS without measured assertion evidence; visual claims additionally need a measured window/capture.
+- Ask for acceptance without showing proof; non-visual work never invents a capture.
 - Re-run a suite for one row.
 - Respawn an idle worker. A send-back reuses it.
 - Hand a worker the routing table, or any reference the contract did not name.
 - Let the applier grade, the reviewer edit, or the planner build.
-- Let a worker run git. The orchestrator commits, once, locally.
+- Let a worker write git history. Only the orchestrator commits, locally, only when asked.
 - Release anyone before `APPROVED`.
 ### No subagents
 
-The states do not change; only the cast does. One agent advances the ledger by hand: write the row status, then the state line, before starting the next. Say in one line that the work is serial, so the user knows why nothing is parallel — and record it in the ledger. An empty worker column with no reason beside it is a skipped gate 4, and the close fails on it.
+Missing subagent capability stops dispatch. Ask for a capable harness or the explicit sentence `run it serially`; silence is not approval. Record approved deviation in capability/HEARTBEAT/ledger; same states/gates/caps apply. Serial approval never authorizes self-grading: obtain independent review or leave that gate UNVERIFIED, blocking acceptance. No empty worker column without its recorded inline/serial reason; incomplete cleanup still blocks close.
 
 ## Research card
 
@@ -194,7 +196,7 @@ Then build the smallest visible slice.
 - Two rounds, then decide with the unknowns named. More searching is procrastination in a lab coat.
 ## Git
 
-The repository is the user's, not the agent's. Writing files and publishing history are two acts with two permissions: a commit is local and expected at the close of a task; a push is the user's word, not a conclusion the agent draws.
+The repository is the user's, not the agent's. File edits grant neither a commit nor publication: commit/amend only when asked, locally; push needs separate explicit permission, never inferred from completion or approval.
 ### The gate
 
 Five answers, one line each, before any git write. A commit without them is a FAIL, however clean the diff.

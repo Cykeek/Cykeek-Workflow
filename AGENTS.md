@@ -10,16 +10,17 @@ This file governs **this repository** — the Cykeek skill itself — not the pr
 2. Before any act that changes state — write, delete, build, run, install, dispatch — produce one line:
    `Rules: AGENTS.md v<n> · <section cited> · owns: <concept> · refuse: <what> · proof: <check>`
 3. Before the first line of code: the five answers at `references/code.md` § Gate.
-4. Agent-authored communication — replies, progress, questions, reports and handoffs — is English-only. Preserve caller text and explicitly requested product/localization content. Never install a dependency, edit outside the markers, touch an unnamed file, or ship unverified.
+4. Agent-authored replies, progress, questions, plans, workspace prose, assignments and outcomes are English-only across compaction/restarts. Preserve quotations, identifiers, paths, raw evidence and requested localization. Only explicit user overrides change scope; record/propagate them. Check before sending/accepting; return language drift to its worker. Never install, edit outside markers, touch unnamed files or ship unverified.
 5. Re-read this whole file when: session start, compaction, a report returns, any fail, any correction.
 
-Card v1 · 2026-11-27
+Card v2 · 2026-12-02
 
 ## 1. What this is
 
 Cykeek is one agent skill that makes a coding agent run a project the way a careful engineer would: set it up once, then work task by task under a written contract. This repo *is* the skill — clone it into a skills folder and it works, with nothing installed.
 
 Precedence: the user's instruction, then this file, then `SKILL.md`, the owning hub, installed depth. Record explicit deviations in `HEARTBEAT.md`.
+Reference library: D:\Coding\cykeek
 
 ## 2. Goal and facts
 
@@ -37,22 +38,22 @@ Precedence: the user's instruction, then this file, then `SKILL.md`, the owning 
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 26 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 143 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 152 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
 
 Read this file, then `HEARTBEAT.md` for status and pending. State the session's preflight verdict — reasoning, image, render path, subagents — in one line before the first edit; a model without the first two does not work here. There is no `DESIGN.md`: this is a `class: non-visual` repo, and a design system for it would be a file that never earns its lines. Restate the goal in one line before starting.
 
-Write path: windows · edit tool → `Set-Content -LiteralPath` with a single-quoted here-string → `git apply` · 2026-11-27
+Write path: windows · patch → `Set-Content -LiteralPath` with a single-quoted here-string → `git apply` · 2026-12-02
 
 ## 4. Working loop
 
-Eight gates, one line each: **orient** (goal, routing row, harness verdict) · **route** (one hub at its index, the mode) · **brief** (five lines) · **contract** (the row table, every row falsifiable) · **slice** (one row, one owner) · **prove** (the assertion re-run and quoted) · **show** (the five-line block, one question) · **close** (what the next session needs).
+Eight gates: **orient** goal/route/capability/language · **route** named hub/mode · **brief** five lines · **contract** assertions/owners/delegation/dev-log/cleanup scope · **slice** one writer per file · **prove** independent assertion and fresh logs · **show** bounded cleanup, result/proof/question · **close** post-acceptance cleanup verified, ledger, next step; commit only if asked.
 
 Inside Prove every skill runs **Act → Changes → Review → Loop** (`references/process.md` § Inner loops): one named gap per round, the same assertion re-rendered, three rounds then stop. No domain file repeats it.
 
-Compress for a one-line fix. Proof is never the gate that gets skipped.
+Compress small work, never proof. Outcome first; decisions/blockers only, no routine narration/log dumps/invented percentages; compact Phase/Status/Measured result/Evidence tables when several facts need comparison. This repo is documentation-only: runtime n/a with reason; software projects require isolated dev runs, readable fresh success/failure logs and safe cleanup.
 
 ## 5. Routing
 
@@ -65,7 +66,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the Rust domain — a borrowck fix, a mutability primitive, an async task or an FFI boundary | `references/rust.md` § Ownership, § Async, § Unsafe and FFI | a `.clone()` added to satisfy the borrow checker, or an `unsafe` block cited without an ID |
 | Change a GPUI window, a component or a token | `references/gpui.md` § Tokens, § The component | a raw px in a size or a gap, or a retained-state construction inside `render` |
 | Change GPUI focus, keys, lists or frame pacing | `references/gpui.md` § Interaction, § Frames | an unconditional `request_animation_frame`, or an unvirtualized list |
-| Change the artifact tree, a capture name or a retention rule | `references/workspace.md` | an artifact outside `.cykeek/`, or a run without its index |
+| Change dev evidence, artifact paths, retention or cleanup | `references/workspace.md` § Runs, § Retention, § Cleanup | stale/unreadable logs, unowned artifacts or broad deletion |
 | Change chunking, a cache TTL or a token budget | `references/context.md` | a chunk with no `read:` line, or a hub re-read under a live chunk |
 | Change dispatch or a worker cap | `references/agents.md` § Contract, `references/process.md` § Dispatch and build | inline with no recorded reason, or a worker grading its own build |
 | Change the security protocol or its classes | `references/security.md` | a finding with no boundary, or a severity without impact |
@@ -94,6 +95,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 | Change the window card, a viewport rule or a responsive finding | `references/design.md` § Window, § Responsive | a re-probe per capture, or a resize to make the screenshot agree |
 | Change a glass surface, its bevel, or a "make it Apple-like" answer | `references/glass.md` § Gate, § Apple scope; custom optics: § Bevel, § Material | glass in Apple's content layer, or a custom optical recipe called an Apple specification |
 | Change a container, pipeline, manifest, deploy, environment, secret or doc rule | `references/infra.md`, `references/integrations.md` | a pipeline without the gate, or a key outside a secret manager |
+| Change structured logging or software evidence gates | `references/infra.md` § Logging, `references/code.md` § Runtime evidence | secrets/payloads in logs, protocol stdout damage, or unread logs called PASS |
 | Change the skill-initialization protocol | §15, `SKILL.md` routing row | an activation with no version or no hub section |
 | Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
 | Reverse-engineer software or supplied artifacts | `references/rea-targets.md`, then the named REA hub | an unauthorized target, an unbounded run, or an inferred API claim |
@@ -124,7 +126,7 @@ Compress for a one-line fix. Proof is never the gate that gets skipped.
 
 ## 8. Gates and definition of done
 
-A change is done when: `SKILL.md` and `README.md` agree; every count matches; `evals/evals.json` parses; each touched reference is within budget; the install copy is synced; and a fresh reader could act on the change without asking a question the files should have answered.
+A change is done when: SKILL/README agree, counts/evals/caps/mirror pass, independent checks cite evidence, language is checked and cleanup is independently verified. Executable work requires an isolated dev run and fresh correlated success/failure logs, redaction/concurrent isolation and preserved stdout/exit codes; absent access is UNVERIFIED and blocks acceptance. Documentation records runtime n/a, not invented execution. A fresh reader can continue from disk.
 
 ## 9. Never
 
@@ -162,9 +164,9 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a WebGL scene, shader or particle effect | three frozen frames at start, mid and end, console clear, `renderer.info.memory` back to baseline after ten mounts |
 | a specialized web animation (SVG, Lottie, ASCII, page transition) | gate answered, `?t=N`/`?state=` freeze harness, three instances, reduced-motion branch captured |
 | an inner loop | the named gap, the same assertion re-rendered, stop or delta recorded at round three |
-| a capture or a log | its path sits under `.cykeek/runs/<task>/`, and `verify/<task>.md` cites it |
+| a capture or a log | indexed under `.cykeek/runs/<task>/`, fresh/read/correlated when applicable; retained reason/release condition, or explicit pruned record |
 | a chunk | ≤15 lines, one `read:` line, one `reuse:` line, no hub copied into it |
-| a dispatch | the ledger's `mode:` line and its worker column agree; empty with no reason is a FAIL |
+| a dispatch | scope-sized independent work parallelized, ≤3 active workers, distinct writer/reviewer, inline reason or explicit serial approval; missing evidence fails close |
 | picker still works | open it, capture at 390 and 1440, check the three variants and the keys |
 | no comments in a diff | the review greps the added lines for comment syntax in each language touched | zero outside the four machine-read kinds |
 | a commit | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished |
@@ -177,18 +179,20 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | an interface an agent drives | every snapshot label present, a bare input or button reported as the finding, and the agent test run beside the measured window |
 | the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
-| English-only workspace communication | every agent-authored reply, report, question and handoff is English; caller text and requested product/localization content remain intact |
+| English-only workspace communication | pre-send/pre-accept checks after compaction/restarts; drift returned to same worker; scoped explicit override propagated; quotations/raw evidence/localization intact |
+| runtime/log evidence | isolated dev target/readiness/query, revision/run/correlation, success/safe failure, redaction/concurrency, real exit codes; unreadable/stale evidence blocks PASS |
+| artifact cleanup | automatic bounded worker after testing/review and acceptance; exact task-owned allowlist/dependency checks, no links/junction escape; independent path/byte/link/diff/smoke verification, retained reasons/release conditions |
 | REA investigation | target authorization, evidence identity/coverage, cleanup and fresh replay are stated; no target execution is implied by a documentation check |
 
 Only three states: PASS, FAIL with the measured difference, UNVERIFIED when the capability is absent. "Looks right" is not one of them.
 
 ## 12. Orchestration
 
-This repo is small enough that most changes are one agent's work. Split only when a change spans `SKILL.md`, several references, `README.md` and the evals at once — and then the contract is a five-row table in `.cykeek/verify/<task>.md`.
+Prioritize subagents as the problem needs: parallel bounded investigation, independent builders and reviewers, automatic artifact cleanup. Trivial/tightly coupled work or settled evidence may stay inline with a recorded reason, never as an excuse for self-grading. Multi-file workflow changes use a five-row contract at `.cykeek/verify/<task>.md`; one owner per file, orchestrator owns ledger updates.
 
 The states are fixed: `PLANNED → ASSIGNED → BUILT → CHECKED → ACCEPTED → APPROVED → SHIPPED`. Caps: 40-line contract, 12-line assignment, 8-line outcome, 3 rows per batch, 4 rounds. Stops: two rounds with no net delta, four rounds in total, a third attempt at one row. One writer per file; whoever builds never grades; no worker is released before `APPROVED`.
 
-Split is the default: independent rows leave in one dispatch message, up to three workers, and inline is legal only for one row, rows coupled in one file, or evidence already in the ledger — each recorded as `mode: inline — <reason>` in the ledger. With no subagents the states run serially, by hand, in the same ledger — and the session says so in one line.
+Split is the default: independent rows leave together, ≤3 active workers, reuse workers across roles without grading their own work. Every assignment carries the current card/language scope, assertions, dev/log and artifact context. Missing capability stops dispatch; serial requires explicit `run it serially` recorded in capability/HEARTBEAT/ledger. After writers/readers finish, assign cleanup within an available slot; exact task-owned disposables only (`workspace.md` § Cleanup), independently verified before close; approval evidence stays until acceptance.
 
 ## 13. Research
 

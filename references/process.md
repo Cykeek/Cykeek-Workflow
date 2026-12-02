@@ -8,14 +8,14 @@ This file is the process; the domain files carry the content. Every gate leaves 
 
 | # | Gate | Enters with | Artifact | Signed by | Passes when | Fails to | Cap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Orient | — | one line: goal, routing row, harness verdict | agent | `AGENTS.md` read, `HEARTBEAT.md` pending read, preflight passed | STOP | 3 lines |
+| 1 | Orient | — | one line: goal, routing row, harness/language verdict | agent | `AGENTS.md` read, `HEARTBEAT.md` pending read, preflight passed | STOP | 3 lines |
 | 2 | Route | the goal | one hub, the named sections, the mode | agent | the hub opened at its index, the mode named in one word | Orient | 1 hub |
 | 3 | Brief | the route | five lines | agent | what, why, the shape, what it refuses, what proves it | Route | 5 lines |
-| 4 | Contract | the brief | the row table | orchestrator | every row has an assertion, or a `none` with its reason | Brief | 40 lines |
-| 5 | Slice | the contract | one row built | one writer | the row's assertion can run; nothing outside it touched | Contract | 3 rows |
-| 6 | Prove | the slice | the measured result | anyone who did not write it | assertion re-run, two widths, a number quoted, PASS or the delta | Slice | 3 rounds |
-| 7 | Show | the proof | the five-line block and one question | the user | the user answered | Prove | 5 lines |
-| 8 | Close | the approval | sweep, releases, ledger, one local commit | orchestrator | receipt cited, counts checked, mirror synced | never | 3 lines |
+| 4 | Contract | the brief | assertions, owners/reviewer, delegation, dev/log and cleanup scope | orchestrator | every row has an assertion or reasoned `none`; executable evidence path defined | Brief | 40 lines |
+| 5 | Slice | the contract | one row built | one writer | assertion can run; software target isolated/ready, logs readable; scope intact | Contract | 3 rows |
+| 6 | Prove | the slice | assertion result and applicable fresh logs | independent reviewer | same assertion re-run; success/safe failure logs read; visual checks if applicable | Slice | 3 rounds |
+| 7 | Show | the proof | verified bounded cleanup, five-line block, one question | the user | cleanup independently checked, language checked, user answered | Prove | 5 lines |
+| 8 | Close | the approval | released-evidence cleanup, releases, ledger; commit only if asked | orchestrator | cleanup independently verified, counts checked, mirror synced | never | 3 lines |
 
 One vocabulary, and only one: the old six moves are these gates — Frame is Orient, Decide is Route, Specify is Contract, Build is Slice — and the two loops in `§ Inner loops` are the only other names in use. A gate that fails goes to the gate its row names, never to the top, and its entry condition is the one next action, so a stuck agent has one move, not a menu. Ask once, then restate the request with the assumption named: a wrong assumption is corrected in one line, a questionnaire is not answered at all.
 
@@ -23,7 +23,11 @@ One vocabulary, and only one: the old six moves are these gates — Frame is Ori
 
 **The mode** (gate 2, one word) is the flow `§ Triage` names, or `build` for a plain artifact request; system work answers use, build, move or audit instead.
 
-Reading order: metadata → routing row → named hub sections → named regions; never a folder listing for a known path. Agent-authored replies, questions, progress, plans, workspace prose, reports, handoffs and worker assignments/outcomes are English-only across sessions and compaction. Preserve caller text and requested product/localization content; their language never silently replaces this rule. Narrate decisions, not steps; stop when the gates are done.
+**Executable evidence.** Before executable changes, Contract records the isolated development target, run/readiness command, log sink/query, revision/run/correlation identity and cleanup owner/allowlist (`workspace.md` § Runs). Builder and independent reviewer each read fresh correlated success and safe failure logs, investigate unexpected errors, then repeat the same assertion; check redaction, concurrent isolation, real exit codes and preserved protocol stdout. Missing, stale or unreadable logs are UNVERIFIED and block acceptance. Documentation-only work records `runtime: n/a — <reason>`; never invent an app run. `infra.md` § Logging owns the schema; `workspace.md` § Runs/Retention/Cleanup owns artifacts.
+
+Reading order: metadata → routing row → named hub sections → named regions; never a folder listing for a known path. Agent-authored replies, questions, progress, plans, workspace prose, reports, handoffs and assignments/outcomes are English-only across sessions, compaction and worker restarts. Preserve quotations, identifiers, paths, raw evidence and requested localization; user/product language is no implicit override. Record and propagate explicit override scope. Check before sending/accepting; reject drift to the same worker before acceptance.
+
+Outcome first; communicate decisions, tradeoffs and blockers only, never routine narration, repeated summaries, log dumps or invented percentages. Multiple phases/statuses/metrics use a compact `Phase | Status | Measured result | Evidence/next action` table in the supporting record; stops retain § Stops' five lines and one question.
 
 ## Receipt
 
@@ -144,16 +148,16 @@ Two loops, and only two; everything else is a step inside a gate. Verification s
 
 Answer in one sentence and move. The ladder is cheap; skipping it is what produces a dropdown that animates on hover, a fourth typeface, or a 900-line module nobody asked for.
 
-**Inside Contract — the spec.** Not a plan document; the smallest set of statements that make the result falsifiable. Numbers, not adjectives: these ms, this curve, this ratio, this breakpoint. States: default, hover/press, focus, loading, empty, error — the ones that apply and what each looks like. Widths: 320, 390, 768, 1024, 1440 — what changes at each, or unchanged. V-cases: ID, stop, viewport, assertion, status; the assertion is what you will look at, not what you hope. If the spec would outgrow the work, cut it to the two checks that would catch a real failure — a spec nobody reads is worse than two lines someone uses.
+**Inside Contract — the spec.** The smallest falsifiable statements, not a plan document: concrete inputs, outputs, counts or invariants. Visual work adds duration/curve, applicable states and width changes at 320, 390, 768, 1024, 1440; V-cases carry ID, stop, measured window, assertion, status. Non-visual work names its command or document check, never fictitious widths. If the spec would outgrow the work, keep the two checks that catch a real failure; proof, ownership and evidence gates still hold.
 
 **Inside Prove — the four-move loop.** Act, Changes, Review, Loop. Recursive: each round's output is the next round's input, and the ledger records the rounds. Named once here so no domain file repeats it.
 
 1. **Act** — build the smallest slice the spec names. One artifact, one assertion.
-2. **Changes** — read the result against the assertion and name the gap in one line: which property, which instant, which width. No named gap means done; do not improve on taste.
-3. **Review** — render the checks the domain names: three instants for motion (start, mid, end; transitions 0 / 0.5 / 1), three frozen `?t=N` frames for WebGL (`graphics.md` § WebGL), three scroll positions per act (`motion-stack.md` § The scroll score), two widths for screens. Check fidelity and artifacts, record PASS or the measured delta.
+2. **Changes** — read the result against the assertion and name one measured gap: output/invariant, or visual property/instant/window. No named gap means done; do not improve on taste.
+3. **Review** — an independent reviewer repeats the same assertion and inspects applicable fresh runtime logs. Render domain checks when visual: three motion instants (start, mid, end; transitions 0 / 0.5 / 1), three frozen `?t=N` WebGL frames (`graphics.md`), three scroll positions per act (`motion-stack.md`), two measured widths for screens. Non-visual checks quote their actual result; record PASS, measured FAIL or UNVERIFIED, never a render claim from source alone.
 4. **Loop** — a real, fixable gap returns to Act with the named fix and the same assertion. Three rounds on one assertion with no movement is the stop: report the delta, return to Contract, and do not restyle.
 
-Bounds: three rounds, one assertion per round, two widths per visual round. Skill-specific checks ride on this loop — GSAP retimes a timeline position, WebGL re-freezes a frame, a scroll act re-captures its beat. A review or audit that builds nothing still runs Changes and Review on the artifact it was given.
+Bounds: three rounds, one assertion per round, two widths per visual round; § Stops' two-round plateau stops earlier. Skill-specific checks ride on this loop — GSAP retimes a timeline position, WebGL re-freezes a frame, a scroll act re-captures its beat. A review or audit that builds nothing still runs Changes and Review on the artifact it was given.
 
 **When the work compresses.** A one-line change or an obvious bug: orient, slice, prove. A review or audit: orient, route, brief as the report, close — nothing is built. A research question: orient, route, close with the evidence named. Multi-session work: the ledger is what makes it one task instead of several. Where a domain file's own decision order disagrees with this file, the domain file wins: this is the shape of the work, not its content. Proof is never the gate that gets skipped.
 
@@ -184,11 +188,13 @@ Read when the request is a **problem**, not an instruction. "This feels slow", "
 
 ## Dispatch and build
 
-**Dispatch is the default.** Two or more rows with independent assertions and one owner each is a split, and independent rows leave in one dispatch message so they run at once — up to three workers. A capability file still reading `deferred` is proved here, before this decision; a failure now is the stop setup did not take. Inline is legal in three cases — one row, two rows sharing a file, evidence already in the ledger — and the ledger carries `mode: inline — <reason>`. A split that would cost more than it saves is a fourth: name the reason, never leave it implied. Both modes run the same gates; the mode changes who builds, not the order.
+**Dispatch is the default, sized to the problem.** Bounded independent research, investigation, build and review rows leave together: at most three active workers, three rows per batch, one writer per file; reuse idle workers. Prove a deferred subagent capability before dispatch. Inline is limited to trivial/tightly coupled work or settled evidence, with `mode: inline — <reason>`; row count or vague overhead is no exemption. Builder and reviewer stay independent even for inline builds. Missing capability stops for explicit `run it serially` approval, recorded in capability/HEARTBEAT/ledger (`agents.md` § No subagents), never silently weakening the pipeline.
 
-A worker gets the contract, its rows and the rules card including English-only communication, never session history (`agents.md` § Contract). One English outcome per round: state, counts, deltas, blocker. Accept, or return only the delta/retest scope to that worker. Review each built row against its assertion, then `review.md`; states require artifacts in the ledger. Keep workers until approval; only the orchestrator commits, only when asked, locally.
+A worker gets the contract, rows, current rules card/language override scope, dev/log identity/query and artifact context, never session history (`agents.md` § Contract); inherit on resume/restart. One English outcome per round: state, counts, deltas, blocker; pre-send/pre-accept language checks return drift to the same worker. Otherwise accept or return only delta/retest scope. Review each built row against its assertion, then `review.md`; only the orchestrator writes the ledger. Keep workers until approval; only the orchestrator commits, only when asked, locally.
 
-**While building.** One artifact at a time, in the smallest slice that can be rendered and judged. The project's vocabulary first: its tokens, components, patterns; a new abstraction earns its place at the third use, not the first. Dependencies, lockfiles and config are not touched while building. Leave the project runnable at every stopping point — a half-applied refactor is a broken session. Split only independent slices; two workers on one artifact overwrite each other.
+**While building.** One artifact at a time, the smallest slice its assertion can judge. The project's vocabulary first: tokens, components, patterns; a new abstraction earns its place at the third use, not the first. Dependencies, lockfiles and config stay untouched unless explicitly in scope. Leave the project runnable at every stopping point — a half-applied refactor is a broken session. Split only independent slices; two writers on one artifact overwrite each other.
+
+**Cleanup dispatch is automatic.** After testing/review writers and readers finish, assign an available worker bounded cleanup; after acceptance releases evidence, assign it again. Supply root, baseline/inventory allowlist, required run/workspace dependencies, source/config/tests/assets/fixtures, active processes/readers and retained reasons/release conditions (`workspace.md` § Cleanup). Exact task-owned disposables only: no broad deletion or link/junction escape; unknown ownership stays and is reported. Pending approval, unresolved failures, supplied originals and REA dependencies remain protected. A different read-only reviewer verifies exact paths/bytes, links, diff and relevant smoke check; the deletion worker never grades itself. Incomplete cleanup blocks close.
 
 ## Workflows
 
@@ -203,7 +209,7 @@ Read when several steps run as one chain — a setup, a pre-commit, a release. T
 
 - Twenty steps is the ceiling; a longer chain is two chains.
 - Run each step alone once before chaining — a failure inside a chain is two failures at once.
-- Every step writes its own ledger line; the chain's state is the last line, never a summary.
+- Every step returns its artifact/result; the orchestrator alone writes its ledger line and advances the chain's state.
 - A chain that loses an artifact between steps is broken even when every step passed.
 
 ## Stops
@@ -241,8 +247,8 @@ Hitting a cap is not permission to continue: it is a stop with the blocker named
 
 ## Resume and close
 
-After compaction, a returned report, failure or correction: re-read `AGENTS.md` including its English-only card, read the ledger's state, re-enter that gate, refresh the receipt. Never infer state from memory. REA runtime recovery follows `rea-evidence.md` § Recovery: preserve partial records and cleanup ownership; timeout/cancel never establishes completion or resource disposition.
+After compaction, restart, a returned report, failure or correction: re-read `AGENTS.md` including its English-only card and recorded explicit override scope, read the ledger state, re-enter that gate, refresh the receipt; propagate the scope and check language before sending/accepting. Never infer state from memory. REA recovery follows `rea-evidence.md` § Recovery: preserve partial records and cleanup ownership; timeout/cancel never proves completion or resource disposition.
 
-Close answers the same question from the other side — what does the next session need? Three lines: what changed, what is verified, what is open with the next route. Persist the verification ledger so a later session resumes the same cases instead of redefining them. On a branch, exactly three options — merge locally, push and open a PR, keep as-is — then wait; discard only when asked. Off a branch: the commit, local and by `agents.md` § Git's gate, the ledger closed, and the next step in one line. A correction worth keeping goes through `§ Triage` Capture before the window closes.
+Close requires independently verified post-acceptance cleanup: every retained artifact has a reason/release condition, removed links are marked pruned, unknown ownership is reported, incomplete cleanup blocks close. Then release workers and persist the orchestrator-owned ledger so the next session resumes the same cases. Three lines: outcome, proof, open item/next route. On a branch, offer merge locally, push/open a PR, or keep as-is and wait; discard only when asked. Otherwise leave changes uncommitted unless requested; authorized local commits follow `agents.md` § Git, publication needs separate permission. Lasting corrections go through `§ Triage` Capture.
 
 <!-- source: obra/superpowers (MIT) — using-superpowers, brainstorming, writing-plans, subagent-driven-development, executing-plans, test-driven-development, verification-before-completion, finishing-a-development-branch; animate, choreograph, gestures, emil-design-eng, apple-design, iart-ai/webgl-animation-skills (MIT) — the Act/Changes/Review/Loop verify cycle; ask-emil, prototype, PICKER, untangle-codebase, break-ui, learn-taste — the triage flows; discovery and the write path are Cykeek's own, from the SKILL.md preflight -->
