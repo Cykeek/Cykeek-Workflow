@@ -210,7 +210,7 @@ When the user shares a skill repo, the unit is not a link: every skill lands som
 5. **Route** — `SKILL.md` rows keyed by the artifact being produced, naming the upstream skill as depth that happens to be installed.
 6. **Prove** — the ledger's rows equal the count the hub's source comment claims, the hub's index reaches every one of them, and each absorbed skill passed §15 once, its version in the row.
 
-The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines and thirty-nine became one of 179, and a session reads one section of it. Twenty-three marketplace skills became two hubs of 141 and 86 lines, sections in `code.md`, `review.md`, `security.md` and `process.md`, and four persona routes; the demo plugin stayed out, with its reason in the ledger. One glass skill became a hub of 175 lines, and the library it documents stayed a route.
+The token law: the hub carries the decision, the routing row carries the skill name, the skill is never a precondition and never a second copy. Thirty-three upstream skills became one hub of 232 lines and thirty-nine became one of 179, and a session reads one section of it. Twenty-three marketplace skills became two hubs of 165 and 87 lines, sections in `code.md`, `review.md`, `security.md` and `process.md`, and four persona routes; the demo plugin stayed out, with its reason in the ledger. One glass skill became a hub of 175 lines, and the library it documents stayed a route.
 
 ## 15. Initializing an installed skill
 
