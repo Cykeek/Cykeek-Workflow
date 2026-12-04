@@ -102,6 +102,8 @@ Executable work uses an isolated development target with observed readiness and 
 | Record | PASS, or the measured delta, with the path | `verify/<task>.md` | no path cited, or an adjective instead of a number |
 | Cleanup | automatically dispatched allowlist after writers/readers finish; repeat after accepted evidence release | inventory, pruned records, independent verification | ownership/dependency unknown, protected evidence affected or verification incomplete |
 
+**Two builds, one pipeline.** A software task works in exactly two build phases: a single **dev build** where every change lands, and the **stable build** the user keeps using. The stable build is never edited directly; it absorbs the reviewed dev changes only after requirements, tests and independent review pass, and the promoted result is verified again. There is never a third build, a per-feature build, or a staging copy between the two. The dev build lives across the session and is reused rather than respawned; it is removed only when the whole project is complete or the user asks. Cleanup removes inventoried task-owned dead files and obsolete code after testing/review — never the dev build itself, which is retained with reason and release condition (`complete or user request`).
+
 Executable proof requires the run and inspected fresh events; visual proof additionally requires captures. Documentation uses static checks, runtime n/a with reason; it never manufactures a server or logs.
 
 ## The clean check

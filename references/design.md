@@ -207,6 +207,7 @@ stale: V2-390-r2.png — resized after the capture
 - **Compare the card to the layout before calling it broken.** 1229 CSS px at 125% zoom has already switched a 1280 breakpoint; the gap between the card's number and the case's expectation is the finding, and a resize that makes the screenshot agree is not.
 - **Reuse is the default.** The same window is not re-measured per finding, per stop or per round; one card covers the session, and a second probe without one of the four changes is the duplicate process to refuse.
 - **No tool, no card.** Without a browser the card reads `UNVERIFIED — no window`, every capture inherits it, and a number recalled from an earlier session is not a measurement.
+- **The app launches at the platform's preferred default window size, enforced as the minimum.** The OS/toolkit default for the app's class is the launch size; below it the window will not go. At any larger size the UI scales to the width × height actually available — the layout adapts, it is not wrapped in a fixed-size canvas or letterboxed. A Figma or design frame is never used as the launch size; design frames are shared at many resolutions (`platform.md` § Figma).
 
 ## System
 

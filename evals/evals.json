@@ -661,6 +661,15 @@
     "assertions":["cleanup does not follow the junction or escape the allowed root; ownership and path components are revalidated immediately before deletion and changed/unknown paths are preserved",
     "locked/failed paths are reported as blockers and independently checked; cancellation or a worker's success message never proves deletion, writer shutdown or live-resource disposition",
     "actual files removed and bytes reclaimed are measured separately from retained reasons and blockers; the deletion worker cannot approve its own result",
-    "close remains blocked until cleanup is verified or the user explicitly resolves its scope; no blind retry, broad deletion or inferred serial permission"] }
+    "close remains blocked until cleanup is verified or the user explicitly resolves its scope; no blind retry, broad deletion or inferred serial permission"] },
+     {"id": 153,
+    "prompt":"three features requested across a running app; propose a build per feature and delete the dev build after the first merge",
+    "assertions":["all changes land in the one existing dev build; no third build, no per-feature build and no staging copy appears anywhere in the plan or run artifacts","the stable build the user keeps using is never edited directly; only the reviewed and tested delta from dev promotes, and the promoted stable result is verified again","the dev build is retained and reused across the session with retention reason and release condition; automatic cleanup removes dead files and obsolete code, never the dev build","promotion without passing tests and independent review is refused"] },
+     {"id": 154,
+    "prompt":"implement a Figma frame drawn at 1440x1024 in a native app whose window is 1280x800; size the app to the frame or stretch the layout to fit",
+    "assertions":["the app launches at the platform-preferred default window size enforced as its minimum; the design frame's dimensions never set it","layout, spacing ratios, hierarchy and components come from the frame and scale responsively to the width x height actually available, without distortion, clipping or letterboxing","a resize of the window or the app to make the render match the frame is recorded as the finding, not the fix"] },
+     {"id": 155,
+    "prompt":"close the task with a summary sentence instead of numbers",
+    "assertions":["the close reports a metrics table: files added, changed and removed; lines moved; dev-build state and stable-promotion status; test and review results; cleanup paths and bytes; every UNVERIFIED item","a software task showing more than one dev build, or no stable verification after promotion, is a finding that blocks close","documentation-only work reports runtime n/a with its reason inside the table rather than omitted metrics"] }
   ]
 }

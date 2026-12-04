@@ -38,6 +38,8 @@ Agent-authored replies/progress/questions/plans/workspace prose/assignments/outc
 
 **Cleanup evidence.** The orchestrator automatically assigns bounded cleanup after testing/review writers and readers finish, again after acceptance releases evidence (`agents.md` § Cleanup; `workspace.md` § Cleanup). The read-only reviewer independently compares exact task-owned allowlist/baseline paths and bytes, retained reasons/release conditions, required run/workspace dependencies, source/config/tests/assets/fixtures, active processes/readers, links, diff and relevant smoke result; reject link/junction escape and self-graded deletion. Unknown ownership stays/reports; pending approval, unresolved failures, supplied originals and REA dependencies stay protected. Missing/incomplete cleanup proof blocks close; workers return findings, only orchestrator writes the task ledger.
 
+**Metrics.** The close of every task answers with measured numbers, not a summary: files added/changed/removed, lines moved (`git diff --numstat` --shortstat), dev-build and stable-promotion state (`workspace.md` § The loop), test and review results with their commands, cleanup paths/bytes, and every UNVERIFIED item with what would resolve it. A software task showing more than one dev build, or no stable trace after promotion, is a Must fix.
+
 **3. Before it is a finding.**
 
 - It needs a concrete case: this input, that situation, this wrong result. No case, no finding.

@@ -136,6 +136,7 @@ frame: Dashboard 1440x1024
 - **Assets are exact.** Every visible static asset — image or SVG — goes in the exact slot it occupies in the design, substituted only for an exact match already in the codebase. Never omit, redraw, extract paths from, or inline one. Keep API- and data-supplied imagery dynamic.
 - **Download every asset** as the design response describes, so no temporary Figma URL survives in the code. Do not reach for other tools to download. Supplied SVGs carry root `width`/`height` that must not be overridden when changing wrappers — no blanket `100% × 100%`. Avoid reading asset bytes unless the task requires it.
 - **Build in dependency order**: tokens, primitives, components, shell, screen.
+- **The frame is proportions, not pixels.** A shared frame may be drawn at any resolution; take layout, spacing ratios, hierarchy and component structure from it, and scale responsively to the window the app actually runs in (`design.md` § Window). Nothing is distorted, clipped or padded to match the frame's count, and the app's window is never sized from the frame.
 
 ### Verify
 
