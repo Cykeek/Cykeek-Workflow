@@ -38,7 +38,7 @@ Reference library: D:\Coding\cykeek
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 26 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 158 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 160 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -68,7 +68,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change GPUI focus, keys, lists or frame pacing | `references/gpui.md` § Interaction, § Frames | an unconditional `request_animation_frame`, or an unvirtualized list |
 | Change dev evidence, artifact paths, retention or cleanup | `references/workspace.md` § Runs, § Retention, § Cleanup | stale/unreadable logs, unowned artifacts or broad deletion |
 | Change the dev/stable build pipeline or its retention | `references/workspace.md` § The loop, § Retention | a third build phase, or a dev build deleted without completion or request |
-| Change the Figma scaling or launch-window rule | `references/platform.md` § Figma, `references/design.md` § Window | a window sized by the design frame, or distortion to match it |
+| Change the Figma scaling, launch-window or clone contract | `references/platform.md` § Figma, `references/design.md` § Window, `references/review.md` § Design review | a window sized from the frame, an extra rendered mark, a re-scaled capture compared as pixels, or a PASS with no comparison tool |
 | Change Figma node intake, component sources or variant handling | `references/platform.md` § Figma § Read the design, § Build | building from a screenshot, an instance treated as its own component, or an invented artifact |
 | Change tool discovery, the tool manifest or reconnect handling | `references/process.md` § Discovery and the write path | a capability assumed after a reconnect, a plan row with no manifest entry, or a token-heavy probe |
 | Change the close metrics table | `SKILL.md` § Part 2 gate 8, `references/review.md` § A change | a handoff with no measured metrics |
@@ -189,7 +189,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | artifact cleanup | automatic bounded worker after testing/review and acceptance; exact task-owned allowlist/dependency checks, no links/junction escape; independent path/byte/link/diff/smoke verification, retained reasons/release conditions |
 | a two-build software task | exactly one dev build carrying every change, one promotion to stable after tests and independent review, the dev build retained until project completion or an explicit request, and no third build anywhere in the run artifacts |
 | a Figma-driven UI | the platform-preferred window at launch as its minimum, responsive scaling at the measured width × height, and no distortion, clipping or resize to match the frame |
-| a Figma component | each instance traced to its main component source, implemented once with that source's variants and states, an ambiguous source asked about rather than guessed, and no artifact beyond the design and project |
+| a Figma clone | one identified source capture (`fileKey`, `nodeId`, rendered vs original size, `contentsOnly`, saved path) reused all session; every instance traced to its component source and implemented once with that source's variants and states; a closed node spec the build reads; mark parity counted both ways and independently recounted, so every rendered line, tick, axis, gridline, divider, border, dot, badge or shadow — library default included — has a source node; deltas named `node · source · rendered`; image equality claimed only when a comparison tool ran |
 | a tool-dependent plan | every dependent row cites a `verified` entry in `verify/tools.md` with its check; a reconnect re-probes once; an `unavailable` entry blocks the row, and no claim rests on a call the session did not make |
 | a compact tool result | only the fields/IDs/counts the claim needs; no repeated snapshot, full log or uncited screenshot; one smoke call per session, reused from the manifest |
 | a task close | the metrics table: files added/changed/removed, lines moved, build/promotion state, tests/review captured, cleanup paths/bytes, UNVERIFIED items |

@@ -153,7 +153,7 @@ A missing capability degrades that dimension and is stated rather than faked —
 
 Figma is the one source that cannot be approximated, so it gets a hard gate: if the Figma MCP is not configured in the session, the skill says what to add and ends the turn. No approximation from the screenshot, no scaffolding, no partial work — the source is missing, so everything downstream would be invention.
 
-Once connected it renders the frame before touching code, walks the node tree recursively until every visible node is covered or explicitly skipped, batches every independent read into a single round, and then compares the build against that render until it *is* the design rather than something that looks close.
+Once connected it takes one identified frame render — `fileKey`, node ID, rendered versus natural size, and where the PNG was saved — and reuses it for the session instead of screenshotting per turn. It then walks the node tree recursively until every visible node is covered or explicitly skipped, batches every independent read into a single round, and writes a closed node spec the build reads. Verification is a counted comparison in both directions: every mark the frame draws must appear, every mark the app draws must trace to a source node, and a chart axis, baseline, tick or badge the frame never draws is a blocking defect rather than a convention. Image equality is claimed only when a comparison tool actually ran; without one the case is `UNVERIFIED` and the measured geometry, type and mark counts carry the verdict.
 
 ## The rules ship with it
 
@@ -285,7 +285,7 @@ references/         twenty-six hubs, each opened at its named sections:
                     process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    158 cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    160 cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
