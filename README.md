@@ -252,7 +252,7 @@ It detects an empty directory, so it asks only what it cannot infer. You answer 
 AGENTS.md      214 lines    18 routes active    delivery: production
 DESIGN.md      287 lines    motion: expressive   density: comfortable
 HEARTBEAT.md     34 lines    pending: 0
-.cykeek/                    verify/skills.md, components/, state and manifest
+.cykeek/                    verify/capability.md, tools.md, skills.md; components/, state and manifest
 
 Assumptions: no reference supplied, so the design system starts neutral.
 
@@ -275,7 +275,7 @@ Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build
 
 Two model traits are not negotiable, because the contract rests on them: reasoning over its own evidence, and image input. Both are checked before a question is asked, and a session missing either is stopped with the fix — switch the model — rather than run degraded.
 
-The rest of the session is confirmed once and written to `.cykeek/verify/capability.md`: a browser or screenshot path for visual work, subagent tools — without them the session stops and asks for a harness that can spawn, or the exact sentence `run it serially`, recorded as a deviation and never inferred — search and image tools for research (without them the repository is the source), MCP servers where a project needs one, and the write path. Every limit is named with its consequence and either accepted or declined before the work starts — silence is not acceptance.
+The rest of the session is confirmed once and written to `.cykeek/verify/capability.md`: a browser or screenshot path for visual work, subagent tools — without them the session stops and asks for a harness that can spawn, or the exact sentence `run it serially`, recorded as a deviation and never inferred — search and image tools for research (without them the repository is the source), MCP servers where a project needs one, and the write path. Every limit is named with its consequence and either accepted or declined before the work starts — silence is not acceptance. Each task-relevant tool then gets one line in `.cykeek/verify/tools.md` — name, namespace, its one job, `verified`/`unverified`/`unavailable`, the date checked — and every plan row that depends on it cites that entry; a reconnect buys one bounded probe, never an assumed capability.
 
 ## Layout
 
@@ -285,7 +285,7 @@ references/         twenty-six hubs, each opened at its named sections:
                     process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    156 cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    158 cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,

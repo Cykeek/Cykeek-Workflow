@@ -10,7 +10,7 @@
 .cykeek/
 ├── state.md          10   the pointer: task, gate, ledger, next
 ├── manifest.md       12   what setup wrote, at which version
-├── verify/           40   task ledgers · capability.md · skills.md (320)
+├── verify/           40   task ledgers · capability.md · tools.md · skills.md (320)
 ├── context/          12   the index · then one 15-line chunk per workstream
 ├── research/         25   one card per unknown technology
 ├── components/       60   one spec per component

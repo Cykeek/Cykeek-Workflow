@@ -54,7 +54,17 @@ Tool names in this skill are examples of a shape, never a claim of availability.
 
 A partial surface is normal and usable: navigate plus capture with no interact still passes every static case and marks interaction unverified. A model without reasoning or vision is the one surface that is not usable — that is the preflight stop.
 
-**Token discipline.** Filter before calling. One smoke call total, not one per candidate. Snapshot text before screenshots — an image costs far more than lines, and only geometry or colour justifies one. Scope a snapshot to a region when the tool allows it. Write the mapping down once per session; re-deriving it every turn is the expensive failure.
+**Token discipline.** Filter before calling. One smoke call total, not one per candidate. Snapshot text before screenshots — an image costs far more than lines, and only geometry or colour justifies one. Scope a snapshot to a region when the tool allows it. Return only the fields, IDs and counts a claim needs: no repeated snapshots, no full logs, no screenshot no assertion cites. Write the mapping down once per session; re-deriving it every turn is the expensive failure.
+
+**The tool manifest.** The mapping is an artifact, not a memory: `.cykeek/verify/tools.md`, written at preflight and refreshed only when the surface changes — a reconnect, a new server, a failed smoke call. One line per task-relevant tool:
+
+```
+tool: <name> · <namespace> · <one job> · verified|unverified|unavailable · checked <date>
+```
+
+Every plan row and contract row that depends on a tool names its manifest entry, and a `verified` entry cites the check that made it so. A tool absent from the manifest is unproven, not assumed: the row that needs it is `UNVERIFIED` until the smoke call passes. A harness that prepends its own manifest is the better half; this artifact is the portable one, so a plan never rests on a roster the harness did not confirm.
+
+**Reconnect discipline.** A transport error, a dropped session or a reconnect is not evidence of capability. One bounded retry, then one probe — the cheapest read-only call the tool allows. If the probe passes, the manifest entry returns to `verified` and the interrupted claim is re-run; if it fails, the entry becomes `unavailable`, the affected rows block, and the fallback is named from `§ Discovery`: repository source, a harness-native alternative, or a handoff to the user. Never turn a reconnect error into an assumption, never retry a loop, and never report a claim verified over a call the session did not make.
 
 **Write path.** Preflight records which rung writes here. Use it in order; stop at the first that succeeds.
 
