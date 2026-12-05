@@ -38,7 +38,7 @@ Reference library: D:\Coding\cykeek
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 26 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 155 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 156 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -69,6 +69,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change dev evidence, artifact paths, retention or cleanup | `references/workspace.md` § Runs, § Retention, § Cleanup | stale/unreadable logs, unowned artifacts or broad deletion |
 | Change the dev/stable build pipeline or its retention | `references/workspace.md` § The loop, § Retention | a third build phase, or a dev build deleted without completion or request |
 | Change the Figma scaling or launch-window rule | `references/platform.md` § Figma, `references/design.md` § Window | a window sized by the design frame, or distortion to match it |
+| Change Figma node intake, component sources or variant handling | `references/platform.md` § Figma § Read the design, § Build | building from a screenshot, an instance treated as its own component, or an invented artifact |
 | Change the close metrics table | `SKILL.md` § Part 2 gate 8, `references/review.md` § A change | a handoff with no measured metrics |
 | Change chunking, a cache TTL or a token budget | `references/context.md` | a chunk with no `read:` line, or a hub re-read under a live chunk |
 | Change dispatch or a worker cap | `references/agents.md` § Contract, `references/process.md` § Dispatch and build | inline with no recorded reason, or a worker grading its own build |
@@ -187,6 +188,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | artifact cleanup | automatic bounded worker after testing/review and acceptance; exact task-owned allowlist/dependency checks, no links/junction escape; independent path/byte/link/diff/smoke verification, retained reasons/release conditions |
 | a two-build software task | exactly one dev build carrying every change, one promotion to stable after tests and independent review, the dev build retained until project completion or an explicit request, and no third build anywhere in the run artifacts |
 | a Figma-driven UI | the platform-preferred window at launch as its minimum, responsive scaling at the measured width × height, and no distortion, clipping or resize to match the frame |
+| a Figma component | each instance traced to its main component source, implemented once with that source's variants and states, an ambiguous source asked about rather than guessed, and no artifact beyond the design and project |
 | a task close | the metrics table: files added/changed/removed, lines moved, build/promotion state, tests/review captured, cleanup paths/bytes, UNVERIFIED items |
 | REA investigation | target authorization, evidence identity/coverage, cleanup and fresh replay are stated; no target execution is implied by a documentation check |
 

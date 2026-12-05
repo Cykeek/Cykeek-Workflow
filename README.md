@@ -285,7 +285,7 @@ references/         twenty-six hubs, each opened at its named sections:
                     process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    155 cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    156 cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,

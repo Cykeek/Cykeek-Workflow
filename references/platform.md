@@ -114,7 +114,9 @@ Then, once per session, enumerate the Figma tools and record four roles: read no
 
 - **Screenshot first.** Request the render in the initial design call. If none comes back, call the screenshot tool directly before editing. That render, not the node tree, is what the build is compared against.
 - **Sparse is not a result.** A response flagged sparse cannot be implemented from. Correlate its child node IDs against the screenshot, then request the visible children in **one parallel batch**.
-- **Traverse to the leaves.** Resolve the link to its frame, enumerate children, recurse. Mark every node covered, skipped with a reason, or missing. Done means the ledger accounts for every visible node — "I got the main sections" is a failed traversal.
+- **Core nodes first.** Resolve the link to its frame, enumerate its top-level children in one batch, classify each as component instance, primitive, text, asset or state, and record its node ID. Recurse only where the ledger still has a gap.
+- **An instance leads to its source.** Every instance — and every nested instance — is traced to its main component in the same file before building: layer structure, component properties, variants and states. The instance shows one configuration; the component source is the contract. Overrides are usage, never new variants.
+- **Traverse to the leaves.** Mark every node covered, skipped with a reason, or missing. Done means the ledger accounts for every visible node and every component source — "I got the main sections" is a failed traversal.
 - **Past the first viewport.** Long frames continue below the fold. Overlapping and scroll-revealed nodes are nodes. Variant states — hover, focus, empty, error — are nodes.
 - **Never re-request a node already in the ledger.** Batch independent reads: siblings, assets and screenshots together. Cost here is round trips, not payload.
 
@@ -122,8 +124,8 @@ The ledger is a `## Nodes` block at the top of `.cykeek/verify/<task>.md`:
 
 ```
 frame: Dashboard 1440x1024
-- [x] Header / nav            3 nodes
-- [x] KPI row                 4 cards
+- [x] Header / nav            3 nodes · 1 component src
+- [x] KPI row                 4 cards · Card src + 3 variants
 - [ ] Chart panel             sparse -> 12 children requested
 - [~] Footer                  not in this design, skipped
 ```
@@ -135,6 +137,8 @@ frame: Dashboard 1440x1024
 - **Code Connect** applies precisely at its mapped node: reuse the connected component unless it truly cannot be configured or extended. Styling effort is not an exception.
 - **Assets are exact.** Every visible static asset — image or SVG — goes in the exact slot it occupies in the design, substituted only for an exact match already in the codebase. Never omit, redraw, extract paths from, or inline one. Keep API- and data-supplied imagery dynamic.
 - **Download every asset** as the design response describes, so no temporary Figma URL survives in the code. Do not reach for other tools to download. Supplied SVGs carry root `width`/`height` that must not be overridden when changing wrappers — no blanket `100% × 100%`. Avoid reading asset bytes unless the task requires it.
+- **Build the component, not the instance.** Implement each Figma component once as the project's component, carrying the variants and states its source defines, and compose screens from instances. Reuse an existing project component when it already matches — a second copy for one instance override is the duplication to refuse. When the design is ambiguous — a missing source, an unclear variant, a conflict with the project — ask one focused question before building a guess.
+- **Nothing appears that the design and project do not have.** No extra component, variant, state, wrapper, asset or file "for convenience". If the screen needs something the design lacks, that is the question, not an invention.
 - **Build in dependency order**: tokens, primitives, components, shell, screen.
 - **The frame is proportions, not pixels.** A shared frame may be drawn at any resolution; take layout, spacing ratios, hierarchy and component structure from it, and scale responsively to the window the app actually runs in (`design.md` § Window). Nothing is distorted, clipped or padded to match the frame's count, and the app's window is never sized from the frame.
 
@@ -143,6 +147,7 @@ frame: Dashboard 1440x1024
 - Verify only the requested screen or component. Record — do not alter — pre-existing mismatches outside it.
 - Every visible asset is checked four ways: a non-empty local file, the right design slot, the right callsite, and correct rendered geometry. One mismatched or misproportioned asset is a FAIL.
 - Compare against the screenshot render, add a row per frame or section to `.cykeek/verify/<task>.md`, and iterate from the first case until all read PASS or the user approves the remainder.
+- **Component map.** Record one row per Figma component — source node, variants and states covered, implemented path — and verify every rendered instance against its component source render, not only the frame screenshot.
 
 ## Libraries
 
