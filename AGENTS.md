@@ -38,7 +38,7 @@ Reference library: D:\Coding\cykeek
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 26 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 160 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 164 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -92,7 +92,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change the Android hub | `references/platform.md` § Android, `SKILL.md` routing row | an Android API recalled from memory |
 | Change the Windows hub | `references/windows.md`, `SKILL.md` routing row | a WinUI or WinRT claim from memory, or a packaged and an unpackaged path in one workflow |
 | Change the Windows debug or triage route | `references/windows.md` § Debugging | a fix before the dump's kind, symbols and build are named |
-| Change the lean ladder or the review report | `references/code.md` § Ladder, `references/review.md` | a finding with no concrete case |
+| Change the lean ladder, the module/hardware-directory rule or the review report | `references/code.md` § Ladder, § Moments, `references/review.md` | a finding with no concrete case, or device access outside `hardware/` |
 | Change the comment rule, or where a shortcut is recorded | `references/code.md` § Comments, `references/review.md` § The ledger | a comment where a name belongs, or a marker left in the source |
 | Commit, amend or push | `references/agents.md` § Git | a commit nobody asked for, a push nobody asked for |
 | Change the versioning rule, a bump or a release tag | `references/code.md` § Versioning | a bump decided by the size of the diff, or one version typed into five files |
@@ -193,6 +193,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a tool-dependent plan | every dependent row cites a `verified` entry in `verify/tools.md` with its check; a reconnect re-probes once; an `unavailable` entry blocks the row, and no claim rests on a call the session did not make |
 | a compact tool result | only the fields/IDs/counts the claim needs; no repeated snapshot, full log or uncited screenshot; one smoke call per session, reused from the manifest |
 | a task close | the metrics table: files added/changed/removed, lines moved, build/promotion state, tests/review captured, cleanup paths/bytes, UNVERIFIED items |
+| a modular feature | its logic and check live in its own module, the entry file only starts and composes it, no cross-feature private import or shared mutable global, and no speculative scaffolding; device access sits under `hardware/` with explicit open, bounds, error and teardown, and any isolation claim was exercised, never inferred from the tree |
 | REA investigation | target authorization, evidence identity/coverage, cleanup and fresh replay are stated; no target execution is implied by a documentation check |
 
 Only three states: PASS, FAIL with the measured difference, UNVERIFIED when the capability is absent. "Looks right" is not one of them.

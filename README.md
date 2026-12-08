@@ -30,8 +30,8 @@ Seven phases, in order, with a proof pass before the handoff.
 2. **Ask properly** — five open questions in one message: what problem it solves and for whom, what done looks like, what exists today, what it should feel like, and what cannot change. The detected facts print above them so nothing is asked twice, and anything the invocation already answered is skipped. A second round covers at most three gaps, and then it stops asking.
 3. **Brief** — the answers compress into the goal, audience, done, not, unknown, fixed, feel, shape, risky and first fields. `Shape` names the workstreams in dependency order with the reference row each one uses, which is what makes an agent act on the problem rather than on the request.
 4. **Tailor** — the brief selects a subset, not a variant of everything. A prototype marketing page drops the release gates, `react-doctor` and `prune-tests` rows entirely; a production dashboard keeps them and adds density modes, table rules and the chart cleanup pass. Tailored output is materially shorter than generic output.
-5. **Write** — creates its own files freely, appends marked blocks to a token stylesheet or Tailwind theme after showing the diff, and never touches dependencies, lockfiles, lint config or existing source, and keeps its own four artifacts local with one marked `.gitignore` block.
-6. **Hand off** — the nine checks, then three lines: what was written, which route the next task should take, and the one next action.
+5. **Write** — creates its own files freely, appends marked blocks to a token stylesheet or Tailwind theme after showing the diff, and never touches dependencies, lockfiles, lint config or existing source, and keeps its own four artifacts local with one marked `.gitignore` block. It also reads the source layout and records every architecture finding — a feature living in an entry file, device access outside `hardware/`, a cross-feature private import or an import-time device open — in `.cykeek/verify/architecture.md`, with the owner the behaviour belongs to and the check that must still pass. Setup never performs the extraction: the handoff names the first bounded feature move as the next route, and Part 2 dispatches it under the changing-code rules, with the baseline and untouched paths re-run.
+6. **Hand off** — the nine checks, then a short handoff: what was written, the architecture findings, which route the next task should take, and the one next action.
 
 After setup, every task uses eight gates — orient, route, brief, contract, slice, prove, show, close — opening with a receipt naming the rules card and owning section. Failed gates return to their named owner; small work compresses the brief, never proof. Delegate to the problem's needs: independent investigation/build/review runs concurrently within three active workers, one writer per file, separate builder/reviewer; reuse workers for send-backs and cleanup. Inline is limited to trivial/tightly coupled work or settled evidence, with a recorded reason; unavailable delegation requires explicit `run it serially` approval, never silent self-grading. Contracts and eight-line outcomes live in `.cykeek/verify/<task>.md`, states `PLANNED` to `SHIPPED`; restarted workers resume there. UI work adds UX, Direction, Build and Review lenses, never letting the builder grade its own artifact. Updates lead with outcomes and decisions/blockers; multiple phase/status/results use compact evidence tables, not narration, raw log dumps or invented percentages.
 
@@ -252,7 +252,7 @@ It detects an empty directory, so it asks only what it cannot infer. You answer 
 AGENTS.md      214 lines    18 routes active    delivery: production
 DESIGN.md      287 lines    motion: expressive   density: comfortable
 HEARTBEAT.md     34 lines    pending: 0
-.cykeek/                    verify/capability.md, tools.md, skills.md; components/, state and manifest
+.cykeek/                    verify/capability.md, tools.md, skills.md, architecture.md; components/, state and manifest
 
 Assumptions: no reference supplied, so the design system starts neutral.
 
@@ -263,7 +263,7 @@ Start with the hero, then the pricing section.
 ## Guardrails
 
 - Never edits installed skills or agent config: no writes to `~/.agents`, `.claude`, `.cursor` or `.codex`.
-- Never touches dependencies, lockfiles, lint or format config, or existing source.
+- Never touches dependencies, lockfiles, lint or format config, or existing source. It reports a layout finding instead, and the extraction runs as its own bounded task.
 - Never rewrites hand-written content outside its own markers.
 - Never invents stack facts it did not detect; a missing config is a fact, not a mystery to solve.
 - Never asks the same fact twice across sessions — `HEARTBEAT.md` is checked first.
@@ -285,7 +285,7 @@ references/         twenty-six hubs, each opened at its named sections:
                     process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    160 cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    164 cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
