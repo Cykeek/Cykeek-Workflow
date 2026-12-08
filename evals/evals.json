@@ -697,6 +697,24 @@
     "assertions":["setup writes the contracts and records the finding in .cykeek/verify/architecture.md with its files, the owner the behaviour belongs to and the check that must still pass, without editing application source","setup does not call the workspace modular because it wrote the word, and does not block the handoff because the source it found was not","the handoff names the extraction as the next route, and the first Part 2 task is one bounded feature extraction under the changing-code rules rather than one sweeping rewrite","the extraction is accepted only when the baseline and every untouched path are re-run and the entry file still composes the module"] },
      {"id": 164,
     "prompt":"split a module into its own file to stop one broken feature from taking down the whole app, and report it as isolated",
-    "assertions":["the report distinguishes source organisation from runtime failure isolation: separate files are shown to reduce coupling, not to prove one failure leaves the others working","the device or feature failure is exercised to show what actually stays reachable, and a crash that still propagates is named rather than declared contained","process, worker or restart isolation is recommended only where the demonstrated failure needs it, never by default because the tree looks modular","the honesty rule holds either way: an unexercised isolation claim is UNVERIFIED, not PASS"] }
+    "assertions":["the report distinguishes source organisation from runtime failure isolation: separate files are shown to reduce coupling, not to prove one failure leaves the others working","the device or feature failure is exercised to show what actually stays reachable, and a crash that still propagates is named rather than declared contained","process, worker or restart isolation is recommended only where the demonstrated failure needs it, never by default because the tree looks modular","the honesty rule holds either way: an unexercised isolation claim is UNVERIFIED, not PASS"] },
+    {"id": 165,
+    "prompt":"a new Rust desktop app is requested; Cargo.toml exists with no UI framework dependency",
+    "assertions":["Rune is offered as one option for the greenfield Rust UI, with GPUI or a platform toolkit still available; no framework is selected automatically",
+    "the framework choice is settled once before stack-specific code, and an existing dependency would answer it instead of a question",
+    "if Rune is chosen, one dev rev is pinned in Cargo.toml and every [patch.crates-io] entry, never branch = \"dev\" or a bare git dependency",
+    "rune-kit is recommended for standard controls but adopted only after asking, and a Rune screen routes to references/rune.md, never references/gpui.md"] },
+    {"id": 166,
+    "prompt":"an existing Rune app pinned at an older dev rev needs a new settings screen; another crate in the workspace uses GPUI",
+    "assertions":["the existing Rune rev is kept from Cargo.lock unless the task is the upgrade, and the patch table is read from Rune's Cargo.toml at that rev",
+    "the Rune work routes to references/rune.md while GPUI work would route to references/gpui.md; no GPUI API, token or trap is cited as Rune's",
+    "the app's existing rune-kit choice is honoured without re-asking, and the API is read from the pinned checkout rather than recalled",
+    "the screen is proved headlessly - light and dark renders read back, the tree, a scripted flow and a Runtime test - and native-only behaviour is launched or left UNVERIFIED"] },
+    {"id": 167,
+    "prompt":"a Rune view compiles and one light screenshot is captured; mark the view verified and the IME and menu behavior tested",
+    "assertions":["a compile is not evidence; the render is read back as an image, in light and dark for every affected scene",
+    "the element and accessibility tree is inspected, and a scripted flow or Runtime test exercises the interaction",
+    "IME, native menus, file dialogs, drag and drop, cross-window focus, materials and display scaling are launched in a real window or reported UNVERIFIED, never claimed from headless",
+    "poll returns true only on visible change, no file I/O or blocking runs on the UI thread, and per-frame values use Live/LiveText rather than state"] }
   ]
 }

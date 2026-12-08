@@ -26,7 +26,7 @@ Nothing is installed and nothing is overwritten. Existing files are edited only 
 
 Seven phases, in order, with a proof pass before the handoff.
 
-1. **Detect** — reads `package.json`, `tsconfig.json`, Tailwind config, `components.json`, the motion library, the router, the components directory, the token stylesheet, existing contract files and git state. It also checks which optional routes are actually available in this session — Figma MCP tools, `@ui-sdk/*`, which of the four browser capabilities — navigate, observe, interact, capture — the session actually has, and whether it can spawn agents at all — probed before the first dispatch, since setup itself never splits.
+1. **Detect** — reads `package.json`, `tsconfig.json`, `Cargo.toml`, Tailwind config, `components.json`, the motion library, the router, the components directory, the token stylesheet, existing contract files and git state. It also checks which optional routes are actually available in this session — Figma MCP tools, `@ui-sdk/*`, which of the four browser capabilities — navigate, observe, interact, capture — the session actually has, and whether it can spawn agents at all — probed before the first dispatch, since setup itself never splits.
 2. **Ask properly** — five open questions in one message: what problem it solves and for whom, what done looks like, what exists today, what it should feel like, and what cannot change. The detected facts print above them so nothing is asked twice, and anything the invocation already answered is skipped. A second round covers at most three gaps, and then it stops asking.
 3. **Brief** — the answers compress into the goal, audience, done, not, unknown, fixed, feel, shape, risky and first fields. `Shape` names the workstreams in dependency order with the reference row each one uses, which is what makes an agent act on the problem rather than on the request.
 4. **Tailor** — the brief selects a subset, not a variant of everything. A prototype marketing page drops the release gates, `react-doctor` and `prune-tests` rows entirely; a production dashboard keeps them and adds density modes, table rules and the chart cleanup pass. Tailored output is materially shorter than generic output.
@@ -117,7 +117,7 @@ Rust is gated the same way and read from `references/code.md` § Rust — the cr
 
 ### When the app is a native window
 
-A Rust app that draws its own window is a different hub: `references/gpui.md` carries the framework's mental model — retained entities, elements rebuilt every frame — the token system that replaces CSS (a 16px rem base, a four-step text ramp, three densities, a fourteen-step spacing ladder, four elevations), the component contract with its eight states, and the twelve traps that compile, from `cx.new` inside `render` to a thousand rows with no virtualization. `DESIGN.md` still owns the decisions; the hub says how each one is spelled in Rust.
+A Rust app that draws its own window reads its framework's own hub, and the two never mix: `references/gpui.md` for GPUI, with its retained entities, elements rebuilt every frame, the token system that replaces CSS (a 16px rem base, a four-step text ramp, three densities, a fourteen-step spacing ladder, four elevations), the component contract with its eight states, and the twelve traps that compile, from `cx.new` inside `render` to a thousand rows with no virtualization. `references/rune.md` for Rune, a different framework with a different API: the view as a function of state, the pinned `dev` rev and its patch table, declarative springs, headless renders and trees, and the platform-only behaviour that needs a real window. `DESIGN.md` still owns the decisions; each hub says how its framework spells them.
 
 ### When the product ships on Windows
 
@@ -157,7 +157,7 @@ Once connected it takes one identified frame render — `fileKey`, node ID, rend
 
 ## The rules ship with it
 
-`references/` holds twenty-six indexed hubs; read only named sections. `process.md` owns the eight gates. Existing design, review and glass owners stay authoritative. `apple-design.md` distills `dickwu/apple-design-skill` at `ab027f02f51572fcf494cbc182dd26b888a1d2bd`: Apple HIG source discipline, five review lenses, cross-platform scope, focused reviews, heritage and code audits. Its MIT notice is preserved; 123 Apple-owned HIG pages stay linked-only, current official pages required for claims. Four REA hubs absorb `morluto/rea` v7.0.0 (MIT), pinned at `6d2404983fbc2d5d9778510cecb49e20bc08d948`: `rea-targets.md` routes authorized shipped artifacts, not complete-source repositories; `rea-evidence.md` preserves identity, coverage, claims and recovery; `rea-environments.md` covers consent, protected state, capture, grading, export and fresh replay; `rea-development.md` covers bug-fix, optimization, tool-contract, CI and changelog proof. Upstream skills remain optional depth; no engine or pull script runs. `assets/picker.html` remains verbatim prototype chrome.
+`references/` holds twenty-seven indexed hubs; read only named sections. `process.md` owns the eight gates. Existing design, review and glass owners stay authoritative. `apple-design.md` distills `dickwu/apple-design-skill` at `ab027f02f51572fcf494cbc182dd26b888a1d2bd`: Apple HIG source discipline, five review lenses, cross-platform scope, focused reviews, heritage and code audits. Its MIT notice is preserved; 123 Apple-owned HIG pages stay linked-only, current official pages required for claims. Four REA hubs absorb `morluto/rea` v7.0.0 (MIT), pinned at `6d2404983fbc2d5d9778510cecb49e20bc08d948`: `rea-targets.md` routes authorized shipped artifacts, not complete-source repositories; `rea-evidence.md` preserves identity, coverage, claims and recovery; `rea-environments.md` covers consent, protected state, capture, grading, export and fresh replay; `rea-development.md` covers bug-fix, optimization, tool-contract, CI and changelog proof. Upstream skills remain optional depth; no engine or pull script runs. `assets/picker.html` remains verbatim prototype chrome.
 
 They are why it never depends on what a machine has installed. A routing row names a reference, not a skill. If the matching skill happens to be present it is loaded for depth; if it is absent, nothing breaks, because the reference was the contract all along.
 
@@ -271,7 +271,7 @@ Start with the hero, then the pricing section.
 
 ## Requirements
 
-Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty-six reference files, one HTML asset, and a JSON test suite.
+Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty-seven reference files, one HTML asset, and a JSON test suite.
 
 Two model traits are not negotiable, because the contract rests on them: reasoning over its own evidence, and image input. Both are checked before a question is asked, and a session missing either is stopped with the fix — switch the model — rather than run degraded.
 
@@ -281,11 +281,11 @@ The rest of the session is confirmed once and written to `.cykeek/verify/capabil
 
 ```
 SKILL.md            the skill itself
-references/         twenty-six hubs, each opened at its named sections:
-                    process, design, code, rust, gpui, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
+references/         twenty-seven hubs, each opened at its named sections:
+                    process, design, code, rust, gpui, rune, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    164 cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    167 cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
@@ -295,7 +295,7 @@ evals/evals.json    164 cases: cold start, tailoring, merge safety, idempotency,
                     the harness gate and the serial sentence, resume from the ledger,
                     hub sections and hub caps, the design-system rules and the trap IDs,
                     Rust builds, unsafe IDs, borrowck fixes and FFI boundaries, the window card and its reuse, chunked context, artifact discipline, dispatch by default,
-                    GPUI windows, the native token ladder and the frame traps, Windows packaging,
+                    GPUI windows, the native token ladder and the frame traps, Rune selection and headless proof, Windows packaging,
                     signing, launch proof and the dump ladder, ui-sdk and its agent bridge, authorized investigation, evidence/recovery, replay, tool development, strict language, Apple HIG boundaries, runtime logging, scoped delegation and safe cleanup
 README.md           this file
 ```

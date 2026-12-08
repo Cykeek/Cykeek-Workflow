@@ -2,7 +2,7 @@
 
 **Index** — The gate · The mental model · The tree · Tokens · The component · Interaction · Lists · Frames · Testing · Benchmarks · Traps · The review · Never. Read the sections the routing row names, not the file.
 
-Read when a Rust project opens a window. GPUI is the framework; this file is the design system that sits on it — the same roles `design.md` § System names for the web, each with a mechanism, because a native window has no CSS to fall back on and no stylesheet to inspect afterwards.
+Read when a Rust project opens a GPUI window. GPUI is the framework; this file is the design system that sits on it — the same roles `design.md` § System names for the web, each with a mechanism, because a native window has no CSS to fall back on and no stylesheet to inspect afterwards.
 
 Pinned to `gpui` 0.2.2 and Zed's `ui`/`theme` crates as of 2026-11. The API moved once and the training data did not: `Model`/`View` became `Entity<T>`, `ViewContext`/`WindowContext` became `Context<T>` and `Window`. When a name here disagrees with the docs, the docs win and this file is corrected.
 

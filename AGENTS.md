@@ -36,9 +36,9 @@ Reference library: D:\Coding\cykeek
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 26 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 27 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 164 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 167 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -66,8 +66,8 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change the Rust domain — a borrowck fix, a mutability primitive, an async task or an FFI boundary | `references/rust.md` § Ownership, § Async, § Unsafe and FFI | a `.clone()` added to satisfy the borrow checker, or an `unsafe` block cited without an ID |
 | Change a GPUI window, a component or a token | `references/gpui.md` § Tokens, § The component | a raw px in a size or a gap, or a retained-state construction inside `render` |
 | Change GPUI focus, keys, lists or frame pacing | `references/gpui.md` § Interaction, § Frames | an unconditional `request_animation_frame`, or an unvirtualized list |
-| Change dev evidence, artifact paths, retention or cleanup | `references/workspace.md` § Runs, § Retention, § Cleanup | stale/unreadable logs, unowned artifacts or broad deletion |
-| Change the dev/stable build pipeline or its retention | `references/workspace.md` § The loop, § Retention | a third build phase, or a dev build deleted without completion or request |
+| Change the Rune hub, a Rune view, motion or headless proof | `references/rune.md` § The gate, § State and view, § Motion, § Headless proof, § Platform delivery | a GPUI API called Rune's, an unpinned Rune rev, or a compile called verified |
+| Change dev evidence, artifact paths, retention, cleanup or the dev/stable build pipeline | `references/workspace.md` § Runs, § The loop, § Retention, § Cleanup | stale/unreadable logs, unowned artifacts, broad deletion, a third build phase, or a dev build deleted without completion or request |
 | Change the Figma scaling, launch-window or clone contract | `references/platform.md` § Figma, `references/design.md` § Window, `references/review.md` § Design review | a window sized from the frame, an extra rendered mark, a re-scaled capture compared as pixels, or a PASS with no comparison tool |
 | Change Figma node intake, component sources or variant handling | `references/platform.md` § Figma § Read the design, § Build | building from a screenshot, an instance treated as its own component, or an invented artifact |
 | Change tool discovery, the tool manifest or reconnect handling | `references/process.md` § Discovery and the write path | a capability assumed after a reconnect, a plan row with no manifest entry, or a token-heavy probe |
@@ -90,8 +90,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change the web-animation domain | `references/graphics.md`, then `references/motion.md` § Curves | a specialized surface before the gate, or a duplicated motion rule |
 | Change the motion clone protocol | `references/motion.md` § Clone | a clone verdict without row numbers |
 | Change the Android hub | `references/platform.md` § Android, `SKILL.md` routing row | an Android API recalled from memory |
-| Change the Windows hub | `references/windows.md`, `SKILL.md` routing row | a WinUI or WinRT claim from memory, or a packaged and an unpackaged path in one workflow |
-| Change the Windows debug or triage route | `references/windows.md` § Debugging | a fix before the dump's kind, symbols and build are named |
+| Change the Windows hub or its debug route | `references/windows.md`, § Debugging | a WinUI or WinRT claim from memory, mixed packaged/unpackaged paths, or a fix before the dump's kind, symbols and build are named |
 | Change the lean ladder, the module/hardware-directory rule or the review report | `references/code.md` § Ladder, § Moments, `references/review.md` | a finding with no concrete case, or device access outside `hardware/` |
 | Change the comment rule, or where a shortcut is recorded | `references/code.md` § Comments, `references/review.md` § The ledger | a comment where a name belongs, or a marker left in the source |
 | Commit, amend or push | `references/agents.md` § Git | a commit nobody asked for, a push nobody asked for |
@@ -165,6 +164,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a design review | gate answered, measured window named, render seen; Apple HIG claims use a current cited page, state cross-platform scope, and mark evidence limits |
 | a Windows app, installer or dump | the gate answered, the packaging model named, the certificate's publisher equal to the manifest's, and the dump's kind, symbols and build stated before any fix |
 | a GPUI screen, component or token | the gate answered, both appearances, a keyboard-only pass with focus visible, and no raw px outside hairlines |
+| a Rune view, motion or headless proof | the rev pinned in the manifest and every patch entry, light and dark renders read back, the tree, a scripted flow, a `Runtime` test, and native-only behaviour launched or UNVERIFIED |
 | a scroll sequence | the score answered, frames at three positions per act, one phone statement |
 | a WebGL scene, shader or particle effect | three frozen frames at start, mid and end, console clear, `renderer.info.memory` back to baseline after ten mounts |
 | a specialized web animation (SVG, Lottie, ASCII, page transition) | gate answered, `?t=N`/`?state=` freeze harness, three instances, reduced-motion branch captured |
@@ -174,8 +174,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a dispatch | scope-sized independent work parallelized, ≤3 active workers, distinct writer/reviewer, inline reason or explicit serial approval; missing evidence fails close |
 | picker still works | open it, capture at 390 and 1440, check the three variants and the keys |
 | no comments in a diff | the review greps the added lines for comment syntax in each language touched | zero outside the four machine-read kinds |
-| a commit | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished |
-| a version bump or a release | the surface named, the delta classified, one source of truth, and the file, tag, changelog and artifact carrying the same string |
+| a commit, version bump or release | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished; the surface named, the delta classified, one source of truth, and the file, tag, changelog and artifact carrying the same string |
 | a Rust borrowck fix or an FFI boundary | the `E0xxx` named, the fix restructuring ownership rather than cloning, the four commands quoted, and every `unsafe` block cited by ID |
 | a viewport or responsiveness finding | the window card named with its DPR and theme, one card id reused across every case, and a re-measure only after the process, size, zoom or theme changed |
 | a skill activation | the init line names `name@version` and the hub section, `.cykeek/verify/skills.md` holds the row, and no command ran before the capability check |

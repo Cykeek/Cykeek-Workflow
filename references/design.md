@@ -222,7 +222,7 @@ The project's tokens are the source — this section owns that rule (§ Style de
 
 **Tolerances.** Colour merges inside delta E OKLCh 2 and spacing merges inside 2px are decisions. Border width, weight and easing have no tolerance — those are gates.
 
-**On a native window.** The same roles resolve through GPUI mechanisms — density, the 16px rem base, the text ramp, the spacing ladder, four elevations — at `references/gpui.md` § Tokens. The card, the states and the review are unchanged; only the mechanism is different.
+**On a native window.** The same roles resolve through the native framework's own mechanisms: `references/gpui.md` § Tokens for GPUI's density, rem base, text ramp, spacing ladder and four elevations, and `references/rune.md` § Layout and tokens for Rune's tokens and kit theme. The card, the states and the review are unchanged; only the mechanism is different.
 
 ## One change
 

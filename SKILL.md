@@ -68,13 +68,12 @@ Read the repo before asking a human anything. The filesystem is the first source
 
 | Look for | Answers |
 | --- | --- |
-| `package.json`, lockfile | stack, versions, package manager, scripts |
-| `tsconfig.json` | TypeScript or not |
+| `package.json`, lockfile, `tsconfig.json` | stack, versions, package manager, scripts, TypeScript or not |
+| `Cargo.toml`, `Cargo.lock`, `rune.toml` | Rust crate or workspace; the pinned UI framework and Rune rev (a `rune`/`rune-kit` dependency or `rune.toml`) and its CLI config; with no framework dependency, Rune is offered in the interview, never selected |
 | `tailwind.config.*`, `@import 'tailwindcss'` | Tailwind, and which major |
-| `components.json` | shadcn present |
 | `motion`, `framer-motion`, `gsap`, `react-native-reanimated` | motion library |
 | `app/`, `pages/`, `src/`, `routes/`, the entry files and `**/hardware/` | router and source root; whether a feature owns a file and whether device access sits under `hardware/` — the audit at `references/process.md` § Setup |
-| `**/components/`, `**/ui/` | where components live, and the families the index is seeded with |
+| `components.json`, `**/components/`, `**/ui/` | shadcn present; where components live, and the families the index is seeded with |
 | `app/globals.css`, `styles/*.css` | where tokens live, and the file:line every extracted value cites |
 | `AGENTS.md`, `DESIGN.md`, `HEARTBEAT.md`, `CLAUDE.md`, `.cursor/rules` | existing contract to merge |
 | test runner config, dev scripts, logger config | test/run commands, isolated development target, readable log sink and query method |
@@ -136,7 +135,7 @@ Three rules. The goal names the problem, not the screen — "contractors cannot 
 | dashboard or app class | density modes, table and chart rules, the chart section of `design.md` |
 | `class: non-visual` | drop every visual row; keep craft and release; write `DESIGN.md` only if UI is planned |
 | RN/Expo | drop web-only rows; motion follows platform timing, not the web ladder |
-| native desktop — GPUI or a Windows app | keep density, elevation and type; tokens resolve through `references/gpui.md` § Tokens or `references/windows.md` § Design in XAML; drop the web viewport ladder, keep the Windows DPI and high-contrast checks |
+| native desktop — GPUI, Rune or a Windows app | keep density, elevation and type; tokens resolve through the framework's hub — `references/gpui.md` § Tokens, `references/rune.md` § Layout and tokens, or `references/windows.md` § Design in XAML; drop the web viewport ladder, keep the Windows DPI and high-contrast checks |
 
 A marketing prototype must end up materially shorter than a production dashboard. If it does not, tailoring failed. Tailoring decides which rows survive; it never rewrites a row.
 
@@ -199,7 +198,7 @@ These are why a pile of installed skills can be worse than none. Encode them in 
 
 ## The references
 
-Twenty-six files ship beside this one, each a hub with an index: read the named sections only; a hub past its cap splits. They carry decisions, thresholds and stops, not prerequisites. Missing optional skills or analysis engines never invalidate a route: use supported source/static evidence, report missing capability as UNVERIFIED, install nothing.
+Twenty-seven files ship beside this one, each a hub with an index: read the named sections only; a hub past its cap splits. They carry decisions, thresholds and stops, not prerequisites. Missing optional skills or analysis engines never invalidate a route: use supported source/static evidence, report missing capability as UNVERIFIED, install nothing.
 | File | Read it for |
 | --- | --- |
 | `references/process.md` | every task — the eight gates, the receipt, discovery and the write path, the inner loops, triage, dispatch, stops, resume |
@@ -215,6 +214,7 @@ Twenty-six files ship beside this one, each a hub with an index: read the named 
 | `references/integrations.md` | external systems — API auth and retries, webhook verification, database access, vendors, the traps |
 | `references/rust.md` | the Rust domain — borrowck by E-code, interior mutability, async and cancellation, types as proof, performance, the FFI boundary, the domains and the twelve Rust traps |
 | `references/gpui.md` | the native design system — the mental model, tokens with a mechanism each, components and states, focus and keys, lists, frames, tests, the twelve GPUI traps |
+| `references/rune.md` | the Rune UI framework, separate from GPUI — the gate, the mental model, the pinned rev, state and view, tokens, motion, input and windows, accessibility, performance, headless proof, platform delivery, the traps |
 | `references/review.md` | reviewing a change, a design review against the thirteen criteria, auditing a repo, the `shortcut:` ledger |
 | `references/security.md` | a security audit or question — the gate, the verdicts, the coverage ledger, the classes by surface |
 | `references/agents.md` | splitting across agents, the research card, git — the gate, the message, the attribution scrub |
@@ -276,10 +276,10 @@ Rows name artifacts, not skills; the third column is optional depth, never a pre
 | Production failure handling, or tests that guard nothing | `references/code.md` § Release | `release-it`, `prune-tests` | prototype delivery |
 | A Rust crate, binary, workspace, or a build failure — borrowck, lifetime, trait bound, `E0xxx`, an async or FFI boundary | `references/code.md` § Rust for the loop, then `references/rust.md` § Ownership or § Async for the cause | `clean-code`, `rust-skill` | a `.clone()` added to satisfy the borrow checker, or an API recalled from memory |
 | A GPUI window, view, component or token, or an app's focus, keys, lists, frame pacing and tests | `references/gpui.md` § The gate, § Tokens, § The component, § Interaction, § Frames, § Testing | `gpui-test`, `gpui-bench` | a web mental model ported to native, a raw px, or an unvirtualized list |
+| A Rune window, view, component or token, or an app's state, motion, headless checks and delivery | `references/rune.md` § The gate, § State and view, § Motion, § Headless proof, § Platform delivery | `build-rune-apps` | a GPUI API recalled as Rune's, an unpinned Rune rev, or a compile called verified |
 | Review a diff, a commit or a PR, or audit a whole codebase | `references/review.md` § A change, § Receiving, or § A repo | `ponytail-review`, `ponytail-audit` | a finding with no concrete case, or file-by-file reading with no ranking |
 | Where we deferred something, and the trigger to revisit | `references/review.md` § The ledger | `ponytail-debt` | treating a named limit as a bug |
-| A security audit, pen test, "find vulnerabilities", or report files requested | `references/security.md` § Gate, then § Phases; classes from § Classes | — | a finding with no principal, control or crossed boundary |
-| A security question, a triage, or a change to auth, sessions, permissions, uploads, payments or secrets | `references/security.md` § Verdicts, then § Classes | — | a severity on an unproven claim, or probing a live system |
+| A security audit, pen test, "find vulnerabilities", a security question, a triage, report files requested, or a change to auth, sessions, permissions, uploads, payments or secrets | `references/security.md` § Gate, § Verdicts, then § Classes | — | a finding with no principal, control or crossed boundary; a severity on an unproven claim; or probing a live system |
 | Investigate an authorized binary, app, APK, firmware, archive or shipped web artifact | `references/rea-targets.md` § Scope and gate, § Resolve the target, § Route by artifact, § Preserve identity, § Static and runtime boundaries, § Format limits, § Proof | `reverse-engineer-anything` | REA for complete source, unauthorized access, or runtime from static permission |
 | Preserve, compare or recover investigation evidence | `references/rea-evidence.md` § Record identity, § Coverage, § Claims, § Recovery | `reverse-engineer-anything` | absence/equivalence from partial records, or cancellation called cleanup |
 | Capture or replay a web/desktop task or agent environment | `references/rea-environments.md` § Consent, then § Web recording or § Desktop capture, § Witness | `reverse-engineer-anything` | unconsented state, secrets in chat, or replay without a fresh witness |
@@ -469,7 +469,7 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | design / scroll / fidelity gates (`design.md` § Gate, `motion-stack.md` § The scroll score, `motion.md` § Clone) | before visuals / scroll / clone | 5 / 5 / 3 answers + property rows |
 | platform / security / git gates (`platform.md` § Android, `windows.md` § The gate, `security.md` § Gate, `agents.md` § Git) | before platform work / audit or boundary claim / git write | 3 / 5 + ledger per surface / 5 answers |
 | show block (`process.md` § Stops) | every stop | 5 lines, one question |
-| `references/process.md`, `references/design.md`, `references/code.md`, `references/gpui.md`, `references/agents.md`, `references/motion.md` | named routing sections only | 300 lines each |
+| `references/process.md`, `references/design.md`, `references/code.md`, `references/gpui.md`, `references/rune.md`, `references/agents.md`, `references/motion.md` | named routing sections only | 300 lines each |
 | `references/motion-stack.md`, `references/graphics.md`, `references/review.md`, `references/security.md`, `references/ui-traps.md` | named routing sections, or a cited trap | 230, 190, 120, 260 and 140 lines |
 | `references/platform.md`, `references/domain.md`, `references/windows.md`, `references/ui-sdk.md`, `references/rust.md`, `references/infra.md`, `references/integrations.md`, `references/glass.md`, `references/apple-design.md` | when their routing row names them | 200, 60, 300, 260, 240, 240, 160, 200 and 200 lines |
 | `references/context.md`, `references/workspace.md` | when their routing row names them | 120 and 140 lines |
