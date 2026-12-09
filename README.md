@@ -117,7 +117,7 @@ Rust is gated the same way and read from `references/code.md` § Rust — the cr
 
 ### When the app is a native window
 
-A Rust app that draws its own window reads its framework's own hub, and the two never mix: `references/gpui.md` for GPUI, with its retained entities, elements rebuilt every frame, the token system that replaces CSS (a 16px rem base, a four-step text ramp, three densities, a fourteen-step spacing ladder, four elevations), the component contract with its eight states, and the twelve traps that compile, from `cx.new` inside `render` to a thousand rows with no virtualization. `references/rune.md` for Rune, a different framework with a different API: the view as a function of state, the pinned `dev` rev and its patch table, declarative springs, headless renders and trees, and the platform-only behaviour that needs a real window. `DESIGN.md` still owns the decisions; each hub says how its framework spells them.
+Desktop software/apps have required defaults in `references/design.md` § Window: 100% app scale (normal app zoom, not forced Windows display scaling); a mandatory Settings > Display selector for 100%, 125%, 150% and 200%, with a persisted choice and reset to 100%; native DPI awareness and accessibility text scaling preserved. The title-bar area must drag the window from the first runnable build: use native chrome, or native drag handling with interactive controls excluded. Fresh launch, switching/relaunch/reset, dragging and caption controls require real-window checks; missing native input or DPI modes stay UNVERIFIED. These requirements enter generated `AGENTS.md` §§7–8 and `DESIGN.md` §10, never websites, mobile apps, CLIs, services or libraries. A Rust app that draws its own window reads its framework's own hub, and the two never mix: `references/gpui.md` for GPUI, with its retained entities, elements rebuilt every frame, the token system that replaces CSS (a 16px rem base, a four-step text ramp, three densities, a fourteen-step spacing ladder, four elevations), the component contract with its eight states, and the twelve traps that compile, from `cx.new` inside `render` to a thousand rows with no virtualization. `references/rune.md` for Rune, a different framework with a different API: the view as a function of state, the pinned `dev` rev and its patch table, declarative springs, headless renders and trees, and the platform-only behaviour that needs a real window. `DESIGN.md` still owns the decisions; each hub says how its framework spells them.
 
 ### When the product ships on Windows
 
@@ -285,7 +285,7 @@ references/         twenty-seven hubs, each opened at its named sections:
                     process, design, code, rust, gpui, rune, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    167 cases: cold start, tailoring, merge safety, idempotency, preflight,
+evals/evals.json    170 cases: cold start, tailoring, merge safety, idempotency, preflight,
                     routing, browser probing, Figma, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,

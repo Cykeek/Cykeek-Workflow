@@ -67,7 +67,7 @@ Template options are few: `-f net10.0|net9.0|net8.0`, `-un`, `-mvvm`, `-cpm`, `-
 
 ## Design in XAML
 
-Read `design.md` § System for the decisions, this section for the mechanism.
+Read `design.md` § System for design decisions and § Window for desktop scale/title-bar policy; this section owns Windows mechanics.
 
 | Decision | In WinUI 3 |
 | --- | --- |
@@ -84,6 +84,10 @@ Read `design.md` § System for the decisions, this section for the mechanism.
 | Localization | every string a resource; the layout survives a forty percent longer translation |
 | Text | the type ramp in `design.md`; a hard-coded `FontFamily` is a theme bug |
 
+- **App scale is not Windows DPI.** `design.md` § Window requires default 100% app zoom and a Settings > Display selector (100%, 125%, 150%, 200%; persisted choice/reset to 100%) — project policy, not a Microsoft mandate. Reuse existing settings and the installed toolkit's supported zoom/layout mechanism; 100% means multiplier 1.0 atop native DPI, not forced 96 DPI. Preserve accessibility text scaling, labelled keyboard access, visible focus and usable hit targets.
+- **Preserve native DPI handling.** Use toolkit-supported DPI awareness, preferring per-monitor V2 (PMv2) when supported; let the toolkit handle DPI changes rather than applying its scale again. Never disable awareness, apply inverse-DPI sizing, double-apply OS scaling or mutate Windows display settings.
+- **Stock title bar first, draggable from the first runnable build.** Custom chrome wires empty title-bar space to the toolkit/OS native drag and hit-test mechanism, excluding caption buttons and embedded controls; retain native caption actions, resizing and keyboard window movement where supported. Calculate regions after initial layout; recalculate after layout/size, app-scale or DPI changes have settled, converting measured logical bounds to native coordinates exactly once. Never replace native dragging with a pointer-driven window-position loop.
+
 ### The landmines
 
 1. `x:Bind` compiles to a one-time binding. `Mode=TwoWay` is explicit, and a `TextBox` needs `UpdateSourceTrigger=PropertyChanged` to commit per keystroke.
@@ -91,7 +95,7 @@ Read `design.md` § System for the decisions, this section for the mechanism.
 3. An attached property set from C# uses its static setter, not the CLR property.
 4. Acrylic and `ThemeShadow` render only on the surfaces that support them; elsewhere they silently do nothing.
 5. A `Grid` row set to `Auto` that holds a list measures it to its content — use `*` and let the list scroll.
-6. A window sized in device-independent pixels is a different size per DPI. Verify at 100, 150 and 200 percent.
+6. A window sized in device-independent pixels is a different size per DPI. Verify available OS DPI scales at 100, 150 and 200 percent, independently of app zoom (§ Launch verification and testing).
 7. An `x:Bind` to a static function is cheaper and clearer than an `IValueConverter` for formatting.
 8. Two elements owning the scroll of one gesture — a `ScrollViewer` inside a `ScrollViewer` — produce a wheel that does nothing half the time.
 
@@ -147,6 +151,12 @@ A process that exits zero is not a launch. All four hold before it counts:
 2. the title is the expected one;
 3. the event log holds no unhandled exception for the session;
 4. the window renders at the DPI and theme the review uses.
+
+From the first runnable build, also prove `design.md` § Window in a real window:
+
+- Fresh test profile: launch at 100% app scale; select every offered scale, inspect text/layout/hit targets, relaunch to prove persistence, then reset to 100%. Record app scale separately from OS DPI in the window card; refresh it on either change.
+- Drag empty title-bar space using native input; verify caption and embedded controls before and after app scaling, resize, maximize and restore. A drawn strip, screenshot, compilation or headless render proves no native drag/DPI interaction; absent native input is UNVERIFIED.
+- Keep app scale at 100% for available OS DPI modes (100%, 150%, 200%) and a mixed-DPI monitor move where available. Never alter the user's Windows display settings for proof; use an authorized test environment. Missing modes, monitors or interactive desktop are individually UNVERIFIED.
 
 Then leave the verified instance running, so the user sees exactly what was proven.
 
@@ -213,7 +223,7 @@ A dump is read, not interpreted: cite the module, the offset and the frame. A re
 
 ## The review
 
-- Both appearances, at DPI 100, 150 and 200, and at a narrow window.
+- Both appearances, at available OS DPI scales 100%, 150% and 200% with app zoom held at 100%, and at a narrow window; test app-scale choices separately (§ Launch verification and testing).
 - High contrast: the system colours, and no custom brush that ignores them.
 - Keyboard only: every action reachable, focus visible, tab order matching the reading order.
 - The longest translation, and the right-to-left layout where the product ships one.
@@ -230,4 +240,4 @@ A dump is read, not interpreted: cite the module, the offset and the frame. A re
 - Offer a fix before the dump's kind, symbols and build are named.
 - Assume a Windows skill is installed. The mechanism is here.
 
-<!-- source: microsoft/win-dev-skills (MIT) — windbg-diagnostic-method and its ten triage skills · microsoft/winappCli (MIT) — the winapp plugin's 14 skills and the winui plugin's 7 · openai/skills .curated/winui-app (Apache-2.0, 16 references) · Microsoft Learn: WinUI 3, Windows App SDK, MSIX, WinDbg -->
+<!-- source: microsoft/win-dev-skills (MIT) — windbg-diagnostic-method and its ten triage skills · microsoft/winappCli (MIT) — the winapp plugin's 14 skills and the winui plugin's 7 · openai/skills .curated/winui-app (Apache-2.0, 16 references) · Microsoft Learn: WinUI 3, Windows App SDK, MSIX, WinDbg; DPI/title-bar mechanics fetched 2026-12-09: https://learn.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows · https://learn.microsoft.com/en-us/windows/apps/develop/title-bar · https://learn.microsoft.com/en-us/windows/win32/dwm/customframe · user desktop scale/first-build drag policy: design.md § Window -->

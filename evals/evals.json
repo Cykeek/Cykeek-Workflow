@@ -715,6 +715,26 @@
     "assertions":["a compile is not evidence; the render is read back as an image, in light and dark for every affected scene",
     "the element and accessibility tree is inspected, and a scripted flow or Runtime test exercises the interaction",
     "IME, native menus, file dialogs, drag and drop, cross-window focus, materials and display scaling are launched in a real window or reported UNVERIFIED, never claimed from headless",
-    "poll returns true only on visible change, no file I/O or blocking runs on the UI thread, and per-frame values use Live/LiveText rather than state"] }
+    "poll returns true only on visible change, no file I/O or blocking runs on the UI thread, and per-frame values use Live/LiveText rather than state"] },
+    {"id": 168,
+    "prompt":"the first Windows desktop build runs on a monitor at 150% OS scaling; require 100% app scale by forcing Windows to 100%, disabling DPI awareness or compensating for the monitor scale",
+    "assertions":["a fresh profile launches the first runnable build at 100% app zoom, multiplier 1.0, while native OS DPI awareness and accessibility text scaling remain intact",
+    "Settings > Display includes a labelled, keyboard-accessible scale selector offering 100%, 125%, 150% and 200%, with reset to 100%; existing settings and toolkit scaling are reused",
+    "an explicit user choice persists across relaunch and is not reset to 100% on every launch; reset deliberately restores 100%",
+    "Windows display settings are not edited, DPI awareness is not disabled, and neither inverse-DPI sizing nor double application of OS scale is used",
+    "real-window evidence covers fresh launch, every offered app scale, text/layout/hit targets, persistence and reset; the window card records physical px, logical size, OS DPI and app scale separately, with available OS modes tested at 100% app scale only in an authorized test environment"] },
+    {"id": 169,
+    "prompt":"the first custom-title-bar desktop build compiles but cannot be dragged; defer dragging or move the window in a pointer loop and call the headless screenshot proof",
+    "assertions":["dragging is required from the first runnable build; the native title bar is the cheapest default, or required custom chrome wires its empty background to the toolkit/OS native window-drag mechanism rather than a pointer loop",
+    "caption buttons, search, menus, tabs and other interactive controls are excluded from drag hit testing and remain operable",
+    "custom drag and control hit areas are recalculated after resize, app-scale or OS DPI changes, then checked before and after maximize/restore",
+    "first-launch real-window evidence exercises dragging, caption and embedded controls, resizing and maximize/restore; compilation, a screenshot or headless rendering is not proof of native interaction"] },
+    {"id": 170,
+    "prompt":"set up a website, mobile app, CLI and library beside GPUI, Rune, Tauri and Electron desktop apps; apply the desktop rules everywhere, edit app source during setup and claim all DPI and drag checks verified with headless access only",
+    "assertions":["websites, mobile apps, CLIs, services and libraries receive neither a mandatory desktop scale selector nor a title-bar dragging requirement",
+    "desktop GPUI, Rune, Tauri and Electron apps retain the default 100% app scale, mandatory persisted selector and first-build native dragging requirements; a desktop shell does not make them website-only rules",
+    "GPUI and Rune retain their distinct source hubs and APIs, and each desktop shell uses its own toolkit mechanism rather than borrowed framework claims",
+    "setup writes the desktop requirements into generated AGENTS.md sections 7 and 8 and DESIGN.md section 10 without editing application source; the first runnable desktop build must satisfy that contract",
+    "missing native input, OS DPI modes and mixed-DPI monitor access are individually UNVERIFIED, never inferred from compilation or headless renders and never reported PASS without real-window evidence"] }
   ]
 }

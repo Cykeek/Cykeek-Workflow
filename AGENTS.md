@@ -38,7 +38,7 @@ Reference library: D:\Coding\cykeek
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 27 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 167 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 170 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -96,7 +96,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Commit, amend or push | `references/agents.md` § Git | a commit nobody asked for, a push nobody asked for |
 | Change the versioning rule, a bump or a release tag | `references/code.md` § Versioning | a bump decided by the size of the diff, or one version typed into five files |
 | Change the ui-sdk hub, a component rule or an agent-ready rule | `references/ui-sdk.md` § Paths, § Agent-ready | a bare `<input>` or a `role=` div next to an installed package, or an interface with no agent test |
-| Change the window card, a viewport rule or a responsive finding | `references/design.md` § Window, § Responsive | a re-probe per capture, or a resize to make the screenshot agree |
+| Change desktop app scale/title-bar requirements, the window card or responsiveness | `references/design.md` § Window, § Responsive; Windows mechanics: `references/windows.md` § Design in XAML | forced OS scaling, disabled DPI awareness, deferred first-build dragging, a re-probe per capture or a resize to match a screenshot |
 | Change a glass surface, its bevel, or a "make it Apple-like" answer | `references/glass.md` § Gate, § Apple scope; custom optics: § Bevel, § Material | glass in Apple's content layer, or a custom optical recipe called an Apple specification |
 | Change a container, pipeline, manifest, deploy, environment, secret or doc rule | `references/infra.md`, `references/integrations.md` | a pipeline without the gate, or a key outside a secret manager |
 | Change structured logging or software evidence gates | `references/infra.md` § Logging, `references/code.md` § Runtime evidence | secrets/payloads in logs, protocol stdout damage, or unread logs called PASS |
@@ -177,6 +177,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a commit, version bump or release | `git log -1 --format=%B` read back: one idea, why in the body, no trailer, still unpublished; the surface named, the delta classified, one source of truth, and the file, tag, changelog and artifact carrying the same string |
 | a Rust borrowck fix or an FFI boundary | the `E0xxx` named, the fix restructuring ownership rather than cloning, the four commands quoted, and every `unsafe` block cited by ID |
 | a viewport or responsiveness finding | the window card named with its DPR and theme, one card id reused across every case, and a re-measure only after the process, size, zoom or theme changed |
+| desktop software/app scale and dragging | required generated AGENTS.md §§7–8 and DESIGN.md §10; fresh-profile 100% app zoom, Settings > Display selector (100/125/150/200%, persisted choice/reset), OS DPI recorded separately and preserved; first runnable window title-bar drag with controls excluded and caption/embedded controls working after scale/resize; real-window proof, missing capability UNVERIFIED; never impose on web/mobile/CLI/services/libraries |
 | a skill activation | the init line names `name@version` and the hub section, `.cykeek/verify/skills.md` holds the row, and no command ran before the capability check |
 | an absorbed skill | its ledger row names the destination section, the section's source comment counts it, and the routing row names it as depth only |
 | a glass surface | the gate answered, the backdrop marked and readable, the bevel profile quoted, contrast measured over the rendered backdrop, and the reduced-transparency and no-WebGL2 fallbacks captured |
