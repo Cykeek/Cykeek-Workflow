@@ -216,11 +216,11 @@ Five steps, in this order, every time.
 | --- | --- | --- |
 | Status | `git status --short` — every path accounted for | a file changed that no rule names |
 | Group | one group per logical change, ordered by dependency | a group exists only to make the diff smaller |
-| Stage | `git add <paths>`, explicit, never `-A` blind | a secret, `.env`, build output, dependency folder or a cykeek file appears |
+| Stage | `git add <paths>`, explicit, never `-A` blind | a secret, `.env`, build output, dependency folder or `.cykeek/` artifact appears |
 | Message | subject, blank line, why | the body needs "also" |
 | Commit | `git diff --check`, then commit or amend | the check reports whitespace damage |
 
-Stage the project's own source, and nothing else. `AGENTS.md`, `DESIGN.md`, `HEARTBEAT.md` and `.cykeek/**` are local by design — one `cykeek` block in the project's `.gitignore` names all four — so they never appear in a staged set. A project that wants them in history makes that a decision rather than a habit: record it in `HEARTBEAT.md`, remove the block, then stage them deliberately. Never stage `node_modules`, build output, logs, editor state, or a file forced in with `-f` — convenience is not a decision.
+Stage authorized project source and documentation, including shared `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md`, after the same secret review. `.cykeek/` task artifacts remain ignored/local; the managed `cykeek` ignore block names `.cykeek/` plus `!AGENTS.md`, `!DESIGN.md`, `!HEARTBEAT.md` so the contracts are trackable (`process.md` § Setup). Report effective ignore conflicts outside that block with a proposed diff; never silently edit user rules, force-add, untrack files or infer commit/push permission. Never stage `node_modules`, build output, logs or editor state.
 ### The message
 
 The subject says what the tree does after the commit; the body says why it had to.
@@ -294,7 +294,7 @@ A hit is removed with `git commit --amend` before the commit is reported — no 
 - `--force`, `--no-verify`, or a rewrite of published history.
 - A branch created or switched without being asked.
 - An agent in `%an`, `%ae`, or any trailer.
-- Secrets, `.env`, build output, dependencies, editor state.
+- Secrets, `.env`, build output, dependencies, editor state or `.cykeek/` artifacts.
 - A message that describes the diff instead of the reason.
 
 <!-- source: merged from orchestration.md, research.md and git.md — their sources: delegate_task, task_status, task_cancel, prototype-review discipline · vendor documentation, GitHub code search, the session's search and image tool contracts · kernel commit conventions (Linus Torvalds), Conventional Commits critique, agent-produced git attribution trailers -->

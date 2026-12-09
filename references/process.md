@@ -109,20 +109,20 @@ The ledger keeps the detail; this keeps the address. After a compaction, a retur
 
 **The version.** The card's `Card v1 · <date>` is the contract's version. A promotion inside the markers bumps it; a refresh that changes nothing does not. The manifest carries the number the file holds at that date, so a receipt citing a lower version is stale and the read comes first.
 
-**Refresh.** Diff the disk against the manifest: a different line count, an older version, or a date older than the last promotion is the stale row. Re-cut that row, report it, ask only about facts that moved, and change nothing else. Twice in a row produces no diff.
+**Refresh.** Diff the disk against the manifest and the current sharing block: a different line count, older version/date or legacy ignore block is stale, even when contract rows match. Re-cut only stale rows/the owned block, report them, ask only about changed facts. Twice in a row produces no diff.
 
-**The locality block — the four artifacts are the machine's, not the repository's.** Setup appends one marked block to the project's `.gitignore`, creating the file if absent and replacing the block in place if the markers already exist; never a line outside them. Named paths, never `*.md` — `README.md` and every project document sit outside this decision:
+**The sharing block — contracts belong in Git, task artifacts stay local.** Setup appends one marked block to the project's `.gitignore`, creating it if absent or replacing a legacy block in place; never edit outside the markers. Explicit exceptions keep `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` trackable even after `*.md`; unrelated `README.md`/docs ignore behavior stays unchanged:
 
 ```
 # >>> cykeek >>>
-AGENTS.md
-DESIGN.md
-HEARTBEAT.md
 .cykeek/
+!AGENTS.md
+!DESIGN.md
+!HEARTBEAT.md
 # <<< cykeek <<<
 ```
 
-If one of the four is already tracked, the rule cannot untrack it: the setup report names the path and `git rm --cached` stays the user's. A project that wants the contract in history removes the block and records the decision in `HEARTBEAT.md` — the block gone, never bypassed with `-f`. The block is its own record; the manifest carries no row for it.
+Refresh removes old positive contract ignores only inside this block; already-tracked contracts remain tracked. Verify effective rules with `git check-ignore --no-index -q`: exit 0 for `.cykeek/verify/probe`, exit 1 for each contract; other exits fail. `git ls-files -- .cykeek` must be empty: ignore cannot hide tracked artifacts. A later/global rule or tracked `.cykeek/` path blocks handoff: name the rule/path and propose a scoped fix, never silently change outside-marker rules, force-add or run `git rm --cached`. Share sanitized contracts with ordinary source only when a commit/push is authorized. The block is its own record, not a manifest row.
 
 **The tree — `.cykeek/`, nine entries.** `state.md`, `manifest.md`, `verify/`, `context/`, `research/`, `components/`, `decisions/`, `runs/`, `tmp/`. Everything that is not source lands in one of them, which is why `git status --short` stays clean through a build, a log and six screenshots; `tmp/` is empty at close. `workspace.md` § The tree holds the naming rule, the retention rule and the seven checks that a workspace is clean.
 
@@ -142,7 +142,7 @@ If one of the four is already tracked, the rule cannot untrack it: the setup rep
 | 6 | pointer and manifest | one contract version; the live task has a ledger file | resume is broken |
 | 7 | idempotent | the same generation produces no byte difference | the generation is unstable |
 | 8 | outside the marks | a merged file's text outside the markers is unchanged | the user's text was touched; restore it |
-| 9 | locality | the `cykeek` block appears once and `git check-ignore` answers yes for all four paths | a contract file can be committed; fix the block |
+| 9 | sharing | one `cykeek` block; `git check-ignore --no-index` says no for three contracts, yes for `.cykeek/verify/probe`; `git ls-files -- .cykeek` empty | hidden contract, tracked/local artifact or conflicting rule; report/fix within ownership |
 
 `class: non-visual` marks the `DESIGN.md` rows `n/a` by name, never by silence. The table is the artifact: `.cykeek/verify/workspace.md`, twenty lines, dated, one verdict per row.
 

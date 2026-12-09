@@ -101,7 +101,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change a container, pipeline, manifest, deploy, environment, secret or doc rule | `references/infra.md`, `references/integrations.md` | a pipeline without the gate, or a key outside a secret manager |
 | Change structured logging or software evidence gates | `references/infra.md` § Logging, `references/code.md` § Runtime evidence | secrets/payloads in logs, protocol stdout damage, or unread logs called PASS |
 | Change the skill-initialization protocol | §15, `SKILL.md` routing row | an activation with no version or no hub section |
-| Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | a `*.md` wildcard, or an ignored `README.md` |
+| Change what a project's `.gitignore` hides | `references/process.md` § Setup, `references/agents.md` § Git | an ignored contract file, a new `*.md` wildcard, a tracked `.cykeek/` artifact or a silent outside-marker edit |
 | Reverse-engineer software or supplied artifacts | `references/rea-targets.md`, then the named REA hub | an unauthorized target, an unbounded run, or an inferred API claim |
 | Preserve or compare REA investigation evidence | `references/rea-evidence.md` § Record identity, § Coverage, § Claims | absence/equivalence from partial evidence, or cleanup inferred from cancellation |
 | Capture or replay a desktop/web task for an agent environment | `references/rea-environments.md` § Consent, then the relevant section | credentials in chat, unconsented state, or a replay claim without a fresh witness |
@@ -142,7 +142,7 @@ A change is done when: SKILL/README agree, counts/evals/caps/mirror pass, indepe
 - Leave a stale count in prose — "twelve files" after the thirteenth lands is a bug.
 - Commit or push without being asked, or push twice for one instruction.
 - Stack a second commit on a follow-up edit, or let an agent sign the message.
-- Commit a project's cykeek files — `.cykeek/` and the generated `AGENTS.md`, `DESIGN.md`, `HEARTBEAT.md`. They are local by design; this repo's own contract files are the exception.
+- Commit `.cykeek/` artifacts. `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` are shared project contracts: keep them trackable and include sanitized changes in authorized commits; never automatically commit or push.
 
 ## 10. Heartbeat
 
@@ -182,7 +182,7 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | an absorbed skill | its ledger row names the destination section, the section's source comment counts it, and the routing row names it as depth only |
 | a glass surface | the gate answered, the backdrop marked and readable, the bevel profile quoted, contrast measured over the rendered backdrop, and the reduced-transparency and no-WebGL2 fallbacks captured |
 | an interface an agent drives | every snapshot label present, a bare input or button reported as the finding, and the agent test run beside the measured window |
-| the workspace stays local | `git check-ignore -q .cykeek/verify` exits 0 in a set-up project, and `git status --short` lists no cykeek path |
+| contracts shared, artifacts local | `git check-ignore --no-index -q` exits 1 for AGENTS.md/DESIGN.md/HEARTBEAT.md, 0 for `.cykeek/verify/probe`; `git ls-files -- .cykeek` empty; status may list contract changes, never local task artifacts |
 | an agent can work from `AGENTS.md` alone | its `Reference library:` line names an existing folder, and every active routing row's `references/...` path opens from there without loading `SKILL.md` |
 | English-only workspace communication | pre-send/pre-accept checks after compaction/restarts; drift returned to same worker; scoped explicit override propagated; quotations/raw evidence/localization intact |
 | runtime/log evidence | isolated dev target/readiness/query, revision/run/correlation, success/safe failure, redaction/concurrency, real exit codes; unreadable/stale evidence blocks PASS |

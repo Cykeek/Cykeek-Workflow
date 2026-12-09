@@ -4,7 +4,7 @@
 
 ## The tree
 
-`.cykeek/`, nine entries and no more. Everything the session produces that is not source is here, which is why `git status --short` can stay clean while a build, a log and six screenshots happen.
+`.cykeek/`, nine entries and no more. Local task artifacts live here, keeping builds, logs and captures out of `git status --short`; shared `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` are project documentation outside it and may appear in status.
 
 ```
 .cykeek/
@@ -62,7 +62,7 @@ Executable work uses an isolated development target with observed readiness and 
 
 ## Never
 
-- An artifact in the project root, in `src/`, in `dist/`, or anywhere a commit could pick it up. The four cykeek files are ignored by design; a screenshot beside them is not.
+- A task artifact in the project root, in `src/`, in `dist/`, or anywhere a commit could pick it up. `.cykeek/` stays ignored/local; shared `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` are project documentation, not task artifacts.
 - Build output copied out of `target/`, `dist/`, `node_modules/` or `.next/`. The binary stays where the toolchain put it; only its path is written down.
 - An artifact with no indexed ownership/disposition. An orphan is not accepted evidence or deletion permission; apply § Cleanup, never remove a cited producer or witness blindly.
 - Raw command output without an exact command/revision/run identity in its header or index; never prepend a command line to JSON events or protocol stdout.
@@ -110,7 +110,7 @@ Executable proof requires the run and inspected fresh events; visual proof addit
 
 Seven measured checks, independently verified before close — the artifact half of the setup proof:
 
-1. `git status --short` names no artifact.
+1. `git status --short` names no `.cykeek/` artifact path; shared `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` changes are allowed and accounted for.
 2. Every retained artifact is indexed with owner/reason/release condition; cited paths exist or carry explicit pruned records, no broken links.
 3. One ≤12-line `index.md` per run; revision/run/round, log query/findings and measured window agree with its evidence.
 4. `tmp/` has no disposable scratch; retained evidence is indexed at a stable path, or close is blocked.
