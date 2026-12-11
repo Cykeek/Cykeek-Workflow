@@ -4,7 +4,7 @@
 
 ## The rule
 
-The transcript is a cache; the record is on disk and is read back by name. A session that re-reads what a previous one settled pays twice for one answer, and every file pasted into a context is paid for again on every later turn. So the expensive reading is done once, compressed to fifteen lines, and the fifteen lines are what the next reader — a worker, a later round, a later session — actually opens.
+The transcript is a cache; durable decisions live on disk, read by name. Compress expensive reading into <=15-line chunks with provenance and freshness, not copied files. Audit-only is the exception: evidence stays in the reply, no chunk/index/map writes, write probes or subagent dispatch. Reduced reading is not measured token/cost savings without telemetry.
 
 ## The chunk
 
@@ -13,6 +13,7 @@ The transcript is a cache; the record is on disk and is read back by name. A ses
 ```
 chunk: <slug> · <date> · <owner>
 read: <path:line>, <path:line> — at most five
+inputs: <content identity/instruction boundary; coverage partition link>
 settled:
 - <what is now true, one clause>
 - <what is now true, one clause>
@@ -21,7 +22,7 @@ reuse: <the row or task that reads this next>
 cost: <n> files, <n> lines
 ```
 
-`read` names where each claim came from, at line precision. A claim with no source is a rumour and belongs in `open:` with what would settle it, not in `settled:`. Three settled lines is the cap: a fourth is its own chunk. `open:` is never blank — a chunk with nothing open has finished its task and says `none — closed`, which is also how a later session knows not to reopen it. `reuse:` is the token argument written down: it names who pays fifteen lines instead of three hundred.
+`read` gives line-precise provenance; unsourced claims belong in `open:` with the missing check, never `settled:`. At most three settled lines; further detail is a linked partition or another chunk. `inputs` records observed content/instruction identity, including relevant local/untracked files; a base commit/count/date alone is insufficient. `open` names exclusions/unknowns or `none — closed` only for this scope. `reuse` names the consuming row, never a universal understanding claim.
 
 ## The index
 
@@ -33,25 +34,25 @@ cost: <n> files, <n> lines
 - <slug> · <one clause> · stale — re-check <path:line>
 ```
 
-The index is the only context read by default. It is a directory, not a summary: a line that needs a second line to be understood is a chunk nobody will open.
+The index is the only context read by default: addresses/status, not a summary or raw inventory. Setup's <=40-line `.cykeek/verify/workspace-map.md` links coverage partitions under existing `verify/` and decision chunks here; ordinary work opens only its relevant chunk/partition (`process.md` § Setup). Do not inflate boot/index with inventory, schemas or nested instructions.
 
 ## Write
 
-Write a chunk when a task read three or more files, one hub, or one web page; when a worker returns; when a gate takes more than one round; or before a turn long enough that a compaction would lose it. Write it before the work continues, never after — a summary written from the memory of a memory is fiction, and it will be trusted.
+Outside audit-only, write a chunk after substantive multi-file/hub/web reading, worker return, multi-round gate or before compaction risks losing a decision. Respect writer ownership and setup's brief-before-records gate; workers assigned read-only return cited facts for the orchestrator to persist. Partition inventories stay under `verify/`, not in chunks; chunks carry decisions/provenance, never secret/binary/vendor/dependency contents.
 
 ## Read
 
 - Orient reads the index only. `state.md` says what is in flight; the index says what is already known.
 - Route reads the index, then at most one chunk — the one whose slug matches the row being worked.
-- A `live` chunk retires its hub for the area it covers. Opening the hub anyway is a rule violation, not diligence; the chunk cites the lines that mattered.
-- A `stale` chunk names the single file to re-check. Re-check that file, rewrite that line, keep the chunk — do not reopen the topic.
-- Never read the index to refresh it, and never read every chunk before starting. If the index is longer than twelve lines, two chunks are stale.
+- A `live` chunk retires its hub only for unchanged covered inputs. Check current identity/instruction scope; changes invalidate dependent claims/chunks and affected map/contracts, not every topic.
+- A `stale` chunk names affected inputs to re-read. Refresh their claims/line provenance and dependencies only; equal line counts/clean Git cannot prove unchanged content. Unchanged setup refresh leaves contract/map bytes unchanged; session evidence updates separately.
+- Never reopen every chunk to refresh the index. Keep it <=12 lines by linking coverage partitions or archiving superseded chunks, never by falsely marking current evidence stale.
 
 ## Fork
 
-Any read heavier than the chunk cap runs in a worker. The assignment is the question plus the paths; the return is the fifteen-line chunk and the eight-line outcome (`agents.md` § Caps). The orchestrator never imports a worker's raw reading — the chunk is the interface. That is the whole trade: the worker pays for the files once, the orchestrator pays fifteen lines every time, and the files never enter the parent's context at all.
+Fork heavy independent reading when capability is proven and delegation fits, not merely because input exceeds fifteen lines. Setup may use bounded inline detection; optional disjoint scan workers stay <=3, one orchestrator owns contracts/map/ledger. Assign question/paths, instruction boundaries, exclusions and finite output bound; return <=15-line cited chunk plus <=8-line outcome, not raw reading. Read-only workers return facts without writing; no nested dispatch by default.
 
-This is also how a subagent earns its cost. A worker whose return is a paragraph and a pasted diff has moved tokens, not removed them; a worker that returns a chunk plus a measured outcome has removed them.
+Audit-only uses bounded inline reads, zero writes/write probes/dispatch probes/dispatch, reports limits without independent acceptance; task-relevant read-only connection checks remain allowed. Explicit `run it serially` resolves required serial work; review stays independent or acceptance UNVERIFIED. Independent reads may run concurrently; dependencies/shared tabs/documents/files/builds/rate-limited side effects serialize (`process.md` § Discovery). Inventory pagination/truncation must resolve before whole coverage claims; the map records indexed-only/excluded/blocked areas, not deep-read-all fiction.
 
 ## Cache
 
@@ -62,10 +63,11 @@ This is also how a subagent earns its cost. A worker whose return is a paragraph
 | stable std or language API | 30 days | it does not move between patch releases |
 | a crate's docs and examples | 7 days | a minor release changes the answer |
 | release notes and a changelog | 365 days | history does not change |
-| the project's lockfile, config or source | 0 | always read the disk; a cache here is a lie |
+| the project's lockfile, config or source | 0 | check current content identity; reuse only unchanged scoped claims |
 | a measured window card | the browser process | a resize, a zoom or a theme change replaces it; a kill is the expiry |
+| tool schema recipe / operation proof | current session/resource | recipe mechanics reusable; reconnect/schema/auth/resource/ref change invalidates affected live evidence |
 
-A stale card re-checks one claim, not the topic: the nine slots stay, one line changes, and the date moves. A card rebuilt from scratch because it aged is the expensive way to do nothing. The window card (`design.md` § Window) is the harness's version: read before every capture, rebuilt only when its process, size, zoom or theme changed.
+A stale card re-checks affected claims, not the topic. The window card (`design.md` § Window) refreshes when process/size/zoom/theme changes. `verify/tools.md` recipes keep exact served paths/schemas/gates, never reusable live IDs/refs; revalidate before calls. Connection evidence proves no other operation; unproven planning may be gated, first authorized operation/result/readback supplies proof. No unsafe write retry to refresh a cache.
 
 ## Budgets
 
@@ -74,16 +76,18 @@ A stale card re-checks one claim, not the topic: the nine slots stay, one line c
 | the boot — `AGENTS.md`, `HEARTBEAT.md`, `state.md`, `context/index.md`, `capability.md` | 318 lines, once |
 | one hub, at the sections the routing row names | 300 lines |
 | one chunk · the index | 15 lines · 12 lines |
-| the orchestrator's own reads per round | 60 lines |
+| the orchestrator's own reads per round | 60 lines per bounded slice, never an inventory-coverage cutoff or mandatory fork |
 | live chunks per task | 5 — the sixth means the task is two tasks |
+| setup workspace map / coverage detail | 40-line linked map; paginated partitions under `verify/`, never boot/index expansion |
 
 ## Never
 
-- A transcript summary in chat where a chunk file belongs.
+- A transcript summary instead of a durable chunk, except audit-only's required reply-only evidence.
 - A chunk with no `read` line, or a `settled:` claim the sources do not carry.
 - A chunk that copies a hub, a file, or a diff instead of citing it.
 - Re-reading a hub a `live` chunk covers, or every chunk before starting.
 - Pasting search results, a whole file or a diff into the transcript when a `path:line` would do.
 - Letting a worker's report carry its raw reading. The chunk and the measured outcome are its report.
+- Token/cost/100% efficiency claims without telemetry, or complete coverage from capped inventories.
 
-<!-- source: actionbook/rust-skills (MIT) — docs/context-optimization.md, skills/meta-cognition-parallel, cache/config.yaml, agents/docs-cache.md; token discipline from references/process.md § Discovery and the write path, and the caps in references/agents.md -->
+<!-- source: actionbook/rust-skills (MIT) — docs/context-optimization.md, skills/meta-cognition-parallel, cache/config.yaml, agents/docs-cache.md; token discipline from references/process.md § Discovery and the write path, caps from references/agents.md; scoped content identity, optional setup forks, audit-only evidence, coverage partitions and recipe freshness: original Cykeek onboarding/tool contract -->

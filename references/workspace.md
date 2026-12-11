@@ -10,7 +10,7 @@
 .cykeek/
 ├── state.md          10   the pointer: task, gate, ledger, next
 ├── manifest.md       12   what setup wrote, at which version
-├── verify/           40   task ledgers · capability.md · tools.md · skills.md (320) · architecture.md
+├── verify/           40   task ledgers · workspace-map.md · coverage partitions · tools.md recipes · capability.md · skills.md (320) · architecture.md
 ├── context/          12   the index · then one 15-line chunk per workstream
 ├── research/         25   one card per unknown technology
 ├── components/       60   one spec per component
@@ -20,6 +20,12 @@
 ```
 
 A file fitting none belongs in `decisions/`, or nowhere. Activation rows live in `verify/skills.md`; move legacy `.cykeek/skills.md` preserving every row, never overwrite existing history. English-only workspace prose survives compaction/restarts; preserve quotations, identifiers, raw evidence and requested localization. Only scoped explicit user overrides change language; record/propagate them and check before sending/accepting.
+
+Setup records begin only after the brief; audit-only creates nothing, keeps evidence/findings/limits in its reply, no write/dispatch probes or cleanup dispatch. One orchestrator writes contracts/map/ledger; bounded independent scans may return cited facts after capability proof, <=3 workers, no source moves (`process.md` § Setup).
+
+`verify/workspace-map.md` is a <=40-line map linking detailed coverage partitions under existing `verify/` and <=15-line decision chunks under `context/`. Partitions record canonical boundary/scoped instructions, safe inventory method/pages, `path:line` provenance, content identities including local/untracked inputs, inspected/indexed-only/excluded/blocked areas and unknowns. Exclude secret/binary/dependency/generated/vendor contents; no link/junction/submodule escape. Resolve pagination/truncation before whole-boundary claims; inventory is not deep inspection. Keep raw inventories out of boot/index. Content-aware refresh updates affected owned sections only; unchanged refresh leaves map/contracts byte-identical.
+
+`verify/tools.md` holds compact exact-schema recipes, permissions/prerequisites, session/resource scope, connection versus operation evidence and invalidation (`process.md` § Discovery). Plans may cite unproven operations with explicit gates; first authorized result/readback proves them. No dummy writes, guessed paths, unsafe mutation retries or global proof from connection. Reconnect invalidates affected live evidence; preserve history as history. Missing telemetry means no token/cost/100% efficiency claims.
 
 ## Runs
 
@@ -77,7 +83,7 @@ Executable work uses an isolated development target with observed readiness and 
 
 ## Cleanup
 
-**Automatic, bounded, independently checked.** After testing/review, and again after acceptance releases evidence, the orchestrator dispatches cleanup within an available worker slot, only after all writers/readers of those paths finish. An empty allowlist is a recorded no-op. When subagents are unavailable, require explicit `run it serially` approval; never silently self-approve cleanup.
+**Automatic, bounded, independently checked.** Outside audit-only, after testing/review and again after acceptance releases evidence, the orchestrator dispatches cleanup in an available slot after path readers/writers finish. An empty allowlist is a recorded no-op. Missing subagents require explicit `run it serially`, never self-approved cleanup. Audit-only writes/dispatches/deletes nothing; report existing artifact gaps and read-only limits instead, no independent acceptance claim.
 
 | Assignment context | Must name |
 | --- | --- |
@@ -110,12 +116,12 @@ Executable proof requires the run and inspected fresh events; visual proof addit
 
 Seven measured checks, independently verified before close — the artifact half of the setup proof:
 
-1. `git status --short` names no `.cykeek/` artifact path; shared `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` changes are allowed and accounted for.
-2. Every retained artifact is indexed with owner/reason/release condition; cited paths exist or carry explicit pruned records, no broken links.
+1. With Git, `git status --short` names no `.cykeek/` artifact; shared contract changes are accounted for. Without Git, record reasoned n/a and compare scoped filesystem baseline, never initialize Git or invent proof.
+2. Every retained artifact/map partition/tool recipe is indexed with owner/reason/release condition; paths/provenance/content identities remain valid or explicitly stale/pruned, no broken links.
 3. One ≤12-line `index.md` per run; revision/run/round, log query/findings and measured window agree with its evidence.
 4. `tmp/` has no disposable scratch; retained evidence is indexed at a stable path, or close is blocked.
 5. Exact cleanup paths/bytes match the allowlist; protected dependencies/evidence remain; links/diff/relevant smoke check pass.
-6. The project's `.gitignore` block still names `.cykeek/` — a block edited away is the one failure that survives a clean sweep.
+6. The project's managed `.gitignore` block still names `.cykeek/`; no-Git sharing checks are reasoned n/a (`process.md` § Setup). Audit-only proposes fixes without changing the block.
 7. No build output was copied anywhere.
 
 A red verdict is not a note for later: it is the task's close, blocked.
@@ -128,4 +134,4 @@ A red verdict is not a note for later: it is the task's close, blocked.
 - A GUI window is a viewport like any other: one capture per case, at its width, named by the V table (`code.md` § Rust, then the capture rule above).
 - A backtrace is evidence: retain the safe/redacted full output under the run, cite the error and relevant frames; apply the same ownership, release and cleanup rules.
 
-<!-- source: folder discipline from references/process.md § Setup and references/agents.md § Caps; artifact naming from the V-case loop in SKILL.md § Visual tests; Rust build and target conventions from morganlinton/BeautifulRust (MIT) § 9 and actionbook/rust-skills (MIT) — cargo workspace, target layout; development-run identity, evidence separation, retention and bounded independent cleanup are original workflow synthesis -->
+<!-- source: folder discipline from references/process.md § Setup and references/agents.md § Caps; artifact naming from the V-case loop in SKILL.md § Visual tests; Rust build and target conventions from morganlinton/BeautifulRust (MIT) § 9 and actionbook/rust-skills (MIT) — cargo workspace, target layout; development identity, evidence separation, retention, bounded cleanup, onboarding coverage/map and scoped tool recipes are original Cykeek workflow synthesis -->

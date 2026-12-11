@@ -18,24 +18,24 @@ Three files, each with one job:
 
 ## Start here
 
-No `AGENTS.md`: run **Part 1**, seven phases, then stop. Otherwise read `AGENTS.md`, `HEARTBEAT.md` status and pending, then **Part 2**. Agent-authored replies, progress, questions, plans, workspace prose, assignments and outcomes are English-only across sessions, compaction and worker restarts. Preserve caller quotations, identifiers, paths, raw evidence and requested product/localization content; never infer a communication-language switch from them. Only an explicit user override changes it; record scope, propagate it to workers, check before sending, return a drifting report to its worker before acceptance. Outcome first; decisions/blockers only, no routine narration, log dumps or invented progress percentages; use compact tables for multiple phases, statuses or metrics.
+Setup/onboarding, absent or stale contracts: **Part 1**; existing contracts alone do not imply a current map. Ordinary work: read `AGENTS.md`, `HEARTBEAT.md` status/pending, then **Part 2**. `Audit only` is read-only: report gaps/proposed changes, no records, probes that mutate, or generated contracts. Agent-authored replies, progress, questions, plans, workspace prose and worker reports are English-only across restarts. Preserve quotations, identifiers, paths, raw evidence and requested localization. Only explicit scoped user overrides change this; record/propagate them, check before sending/accepting, return drift. Outcome first; decisions/blockers and compact evidence tables, no routine narration, raw dumps or invented metrics.
 
 ## Preflight — before anything else
 
-Runs on every invocation, in both parts, before a question is asked and before a file is written. Six checks, one pass, in this order; check 4 runs immediately before the first dispatch. The first hard failure ends the turn.
+Runs on every invocation before questions/writes: model and required read-only checks first; write proof waits for an authorized edit, subagent proof for first dispatch. Audit-only skips write/dispatch probes. Six checks, required gaps only; the first hard failure ends the turn.
 
 | # | Check | Evidence | If missing |
 | --- | --- | --- | --- |
 | 1 | Reasoning | the model id, plus whatever the harness reports about a reasoning or thinking mode | **STOP** |
 | 2 | Image input | one bounded probe: load a small image and read it back. The tool existing proves nothing about the model | **STOP** |
-| 3 | Render path | catalog scan for preview, navigate or screenshot, then one smoke call. A dev server the tool cannot reach is not a render path | **STOP** for a visual class, ask otherwise |
-| 4 | Subagents | one bounded proof: spawn a child with a one-line task, read its status, cancel it. The shape is any tool that does those three; the tool existing proves nothing | **STOP** at that dispatch — this workflow splits work across agents, and a harness that cannot spawn one runs a different, weaker pipeline. Ask for a harness that can, or the explicit sentence `run it serially`. Setup never splits, so it records `deferred` and finishes. A session that dispatches nothing has skipped gate 4, not chosen inline |
-| 5 | The rest of the surface | research (search, fetch, image), MCP servers, the shell | ask once, in one message |
-| 6 | Write path | first the line `AGENTS.md` already carries; else the edit tool by shape (`write\|edit\|create\|patch\|str_replace`), else the OS primitive for this shell, proved by one scratch write and a read-back | **STOP** — no file can be written |
+| 3 | Render path | discover relevant schemas; connection status alone proves no navigation/capture. Verify target reachability/readback before visual claims | **STOP** for a required visual route; non-visual records n/a, unused tools stay unverified |
+| 4 | Subagents | one bounded task/return plus lifecycle contract; verify release on the probe, never infer resource cleanup | **STOP** at a required dispatch if absent; ask capable harness or exact `run it serially`. Independent heavy setup scans may split, <=3 workers; one orchestrator owns contracts. No dispatch means `deferred`, not proven |
+| 5 | The rest of the surface | filter the supplied session catalog/MCP namespaces; discover only task-relevant schemas and prerequisites, no blanket probing | ask once for required gaps only; unused services do not block |
+| 6 | Write path | reuse matching OS path; otherwise discover edit schema, then native fallback. First authorized write/readback proves it; scratch only if no edit tool, after brief. Audit-only defers without writing | **STOP** before required writes if unavailable; audit-only reports limitation |
 
-The OS costs no call: the shell tool and the shape of the cwd answer it. The scratch probe runs only when the catalog has no edit tool; otherwise the first real write is the probe. A recorded path whose OS no longer matches is stale — re-resolve it and replace the line rather than arguing with it. **The model gates are properties of the model, not the session.** The contract assumes a model that reasons over its own evidence and can see a screenshot; without both, the workspace produced is one nobody can trust. The third stop is plainer: a session that cannot write a file cannot write one.
+The shell contract/cwd identifies OS without a probe. Reuse a matching write path, never treat it as current permission; first authorized edit/readback proves it. Scratch only after the brief if no edit tool, never in audit-only; a denial stops rather than trying another writer. Model reasoning/image checks are required; a read-only audit needs no write capability. Required visual claims need actual target evidence, not catalog presence.
 
-**STOP** writes nothing and ends the turn:
+**STOP** writes nothing and ends the turn; audit-only keeps evidence in its reply and skips write/dispatch probes:
 
 ```
 Cykeek will not run in this session: <what is missing>.
@@ -44,7 +44,7 @@ Cykeek will not run in this session: <what is missing>.
 - Fix: switch to a model whose card lists reasoning and image input, then re-run. Nothing has been changed.
 ```
 
-The probe is owed, not waived: setup writes `deferred` and the first dispatch pays it. The harness stop is flatter — one sentence, and it is the whole turn: **This session cannot spawn subagents. Switch to a harness that can, or explicitly say `run it serially`.** That exact sentence is the user's approval; “continue,” silence or other wording is not. Record the deviation in `.cykeek/verify/capability.md` and `HEARTBEAT.md`. Serial work never permits self-grading: obtain an independent reviewer or leave acceptance UNVERIFIED and blocked.
+The probe is owed before any dispatch, including a heavy setup scan; audit-only defers it to preserve read-only scope. The harness stop is: **This session cannot spawn subagents. Switch to a harness that can, or explicitly say `run it serially`.** Only `run it serially` authorizes serial fallback; “continue” or silence does not. Record the deviation in capability/HEARTBEAT/ledger. Serial approval never permits self-grading; obtain independent review or block acceptance as UNVERIFIED.
 
 Name traits, never brands. A model list goes stale; a capability does not. **Ask** is one message for every gap at once, then wait:
 
@@ -54,17 +54,17 @@ Cykeek can run here, with one limit:
 Continue, or change the session first?
 ```
 
-Silence is not yes. A yes becomes an accepted deviation in `HEARTBEAT.md`, never a waiver of Figma design approval. **Pass** is one line — `Preflight: reasoning, vision, preview, subagents (probed or deferred), write path — reached.` — then Phase 0.
+Silence is not yes. Record accepted deviations only when writes are allowed; audit-only reports them. No deviation waives Figma approval or evidence. **Pass** names actual states in one line: reasoning/image proof; render verified/n/a/unverified; subagents probed/deferred; write proven/pending/deferred. Never print a blanket reached/PASS for unused operations. Then Phase 0.
 
-**Record it twice.** `.cykeek/verify/capability.md`, sixteen lines: model, reasoning, image, render, capture, subagents (`probed`, `absent` or `deferred`), research, mcp, shell, os, write, one evidence line per check, and the date — the session's evidence, re-confirmed on every run. The install path resolved at setup goes into `AGENTS.md` as a literal `Reference library:` line in §1 and into `capability.md` as `library: <absolute path>` — the routing rows name `references/...` files that live there, and an agent without that line cannot open them. The proven write path also goes back into the project's `AGENTS.md` §3, as one line after the first successful write: `Write path: <os> · <chain> · <date>`. Find it with `^Write path:`, replace it in place, never append a second one, never write outside the `cykeek:begin` markers. That line is what stops the next session starting over. If the edit to `AGENTS.md` fails, say so once and continue — the capability file still holds it. A hand-written file with no markers is not touched: the line is proposed in one sentence at close instead.
+**Record after the brief on setup, at Orient on ordinary work; audit-only never persists.** `verify/capability.md` <=16 lines: session/date/model, reasoning/image/render/capture, subagents (`probed/absent/deferred`), research/MCP/shell/OS/write, scoped check evidence and resolved `library: <absolute path>`. Advertised tools remain unverified; `verify/tools.md` holds exact task recipes, prerequisites, evidence/invalidation, not a roster of guessed capabilities. Put the library literally in AGENTS §1 `Reference library:`. After successful write/readback replace its one `Write path: <os> · <chain> · <date>` line inside markers; never append duplicates or touch unmarked user text. Failed AGENTS update is reported; capability retains evidence. Reuse recipes, revalidate this session/resource; no stale session IDs/refs as live arguments.
 
 ## Part 1 — Set up a workspace
 
-Seven phases. Run them in order; never skip to writing. This part is one agent's work — each phase consumes what the one before found — so it is never split across workers.
+Seven ordered phases; no writes before the brief. Resolve mode/boundary before broad scans or dispatch; cheap initial detection stays inline. One orchestrator owns contracts; proven independent heavy read-only scans may split afterward, <=3 workers, disjoint scopes, compact cited returns. Audit-only dispatches nothing, writes nothing; report coverage limits, never exhaustive understanding.
 
 ### Phase 0 — Detect, silently
 
-Read the repo before asking a human anything. The filesystem is the first source of truth.
+Detect the supplied/root boundary cheaply before the interview; defer broad inventory until scope is agreed. Then inventory the whole agreed first-party boundary on first setup, new or edited: tracked/untracked paths, hidden config, nested instructions; no Git required. Exclude dependency/generated/vendor/binary/secret contents from deep reads, never follow links/submodules outside scope. Read relevant configs/entries/tests/docs; classify areas inspected, indexed-only, excluded/reason or blocked, recording pagination/truncation. Existing setup checks manifest/state/local edits/content identity first; clean Git is not greenfield. Preserve source; extractions are separate. `process.md` § Setup owns map/coverage.
 
 | Look for | Answers |
 | --- | --- |
@@ -77,17 +77,17 @@ Read the repo before asking a human anything. The filesystem is the first source
 | `app/globals.css`, `styles/*.css` | where tokens live, and the file:line every extracted value cites |
 | `AGENTS.md`, `DESIGN.md`, `HEARTBEAT.md`, `CLAUDE.md`, `.cursor/rules` | existing contract to merge |
 | test runner config, dev scripts, logger config | test/run commands, isolated development target, readable log sink and query method |
-| `git status` | greenfield or live project |
+| Git status, file inventory, existing manifest/map | local edits, new/existing structure, stale evidence; no Git is valid |
 | `app.json`, `expo` dependency | React Native or Expo |
 | browser or preview tools in the catalog | which of navigate, observe, interact, capture exist — see `references/process.md` § Discovery and the write path |
 
-Capabilities come from Preflight, which already ran. The gates left for this phase are about the route: Figma MCP tools in the session, and `node_modules/@ui-sdk/*`. Stop after two hops. A missing config is a fact, not a mystery. A repo with no build and no UI — documentation, a skill, a library — is its own class: say so in one line, and it carries through the brief as `class: non-visual` rather than being forced into a website shape.
+Preflight establishes relevant prerequisites, not universal operation proof. Initial detection stops after two targeted hops, not a silent inventory truncation; scoped inventory later finishes pagination or records incomplete coverage. Missing config is a fact. No build/UI (docs, skill, library) is `class: non-visual`, not a forced website. Figma and installed `@ui-sdk/*` are discovered only when that route needs them.
 
 ### Phase 1 — Interview, in two rounds at most
 
-A form that collects one word per line produces a contract that fits every project and therefore none. The contract is only as good as the problem statement behind it, so ask properly — but once.
+Show detected defaults once: `Setup / Refresh / Audit only`; `whole first-party workspace / named paths`; preference `lowest context / fastest delivery / strongest verification`; delegation `independent heavy scans / run it serially`. Choices change scope/scheduling, never required proof, security or design approval; serial needs that exact approval and independent review. Ask only unresolved decisions; detected stack/constraints/source need corrections, not re-entry.
 
-**Round 1 — five questions, one message.** Open, not multiple choice, each with the detected default attached so a thin answer is still usable.
+**Round 1 — up to five open goal questions, one message with the choices.** Skip answered items; attach detected facts/defaults without inventing stack/design authority.
 
 | # | Question | What the answer changes |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ A form that collects one word per line produces a contract that fits every proje
 | 4 | What should it feel like — a product you would point at, or three adjectives? | design direction and motion budget |
 | 5 | What cannot change — stack, brand, deadline, integrations, people? | constraints, and the rows that get dropped |
 
-Print the detected facts above them in one line, so nothing on the list is already answered, and skip any question the invocation answered itself — `/cykeek a fintech dashboard, screenshot attached` shortens the list to two. Answerable in a sentence each; `defaults` still works, and `unknown` is a valid answer that becomes a stated assumption.
+`defaults` accepts displayed ordinary defaults, never missing authority or approval. `unknown` is a named gap/ordinary assumption; absent/conflicting Figma canvas/system/approval remains blocked. An audit prints findings/proposals and leaves at handoff without generating files.
 
 **Round 2 — only the gaps, at most three questions.** Ask only where the answer changes a decision: the riskiest unknown, the most expensive decision, and what would make them reject the result. Never re-ask what the repo answered. Remaining brief gaps become named assumptions, except missing Figma canvas/system/approval: those block design code and still require the focused question/confirmation at § Figma: the gate, regardless of interview caps.
 
@@ -118,7 +118,7 @@ Risky    <the two decisions that will decide this>
 First    <the smallest thing that proves the direction>
 ```
 
-Three rules. The goal names the problem, not the screen — "contractors cannot tell which invoice is overdue" beats "an invoices dashboard". `Shape` is ordered by dependency, three to five workstreams, one routing row each: it is what makes an agent act on the problem instead of on the request. `First` must be buildable in one pass. A line that cannot be filled says `assumed: ...` rather than staying blank or becoming a question.
+The goal names the problem, not the screen. `Shape` orders three to five workstreams by dependency, one routing row each; `First` is one-pass. Unfilled ordinary facts say `assumed: ...`; missing canvas/system/confirmation stays a blocking gap, never an assumption. Audit-only uses a read-only scope/coverage brief, then inspection/report; it skips Tailor, all writes and persisted proof.
 
 ### Phase 3 — Tailor, so the contract is smaller than a generic one
 
@@ -141,7 +141,7 @@ A marketing prototype must end up materially shorter than a production dashboard
 
 ### Phase 4 — Manifest, then write
 
-Print at most ten lines — files, line counts, active route count, reference profile, the `Unknown` lines as assumptions — then write; do not narrate the content. The three file contracts live in `## What AGENTS.md contains`, `## What DESIGN.md contains` and `## HEARTBEAT.md — the learning loop`; read in that order; the pointer and the manifest beside them are `references/process.md` § Setup.
+Setup/refresh only: print <=10 lines — files/counts/routes/profile, ordinary assumptions and distinct blocking design gaps — then write. Audit-only skips this phase. File contracts live in `## What AGENTS.md contains`, `## What DESIGN.md contains`, `## HEARTBEAT.md — the learning loop`, read in that order; pointer/manifest/map are `references/process.md` § Setup. Never cast missing authority as an assumption.
 
 ### Phase 5 — Apply to the codebase
 
@@ -158,24 +158,24 @@ One absolute rule: **contracts freely, application design writes only after scop
 
 If a hand-written `AGENTS.md` exists, Phase 5 becomes merge: show the block diff, insert, leave everything outside the markers byte-identical.
 
-Re-invocation is a refresh, not a rebuild: diff the disk against `.cykeek/manifest.md` and the current managed ignore block, migrate a legacy block even if the manifest matches, report changed rows, ask only about changed facts, and write only stale rows. A second unchanged run produces no diff.
+Refresh compares current inventory/content identities with the map, manifest and sharing block; line counts/clean Git alone cannot prove freshness. Re-read affected inputs, invalidate dependent chunks, update only stale owned sections, preserve user edits/pending work. A second unchanged refresh produces no contract/map byte diff; session capability evidence refreshes separately.
 
 ### Phase 5.5 — Prove the workspace
 
-Run the nine checks at `references/process.md` § Setup, one line each — verdict, measured value — and write the table to `.cykeek/verify/workspace.md`. A red row stops before the handoff, with the row named.
+Setup/refresh: run nine checks at `references/process.md` § Setup, verdict/measured value each, persist `.cykeek/verify/workspace.md`; a red row stops handoff. Audit-only reports applicable read-only checks in the reply; write/dispatch proof is deferred, never a readiness PASS.
 
 ### Phase 6 — Hand off
 
-Workspace ready, N files written, the check table with its verdicts, the architecture findings, the one route the next task should take, and the single next action. When the audit found a nonconforming feature, that next action is the extraction as Part 2's first task (`references/process.md` § Setup) — one writer, the baseline and untouched paths re-run, the rest of the tree left for later tasks. Setup itself still never splits. Nothing else.
+Show files written (zero in audit-only), checks, scan coverage/exclusions/unknowns, architecture findings, next route/action. Findings specify bounded Part 2 extractions, baseline/untouched-path proof, never setup source moves. Report task-relevant tool evidence separately from advertised/unused capabilities; no universal coverage or efficiency claim.
 
 ## Part 2 — Work in a workspace
 
 Per task, eight gates in order. The sequence, the receipt, the show block and where a gate sends the work back are `references/process.md`; the split is in `references/agents.md`. **Before gate 1, the receipt.** Nothing is written, run or dispatched until one line exists: `Rules: AGENTS.md v<n> · <section cited> · owns: <concept> · refuse: <what> · proof: <check>` (`references/process.md` § Receipt). The card is the top of `AGENTS.md`; the section is cited rather than paraphrased, because a citation you cannot make is a read you did not do. One receipt covers a run of work on one area, refreshed when the area or the goal changes and after any fail, any correction and any returned report. When the file on disk differs from what the receipt cites, the receipt is stale and the read comes first.
 
-1. **Orient** — `AGENTS.md` read, `HEARTBEAT.md` pending, `.cykeek/state.md` read when it exists, preflight passed, the tool manifest written to `.cykeek/verify/tools.md` (`references/process.md` § Discovery), the goal restated in one line: the want and the why, or the one question that answers it. The harness verdict rides with it.
+1. **Orient** — read AGENTS, HEARTBEAT pending and existing state pointer; restate goal/why and scoped preflight states. Record task-relevant exact tool recipes in `.cykeek/verify/tools.md` (`process.md` § Discovery); audit-only keeps evidence in its reply with no writes/dispatch, never a blanket readiness claim.
 2. **Route** — one hub open at its index, named sections only, mode named. New/unconfirmed screens and revisions to confirmed designs first run § Figma: the gate; approved unchanged implementation/restoration needs scoped evidence, pure non-visual/read-only work does not. Triage is `process.md`; unknown technology goes through `agents.md` § Research card, never a pre-approval visual spike.
 3. **Brief** — five lines: what, why, the shape, what it refuses, what proves it. A one-round change skips it and stops once, with the result.
-4. **Contract** — falsifiable assertion or reasoned `none`, owner, independent reviewer, delegation decision (`agents.md` § Contract). Design-code rows cite valid § Figma: the gate evidence in DESIGN profile/task ledger; missing approval blocks code dispatch, not Figma proposal or read-only rows. Parallel independent work, ≤3 workers; inline only trivial/coupled/settled with recorded reason; absent capability requires explicit `run it serially`, never self-grading. Record isolated dev target/run/readiness/log query, cleanup owner/allowlist; tool-dependent rows cite checked `verified` entries in `verify/tools.md`, reconnects re-check, unavailable blocks. One dev/stable row: changes only in dev; tested/reviewed delta promotes to stable; no third build; retain dev until completion/explicit request (`workspace.md` § The loop).
+4. **Contract** — falsifiable assertion/reasoned `none`, owner, independent reviewer, delegation reason (`agents.md` § Contract). Design-code needs valid scoped Figma evidence; proposals/read-only may proceed. Parallel independent work, <=3 workers; inline trivial/coupled/settled with reason, absent capability requires exact serial approval, never self-grading. Record isolated dev/readiness/log query and cleanup allowlist. Tool-dependent rows cite `verify/tools.md` exact schema/permissions/prerequisites; unproven operations are gated, not PASS. First authorized call plus result/readback verifies that operation; connection proves only connection. Reconnect invalidates affected evidence; unavailable blocks. Dev-only changes promote after tests/review to stable, no third build; retain dev until completion/request (`workspace.md` § The loop).
 5. **Slice** — revalidate design approval/source identity before each design-code dispatch/resume; record drift, invalidate affected scope, return to Figma before writes. One writer/file; feature logic in its own module, entry only starts/composes; device access under `hardware/` owns explicit open, bounds, error, teardown (`code.md` § Moments). Bounded rows, delta/retest to same worker, project conventions. Isolated executable target/readable logs; reuse logger/native facility, structured completion events with timing/outcome/correlation/environment/revision/safe context/errors, shared config and operation-local context. No secrets/arbitrary payloads/new dependency by default; preserve CLI stdout (`infra.md` § Logging).
 6. **Prove** — code gate, then Act/Changes/Review/Loop: independent reviewer checks scoped Figma confirmation preceded design code and remained valid on dispatch/resume; reruns assertion, reads fresh correlated success/safe failure logs, investigates errors, repeats check, inspects redaction/concurrent isolation. Stale/missing/unreadable evidence blocks; absent capability UNVERIFIED, not PASS. Docs record reasoned runtime n/a. Visual cases use measured windows; see simplest/riskiest yourself. Keep durable logging, remove only temporary probes.
 7. **Show** — complete the mechanical pass, consume intermediate artifacts, then automatically assign bounded cleanup to an available worker after writers/readers finish (`workspace.md` § Cleanup). Delete only explicitly inventoried task-owned disposables — dead files and obsolete code included — after dependency checks; preserve pending approval captures, unresolved failures, originals, source/tests/assets and protected evidence. Unknown ownership stays. Independently verify cleanup, mark removed links pruned; show the five-line block and one question, then wait. Failed gates return to their named gate.
@@ -201,7 +201,7 @@ These are why a pile of installed skills can be worse than none. Encode them in 
 Twenty-seven files ship beside this one, each an indexed hub: named sections only; a hub past its cap splits. Optional skills are never prerequisites: supported source/static evidence suffices for their mechanics, install nothing. Hard capability/approval gates still block their dependent work; missing Figma access never permits design-code approximation.
 | File | Read it for |
 | --- | --- |
-| `references/process.md` | every task — the eight gates, the receipt, discovery and the write path, the inner loops, triage, dispatch, stops, resume |
+| `references/process.md` | every task — eight gates/receipt; onboarding choices, workspace map/coverage; live tool recipes, scheduling/discovery/write path; loops, triage, dispatch, stops, resume |
 | `references/design.md` | the design gate, then UX and hierarchy, direction, tokens, copy, responsive; the measured window and its card; the system — its source of truth, one change, components |
 | `references/ui-traps.md` | the trap catalogue — 95 behaviour traps in four buckets, each cited by ID |
 | `references/motion.md` | whether to animate, curves, choreography, gestures, the motion audit, cloning a reference |
@@ -233,7 +233,7 @@ Rows name artifacts, not skills; the third column is optional depth, never a pre
 
 | Task | Read | Then, if installed | Never |
 | --- | --- | --- | --- |
-| Any task, before the rest | `references/process.md` § The eight gates, § Receipt | — | starting a domain file instead |
+| Any task; setup/refresh/audit; tool discovery or reconnect | `references/process.md` § The eight gates, § Receipt; onboarding: § Setup; tools: § Discovery and the write path | — | domain first, guessed schemas, source moves during setup, audit writes or catalog presence called verified |
 | "What changed?" or "show me" | `references/process.md` § Stops | — | a summary with no file and no proof |
 | A gate failed, or the user says it is wrong | `references/process.md` § Stops, what sends it back | — | patching until it looks better |
 | "I don't know what it should look like" | `references/process.md` § Triage, Prototype; `design.md` § Figma approval | `prototype`, `frontend-design` | code variants/picker before explicit Figma confirmation |
@@ -354,7 +354,7 @@ Sixteen sections, numbered 0–15, in this order. Cap 240 lines.
 0. **Rules card** — twelve lines: precedence; receipt; code/design gates including hard Figma-first approval for new/unconfirmed screens and design revisions, no design code/prototype/scaffold/tokens before scoped confirmation; English-only prose across restarts, preserve quotations/identifiers/raw evidence/localization, explicit scoped overrides propagated, language checked before send/accept; dev-log/delegation/cleanup/never-list; full re-read at start/compaction/report/fail/correction. Paste into assignments; return language drift.
 1. **Header** — what the file is, precedence of user instructions over the project contract, how to regenerate, and one resolved line `Reference library: <absolute path to the installed cykeek folder>` so every routing row's `references/...` path can be opened from this project without invoking the skill. Resolve it once at setup from the install location and write it literally, never `~/.agents/...` and never a guess.
 2. **Goal and facts** — goal, audience, done, exclusions; stack/versions, scripts, directories, UI/styling/motion, delivery mode, contract version and manifest; software adds development environment, readiness/run command, readable logs/query and cleanup owner; documentation-only records runtime n/a with reason.
-3. **Session start** — this file (240), HEARTBEAT status/pending (40), state (10), context index (12), capability (16), then act. Preflight writes `verify/tools.md`, refreshed on surface change; cite entries. UI/visual/motion reads DESIGN profile/task ledger; revalidate Figma identity/scope/confirmation before each design-code dispatch/resume, record drift and block affected writes. Capability holds verdict; this section holds proven OS/write path, used before probes. Restate goal. Non-visual/read-only inspection and setup contracts may proceed while approval waits.
+3. **Session start** — this file (240), HEARTBEAT status/pending (40), state (10), context index (12), capability (16), then act. Revalidate task-relevant tools for this session/resource; `verify/tools.md` holds exact recipes/checks, connection never proves operations. Ordinary work reads one map chunk; changed inputs invalidate dependents. Restate goal; use proven OS/write path. UI reads DESIGN profile/ledger and revalidates scoped Figma confirmation before design-code dispatch/resume; drift blocks affected writes. Non-visual inspection/pending contracts may proceed; audit-only writes nothing.
 4. **Working loop** — eight gates (`process.md` § The eight gates): orient, route (Figma approval first for design work), brief, contract (approval identity/scope), slice (revalidate/carry evidence), prove (independent gate check), show, close. Fresh correlated software logs independently read; cleanup worker after testing/review and acceptance, no blind deletion. Outcome first; compact phase/status/result/evidence tables, no routine narration/invented metrics. Failed gates return by name; compression never skips approval/proof.
 5. **Routing table** — the active subset, three columns: the task, the `references/` file to open, and what never to do here. One reference per task, opened when its row is reached; a matching skill may be opened afterwards for depth, and its absence changes nothing.
 6. **Ordering rules** — four or five project-specific sequences. Every design change: supplied/existing Figma link else ask canvas link, inspect/reuse system, prepare in Figma, show link/render, iterate to exact scoped user confirmation, persist identity, node spec, code, render/delta, independent recount. No silent file creation or absent/conflicting-system starter invention.
@@ -463,7 +463,7 @@ session: <date> | last pulse: <date> | pending: <n> | promoted this session: <n>
 | `.cykeek/research/<slug>.md` | while an unknown technology is being integrated | 25 lines |
 | `.cykeek/context/index.md`, then one chunk | every session after the pointer, then when its row is reached | 12 lines · 15 lines |
 | `.cykeek/runs/<task>/index.md` and its captures | while a build or a run is open | 12 lines · one capture per case per round |
-| `.cykeek/verify/capability.md`, `.cykeek/verify/tools.md`, `.cykeek/verify/architecture.md` | once per session, written by Preflight; the manifest only when the surface changes, the audit as a diff at setup and after an extraction | 16 lines · one line per task-relevant tool · one line per architecture finding |
+| `.cykeek/verify/capability.md`, `tools.md`, `architecture.md`, `workspace-map.md` | under `.cykeek/verify/`; session/task checks, surface/resource changes; setup map/audit and affected-input refresh, no audit-only writes | 16 lines · one compact recipe/tool · one line/finding · 40-line map linking coverage partitions |
 | rules card / design card | before state changes / visual acts | 12 lines / 12 + version |
 | code gate / lean ladder (`code.md` § Gate, § Ladder) | before code / a multi-line fix | 5 answers / first working rung |
 | design / scroll / fidelity gates (`design.md` § Gate, `motion-stack.md` § The scroll score, `motion.md` § Clone) | before visuals / scroll / clone | 5 / 5 / 3 answers + property rows |

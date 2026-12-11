@@ -13,7 +13,7 @@ This file governs **this repository** — the Cykeek skill itself — not the pr
 4. Agent-authored replies, progress, questions, plans, workspace prose, assignments and outcomes are English-only across compaction/restarts. Preserve quotations, identifiers, paths, raw evidence and requested localization. Only explicit user overrides change scope; record/propagate them. Check before sending/accepting; return language drift to its worker. Never install, edit outside markers, touch unnamed files or ship unverified.
 5. Re-read this whole file when: session start, compaction, a report returns, any fail, any correction.
 
-Card v2 · 2026-12-02
+Card v3 · 2026-12-11
 
 ## 1. What this is
 
@@ -38,12 +38,12 @@ Reference library: D:\Coding\cykeek
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, 27 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 180 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 192 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
 
-Read this file, then `HEARTBEAT.md` for status and pending. State the session's preflight verdict — reasoning, image, render path, subagents — in one line before the first edit; a model without the first two does not work here. There is no `DESIGN.md`: this is a `class: non-visual` repo, and a design system for it would be a file that never earns its lines. Restate the goal in one line before starting.
+Read this file, then HEARTBEAT status/pending. State scoped preflight states before editing: reasoning/image proof, render n/a here, subagents proved/deferred, write proved/pending. Discover task-relevant exact tool recipes; connection proves no other operation. Audit-only keeps evidence in its reply, no writes/dispatch. This repo is `class: non-visual`, no DESIGN.md. Restate goal; setup resolves mode/boundary before broad scans, maps coverage/content identity, never moves source.
 
 Write path: windows · patch → `Set-Content -LiteralPath` with a single-quoted here-string → `git apply` · 2026-12-02
 
@@ -70,7 +70,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change dev evidence, artifact paths, retention, cleanup or the dev/stable build pipeline | `references/workspace.md` § Runs, § The loop, § Retention, § Cleanup | stale/unreadable logs, unowned artifacts, broad deletion, a third build phase, or a dev build deleted without completion or request |
 | Change Figma approval, scaling, launch-window or clone contracts | `SKILL.md` § Figma: the gate, `references/platform.md` § Figma, `references/design.md` § Figma approval, § Window, `references/review.md` § Design review | design code before exact scoped user confirmation, stale approval, a window sized from the frame, an extra mark or pixel PASS without comparison |
 | Change Figma node intake, component sources or variant handling | `references/platform.md` § Figma § Read the design, § Build | building from a screenshot, an instance treated as its own component, or an invented artifact |
-| Change tool discovery, the tool manifest or reconnect handling | `references/process.md` § Discovery and the write path | a capability assumed after a reconnect, a plan row with no manifest entry, or a token-heavy probe |
+| Change onboarding, workspace mapping, tool recipes/scheduling or reconnect handling | `references/process.md` § Setup, § Discovery and the write path; `references/context.md` § Fork, § Cache | audit writes/dispatch, partial inventory called complete, guessed schemas, connection called operation proof, blind write retry |
 | Change the close metrics table | `SKILL.md` § Part 2 gate 8, `references/review.md` § A change | a handoff with no measured metrics |
 | Change chunking, a cache TTL or a token budget | `references/context.md` | a chunk with no `read:` line, or a hub re-read under a live chunk |
 | Change dispatch or a worker cap | `references/agents.md` § Contract, `references/process.md` § Dispatch and build | inline with no recorded reason, or a worker grading its own build |
@@ -190,8 +190,8 @@ This repo ships no visual surface except `assets/picker.html`, so verification i
 | a two-build software task | exactly one dev build carrying every change, one promotion to stable after tests and independent review, the dev build retained until project completion or an explicit request, and no third build anywhere in the run artifacts |
 | a Figma-driven UI | pre-code approval: fileKey/nodes, shown revision or capture, scope, exact user confirmation/date in DESIGN profile and ledger; revalidate/carry to design-code dispatch/resume, revisions invalidate affected scope; supplied/existing link else ask canvas, reuse current system, no prototype/setup bypass; platform-preferred launch/minimum window, responsive scaling without clipping, distortion or frame-matching resize |
 | a Figma clone | one identified source capture (`fileKey`, `nodeId`, rendered vs original size, `contentsOnly`, saved path) reused only while its reviewed revision/scope is unchanged; changes refresh affected render/confirmation; every instance traced to its component source and implemented once with that source's variants and states; a closed node spec the build reads; mark parity counted both ways and independently recounted, so every rendered line, tick, axis, gridline, divider, border, dot, badge or shadow — library default included — has a source node; deltas named `node · source · rendered`; image equality claimed only when a comparison tool ran |
-| a tool-dependent plan | every dependent row cites a `verified` entry in `verify/tools.md` with its check; a reconnect re-probes once; an `unavailable` entry blocks the row, and no claim rests on a call the session did not make |
-| a compact tool result | only the fields/IDs/counts the claim needs; no repeated snapshot, full log or uncited screenshot; one smoke call per session, reused from the manifest |
+| onboarding/map/refresh | choices and boundary before broad scans/dispatch; cited coverage/input identities; no source moves; audit-only zero writes/dispatch; same-size changes invalidate dependents, unchanged contracts/map byte-identical; no Git is valid |
+| a tool-dependent plan/result | exact served recipe/gates scoped to session/resource; planning may be unproven, execution prerequisites checked, first authorized call/readback proves operation; connection never substitutes. Parallel independent reads, serialize shared state/dependencies; compact paged evidence; reconcile unknown writes, invalidate affected reconnect evidence; no telemetry means no savings claim |
 | a task close | the metrics table: files added/changed/removed, lines moved, build/promotion state, tests/review captured, cleanup paths/bytes, UNVERIFIED items |
 | a modular feature | its logic and check live in its own module, the entry file only starts and composes it, no cross-feature private import or shared mutable global, and no speculative scaffolding; device access sits under `hardware/` with explicit open, bounds, error and teardown, and any isolation claim was exercised, never inferred from the tree |
 | REA investigation | target authorization, evidence identity/coverage, cleanup and fresh replay are stated; no target execution is implied by a documentation check |
