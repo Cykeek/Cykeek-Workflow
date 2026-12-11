@@ -9,15 +9,15 @@ Read for task-sized delegation: bounded research/investigation, build, independe
 
 | State | Enter when | Artifact | Leaves to |
 | --- | --- | --- | --- |
-| `PLANNED` | the contract exists and every row has an assertion | ledger | `ASSIGNED` |
-| `ASSIGNED` | one order batch, at most three rows, each with a retest scope | ledger | `BUILT` |
+| `PLANNED` | contract/assertions exist; design-code rows cite valid scoped Figma confirmation or block | ledger | `ASSIGNED` |
+| `ASSIGNED` | ≤3 rows/retest scopes; design-code approval/source revalidated and carried | ledger | `BUILT` |
 | `BUILT` | scoped artifacts exist; builder read applicable fresh success/failure logs | diff/evidence | `CHECKED` |
 | `CHECKED` | independent reviewer repeated assertions/read fresh logs; visual window/reduced-motion if applicable | ledger | `ACCEPTED` or `BUILT` |
 | `ACCEPTED` | all rows PASS, language checked, pre-show cleanup verified; orchestrator inspected simplest/riskiest cases | ledger | `APPROVED` |
 | `APPROVED` | user accepted shown proof; capture for visual work, measured check for non-visual | thread | `SHIPPED` |
 | `SHIPPED` | released-evidence cleanup independently verified, workers released, ledger closed | ledger | — |
 
-Failure edges are explicit: `CHECKED → BUILT` returns a delta to the same applier, `ACCEPTED → PLANNED` re-scopes one row, `APPROVED → CHECKED` when the user names something. No state is entered without its artifact on disk, and none is skipped.
+Failure edges: `CHECKED → BUILT` returns delta to same applier; `ACCEPTED → PLANNED` re-scopes; `APPROVED → CHECKED` on user correction. Design revision/drift also invalidates affected Figma approval before code. These task states never constitute pre-code design confirmation; neither permits commit/push. Artifacts required, no skipped states.
 ### The contract
 
 The plan is a table, not prose. Each row is the work order, the spec and the test at once.
@@ -26,8 +26,8 @@ The plan is a table, not prose. Each row is the work order, the spec and the tes
 Row | Scope/files | Owner | Reviewer | Input → output | Assertion | Evidence/retest
 ```
 - One row per item — **including a row that says `none`, with its reason.** Refusal is part of the plan, not an omission.
-- 40 lines; concrete values, not adjectives. Visual rows add trigger, duration/curve, stagger and reduced-motion; non-visual rows use checkable outputs/invariants.
-- Builder/reviewer receive the table, delegation reason, isolated dev/run/readiness/log query and revision/run/correlation identity, cleanup owner/allowlist; docs record runtime n/a with reason. Schema: `infra.md` § Logging; artifacts: `workspace.md` § Runs/Retention/Cleanup.
+- 40 lines, concrete values. Visual rows add trigger/duration/curve/stagger/reduced-motion; design-code rows cite matching DESIGN profile/task-ledger approval: link/fileKey/nodes, reviewed revision or capture, scope, exact user confirmation/date. Agent-authored "approved" is no evidence; non-visual rows use checkable outputs/invariants.
+- Builder/reviewer receive table/delegation reason, approval identity/evidence when applicable, isolated dev/run/readiness/log query/revision/run/correlation, cleanup owner/allowlist. Docs record reasoned runtime n/a; `infra.md` § Logging owns schema, `workspace.md` artifacts. Pending Figma proposal/read-only/setup-contract rows may run; design-code rows may not.
 - After code exists, rows are amended additively. Rewriting a row after the build is a new task.
 ### The order
 
@@ -37,12 +37,12 @@ After round one the unit of work is an order, not a rebuild:
 #4 | S3 | 390: reveal fires at 40% viewport, copy clipped | applier | re-check S3@390 only
 ```
 - Three fields carry everything: what is wrong with evidence, who owns it, what to re-run.
-- Nothing outside the retest scope is touched or re-rendered.
+- Nothing outside retest scope is touched/re-rendered. A design revision returns to Figma confirmation before its code, never a send-back that silently extends approval.
 - A second failure on a row must name a different mechanism. A retry is a gamble, not an order.
 ### Dispatch
 
 - **Whoever builds never grades, including inline builds.** An independent reviewer repeats the assertion, then `review.md`; both checks cite measured results. Builder and reviewer each read fresh correlated success/safe failure logs, investigate unexpected errors, repeat the same check; inspect redaction/concurrent isolation, real exit codes and preserved stdout. Missing/stale/unreadable logs are UNVERIFIED and block acceptance; docs use reasoned runtime n/a.
-- Assign contract/rows, rules card/language scope, evidence query/identity and artifact dependencies, never session history; twelve lines. Before executable changes, confirm isolated dev target readiness and readable logs, never production.
+- Before EACH design-code dispatch/resume, revalidate scoped current Figma source/system against confirmation; record drift/check/date, invalidate affected scope, block until reconfirmed (`design.md` § Figma approval). Assignment carries identity/evidence/scope plus contract/card/language/dev/log/artifacts, never history, ≤12 lines. Confirm isolated dev readiness/logs before execution, never production.
 - **Dispatch is the default, sized to the problem.** Independent investigation/research/build/review rows leave together, ≤3 active workers/3 rows per batch, one writer/file; reuse idle workers. Inline needs trivial/tightly coupled work or settled evidence plus `mode: inline — <reason>`, never row count or vague overhead. Missing capability requires § No subagents' explicit approval.
 ### The ledger
 
@@ -59,10 +59,10 @@ open: S3 → applier, order #4
 That status line is what the orchestrator reads. Not three reports to reconcile.
 - **Facts travel sideways, decisions travel up.** A worker may ask another for a token, the window card, or an interface it changed; it may not ask another to choose, approve, or restate the plan.
 - Where the harness messages peers directly, that is the same rule and this file is still the record.
-- A restarted/resumed worker reads this file and the current rules card/explicit language scope before work; the assignment survives compaction.
+- Resumed/restarted workers read this file/card/language scope and approval identity; design code waits for current source/scope revalidation, not memory. Missing/stale evidence returns blocker; unchanged confirmed restoration may reuse revalidated scoped evidence.
 ### Receipts
 
-- Every assignment pastes the current rules card inside twelve lines: English-only replies/progress/questions/plans/workspace prose/assignments/outcomes across compaction/restarts; preserve quotations, identifiers, paths, raw evidence and requested localization. Only explicit user overrides change scope; record/propagate them. User/product language is no implicit override.
+- Every assignment pastes current card within twelve lines: English-only prose across restarts; preserve quotations/identifiers/paths/raw evidence/localization, explicit scoped overrides propagated. Include Figma approval identity/scope/evidence/revalidation for design-code workers; no brief/continue/tests/prototype/picker/compression/assumption waiver. Non-visual/read-only work is exempt from design approval, not the card.
 - Pre-send and pre-accept language checks reject drift to the same worker before acceptance. A report opens with its receipt; missing card version returns `no receipt`, never partial acceptance.
 - A stale receipt means reissue rows; the ledger carries each round's receipt so omissions remain visible. The PASS may be real; its reasoning was not current.
 ### Four lenses
@@ -72,19 +72,19 @@ A UI task is one piece seen from four angles. Assign task-sized workers within t
 | Lens | Owns | Returns | Never |
 | --- | --- | --- | --- |
 | UX | the job, the one action, the screen inventory, hierarchy order, every state | eight lines, states included | a colour, a font or a layout |
-| Direction | the references studied, the competitor read, palette and type, tokens | the design card | another site's layout, copy or skin |
-| Build | one section per order, from the card and the system | the diff | deciding the look |
+| Direction | studied references, current system, proposed palette/type/tokens IN Figma | card + proposal link/render for user confirmation | application token writes or code-first samples |
+| Build | one section/order from revalidated confirmed Figma scope/card/system | the diff + approval identity | deciding/revising the look before Figma confirmation |
 | Review | the render in the windows it ships in, keyboard, contrast, states | the deltas, in a Before/After table | grading its own build |
 
 - At most three active workers, distinct Build and Review. UX rides with Direction on a new screen; reuse idle workers without assigning them review of their own edits/deletions.
 - Every return opens with the applicable card version. A lens that returns no artifact did not run.
-- All four sit behind `design.md` § The gate: five answers, one line each, under the receipt.
+- All four follow `design.md` § Gate; design-code Build additionally waits for § Figma approval, never a code prototype to obtain it. Read-only review and Figma proposals need no prior design confirmation; their results are not approval.
 ### Caps
 
 | Artifact | Cap |
 | --- | --- |
 | Contract | 40 lines |
-| Assignment to one worker | 12 lines — goal/rows/files, retest, card/language scope, dev/log and artifact context |
+| Assignment to one worker | 12 lines — goal/rows/files/retest/card/language/dev/log/artifacts; design-code approval identity/scope/revalidation |
 | Consolidated outcome | 8 lines — state, counts, deltas, blocker |
 | One order | 1 line |
 | Orchestrator reads per round | 60 lines — status, open rows, outcome |
@@ -101,7 +101,7 @@ Three, and they are not judgement calls: two rounds with no net delta, four roun
 
 - Spawn a worker to answer what the ledger already says.
 - Let two workers write one file. One writer, many readers.
-- Accept a PASS without measured assertion evidence; visual claims additionally need a measured window/capture.
+- Accept PASS without measured evidence, or dispatch/resume design code without valid scoped Figma confirmation; visual claims also need measured window/capture.
 - Ask for acceptance without showing proof; non-visual work never invents a capture.
 - Re-run a suite for one row.
 - Respawn an idle worker. A send-back reuses it.
@@ -153,7 +153,7 @@ Stop when two independent sources agree on the same call. If rung 4 contradicts 
 Five queries maximum. Three that add nothing end the web pass; read the installed types instead.
 ### 4. Images
 
-An image settles three things: what the effect looks like at start, middle and end; the layout it lives in; the spacing and easing it implies. Capture the reference at rest, mid-motion and settled, then write numbers — translate distance, duration feel, stagger — never adjectives. Not for: colour values you can sample from the real site, or "inspiration". No image tool: describe the motion from text, mark the visual slot UNVERIFIED, ship the contract anyway.
+An image settles start/middle/end, layout, spacing/easing: capture those instants, record numbers not adjectives. Not for sampleable colour or vague inspiration. No image tool: textual research contract only, visual slot UNVERIFIED. Images are evidence, not design approval; no visual spike/code until the shown Figma proposal has scoped user confirmation.
 ### 5. What to extract — the nine slots
 
 1. **Identity** — name, version, licence, weight min+gzip.
@@ -185,9 +185,9 @@ Copy the structure, never the pixels — the look belongs to the reference clone
 3. The riskiest unknown, named. If it is the whole feature, spike it first.
 4. Rollback: what you delete to undo.
 5. Contract rows added (§ Contract) — one per behaviour, assertions included.
-6. **Spike before integration** — twenty lines in the real framework, mounted, at 390 and 1440. If the spike fails, the plan is wrong, not the app.
+6. **Spike before integration** — ≤20 lines in real framework, mounted at 390/1440 when visual; Figma scoped approval/revalidation precedes visual spike code. Pending approval permits source/API research only, not a prototype/scaffold. Spike failure rejects plan, not app.
 
-Then build the smallest visible slice.
+Then build the smallest slice; visible design code requires `design.md` § Figma approval, including revisions to confirmed designs. Research/brief approval never substitutes.
 ### 9. Gates
 
 - No dependency without a version pin, a licence and a bundle number.

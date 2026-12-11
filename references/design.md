@@ -1,18 +1,31 @@
 # Design
 
-**Index** — Gate · Card · UX · Direction · Style · Copy · Responsive · Window · System · One change · Components. Read the sections the routing row names, not the file.
+**Index** — Gate · Figma approval · Card · UX · Direction · Style · Copy · Responsive · Window · System · One change · Components. Read the sections the routing row names, not the file.
 
 Read when building or reshaping a screen, choosing its direction, writing the copy, or reviewing a render. Motion decisions live in `motion.md`; the design-review protocol is `review.md` § Design review.
 
 ## Gate
 
-Five answers, one line each, under the receipt, before the first layout decision. Answer 2 is never a colour or a font; answer 4 never ends in "clean and modern". The answers are written into the card below, not into the chat.
+Five answers, one line each, under the receipt, before the first layout decision. Answer 2 is never a colour/font; answer 4 never ends in "clean and modern". Record in the card, not chat. These answers frame the Figma proposal; they never approve application code. § Figma approval binds new/unconfirmed screens and revisions to confirmed designs.
 
 1. **Job** — what is sold, who buys it, the one action (Book a room, Start a free trial; a place with no transaction: Get directions). A silent brief gets a proposal and a confirmation, not a guess shipped.
 2. **Hierarchy** — what the screen makes obvious first, then the next three, in order. Two things competing for first means there is no first.
 3. **Flow and states** — where the user enters, the steps, where they leave; and loading, empty, error, permission, denied, success. A state left undesigned is one the user meets first; § UX owns the state rule.
 4. **Origin and refusal** — the subject's world the look comes from: its trade, materials, vernacular. Name the three defaults refused from § Style, and what replaces them.
 5. **Proof** — rendered in the windows the product ships in, measured rather than assumed, plus the ladder states it claims; keyboard pass; contrast; every state; and the capture looked at, not the diff.
+
+## Figma approval
+
+The user decides the design in Figma before application design code exists. This applies to new/unconfirmed screens and every revision to a confirmed design: layout, styling, component/state, visual copy, tokens or motion. Pure non-visual changes and read-only reviews/inspection are unaffected; setup may write contracts recording pending approval, never application tokens/scaffold while waiting.
+
+1. **Resolve the canvas.** Use the supplied/existing Figma link; otherwise ask for its canvas link and wait. Never silently create a file. A screenshot/live site informs a proposal, never replaces the canvas or authorizes approximation. Check MCP read/write/render access through `platform.md` § Figma § Gate; missing required access blocks dependent work, not non-visual records.
+2. **Inspect and reuse.** Read the current Figma/project system: libraries, variables, styles, components, variants/states and matching project paths. Reuse it. An absent/conflicting system is a named gap and focused question, not clearance to invent starter tokens. New primitives/system decisions belong in the Figma proposal, with explicit user resolution, not a code sample.
+3. **Prepare IN Figma.** Assemble/revise the proposed screen on that canvas using its system and mandatory Figma tool/companion-skill mechanics (`platform.md` § Figma). Existing unchanged drafts can be the proposal; do not redraw for ceremony. Figma-tool authoring scripts are allowed; application design code, HTML/React prototypes, scaffolding and token/theme writes are not.
+4. **Show and wait.** Present the exact proposal link AND its render, identified by revision/capture and scope, including affected screens/components/states. Iterate in Figma until the user explicitly expresses satisfaction/confirms that exact shown design and scope. A brief, "continue", silence, green tests, agent-authored "approved" or task-state label is not design confirmation. Ambiguity gets one focused question; iteration caps stop, never waive the gate.
+5. **Persist and bind.** `DESIGN.md` reference profile AND `.cykeek/verify/<task>.md` hold one matching approval identity: link, fileKey, node IDs, reviewed revision OR identified saved capture, exact scope, verbatim user confirmation and date. Record status as pending/confirmed/invalidated with reason. Carry the identity/evidence paths into contract rows and worker assignments; no design-code dispatch until valid.
+6. **Revalidate before every design-code dispatch/resume.** Compare the current scoped nodes and referenced system to the reviewed revision/capture/spec; record check/date and any source drift. Changed source or a requested design revision invalidates affected approval, including consumers of changed shared tokens/components; return those rows to Figma proposal/confirmation before code. Unknown identity/access blocks; never relabel a stale render. Unaffected scopes may retain their evidence.
+
+Implementing/restoring an unchanged confirmed source may reuse its recorded scoped evidence after revalidation; no fresh proposal/confirmation is needed merely to restore parity. This exception permits no visual invention. Design confirmation is a pre-code condition, not the task's later `APPROVED`/`SHIPPED` states; neither grants commit/push permission. Prototype/picker/one-stop/compression/assumption rules cannot bypass it. `assets/picker.html` stays verbatim, usable only after confirmation if a code prototype is still needed. Independent review checks this gate separately from implementation parity (`review.md`).
 
 ## Card
 
@@ -33,7 +46,7 @@ States      loading · empty · error · denied · success
 Review      audit or critique; the reviewer is never the builder
 ```
 
-A card that cannot fill a line names it `assumed: ...` rather than leaving it blank or reopening the gate mid-build.
+A card that cannot fill a line names it `assumed: ...`; never assume canvas/system/approval. Link the § Figma approval identity in the reference profile; the card version alone is no design confirmation.
 
 ## UX
 
@@ -97,14 +110,14 @@ A screen that is beautiful and unusable is a failed screen, and no type choice r
 - Fix the **kind** first, because it decides the rest: **software** (SaaS, AI, dev tool, fintech), **gaming**, **hardware**, **product** (any other physical thing), **service** (people are hired: clinic, firm, studio), **place** (people come to it: cafe, bakery, shop, gym).
 - Distinctive choices come from the subject's industry, materials and vernacular — not from a style you like this week.
 - **Plan in six lines**: kind; 4–6 named hex values with one sentence on why they fit the trade; typefaces and roles; layout concept and alignment; three principles that make this page this client's; the one thing.
-- **Read the plan against the brief** before writing code. Anything that would come out the same for any similar page is a default, not a choice: revise it and say what changed.
+- **Read the plan against the brief**, then propose it in Figma before code. Anything identical for every similar page is a default: revise it there, confirm the shown revision under § Figma approval.
 - A reference is evidence, not a template: study two or three screens, record the structural decisions, rebuild them in this client's tokens and content. Never copy code, copy, imagery or a signature effect.
 - Type: one family, or two clearly distinct. Tracking tightens as size grows (`-0.02em` at display, `0` at body); leading is inverse to size; measure under 80 characters; body 16px minimum, sized in `rem` so it scales with the user's setting.
 - Colour: one accent, a neutral ramp that does the work, semantic names. Contrast and colour-alone rules are § System's.
 
 ## Style
 
-§ System owns the token rule: the project's tokens are the source, never invented values. Only when the project has no system **and the user asks** for one: derive it once and write it into `DESIGN.md` — a screen that invents `13px` will invent the next one.
+§ System owns tokens: project values, never invented defaults. No system or a conflicting system is a gap/question. If the user asks for a new one, resolve/propose it in Figma and confirm its exact scope first; only then derive application tokens and record them in `DESIGN.md`. Pending contracts may record sources/gaps, not invented starter values.
 
 | Token | Derived from |
 | --- | --- |
@@ -215,12 +228,12 @@ stale: V2-390-r2.png — resized after the capture
 
 ## System
 
-The project's tokens are the source — this section owns that rule (§ Style derives a system only where none exists and the user asks). Use the project's tokens for spacing, colour and type. No arbitrary `13px` or `2.3rem`; no raw hex where a semantic token exists. At setup every value written into the project's `DESIGN.md` cites the file and line it came from, or is marked `invented` with its reason and listed for the user in one message — a value no source supports is never defaulted.
+The project's tokens are the source — this section owns that rule (§ Style gates a new system through Figma confirmation). No arbitrary `13px`/`2.3rem` or raw hex where a semantic token exists. Setup records extracted values with `file:line`, missing/conflicting values as gaps; no invented starter system or application token writes before § Figma approval. Later new values cite the confirmed Figma source and reason, never an unreviewed default.
 
 - One `h1` per page, no skipped heading levels, no heading styles on non-headings.
 - Contrast 4.5:1 for body, 3:1 for large text. Never colour as the only signal — pair it with text, icon or shape.
 
-**The system is the source of truth.** The app's own look is the source: invent no colour, font, shadow, gradient or motion value it does not already have, unless the user chose a design source and confirmed a sample. An installed system is never seeded over or rebuilt. Three modes: **build** — extract a system from the UI the app already ships, no starter system the product does not call for; **migrate** — move screens onto one that exists, and audit is the default: it writes nothing and ends with the inventory, the plan and the size of the offer — "clean it up" is not clearance; **change** — one layer of an existing system. A change that only adds semantics (a name, a role, `aria-current`) is a decision; one that removes or restructures semantics is a gate.
+**The system is the source of truth.** Invent no colour/font/shadow/gradient/motion outside it without § Figma approval of the proposed change. Never seed over an installed system. **Build** extracts the shipped UI's system; absent/conflicting source is a gap, not a starter kit. **Migrate** moves screens to an existing system: default audit writes nothing, ends with inventory/plan/offer; "clean it up" is no clearance. **Change** moves one layer. Visual migrations/token changes require scoped Figma confirmation for affected consumers; unchanged approved parity work reuses evidence. Pure non-visual semantics remain outside the design gate, but semantic removal/restructure still needs its own check.
 
 **Layers and names.** Tokens → primitives → components → patterns → product; a change stays at its layer. Tokens are named by role, not appearance (`surface-danger`, not `red-600`), and every surface token is paired with its foreground. Raw values — `#fff`, `rgb(`, `text-gray-500`, `p-[13px]`, `style={{ padding: 12 }}` — each map to a semantic token or a listed exception.
 
@@ -230,7 +243,7 @@ The project's tokens are the source — this section owns that rule (§ Style de
 
 ## One change
 
-One change lands at its layer and sweeps every consumer in the same change: a token rename moves every surface that uses it, and a primitive's contract bug is fixed in the primitive with every caller found — patching one caller leaves the rest broken. "Legacy did it too" never keeps a data bug; a behaviour fix is announced, never a quiet change.
+One change lands at its layer and sweeps every consumer: token rename moves users; primitive contract fix finds every caller. Visual value/structure changes invalidate affected consumers' design approval and return to Figma before code; purely non-visual renames do not. Unchanged approved-source restoration revalidates scoped evidence. "Legacy did it too" never keeps a data bug; announce behaviour fixes.
 
 | The change | What else moves |
 | --- | --- |

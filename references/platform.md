@@ -100,25 +100,29 @@ Android moves faster than any file, so the fence is where the guidance stops.
 
 ## Figma
 
-Read before touching any Figma link. The file is the source of truth; the frame render is the target; neither is an asset for the build. Clone mode is closed in both directions: every rendered mark traces to a source node, and every source node has a row.
+Read for Figma proposals or implementation. `design.md` § Figma approval binds new/unconfirmed screens AND confirmed-design revisions before application code; unchanged confirmed-source restoration reuses scoped evidence. The file is truth, render target, neither a build asset. Clone parity closes both directions: every rendered mark traces to a node, every source node has a row.
 
 ### Gate
 
-Check the catalog for Figma MCP tools. Absence is not proof — lazily attached servers get one bounded attempt with a known name first.
+Use the supplied/existing canvas link; if none, ask for it and wait, never silently create a file. Inspect/reuse current components/variables/styles/libraries; missing/conflicting system is a gap/question, not starter tokens. Proposal first IN Figma, then show exact link/render and iterate to explicit user satisfaction/confirmation (`design.md` § Figma approval).
 
-If they are genuinely absent, say what to add — the Figma MCP server in the client's MCP configuration — and end the turn. No scaffolding, no approximation from a screenshot, no partial work. The design source is missing, so everything downstream would be invention.
+Check the catalog; lazily attached MCP gets one bounded discovery attempt. Verify/map read nodes, variables, render, assets and write nodes in `verify/tools.md`. Missing MCP or required read/write access blocks dependent design work: name access/configuration needed and wait, no scaffold, screenshot approximation or code-first partial work. Non-visual inspection/reviews/setup contracts remain allowed.
 
-Then, once per session, enumerate the tools into five roles — read nodes, read variables, render the node, download assets, write nodes — and write the map beside the tool manifest (`process.md` § Discovery). Honour any tool whose description declares a mandatory companion skill.
+Honour mandatory Figma companion skills BEFORE their tools: installed skill or server-provided skill/resource fallback, never an installation prerequisite. Follow tool session mechanics: known fileKey → create_session before file tools; search_design_system first system lookup, inspect libraries, reuse matches. Load `figma-use` before use_figma, `figma-design-to-code` before get_design_context; use source-specific generation mechanics only when applicable, never create application code to obtain pre-code approval.
+
+Use Figma write tools to prepare/revise the proposal from current primitives, not an HTML/React prototype. Persist link/fileKey/nodes, reviewed revision or identified capture, scope, verbatim user confirmation/date in DESIGN profile/task ledger. Design-code dispatch/resume revalidates source/system identity, records drift and blocks invalidated scope; neither agent labels, brief/continue/tests nor task APPROVED/SHIPPED substitute for confirmation or permit commit/push.
+
+Read-only intake may inform the proposal while approval is pending. Build below starts only with valid scoped confirmation; re-use the reviewed capture/spec while unchanged, refresh evidence when the proposal/source revision changes, never silently keep an old capture as approval of new content.
 
 ### Read the design
 
-- **One source capture, identified.** Take the render in the initial design call; when it is missing, wrong-scope or too small, call the screenshot tool on the exact `fileKey` + `nodeId`. Record `frame · fileKey · nodeId · captured · rendered WxH · original WxH · contentsOnly` in `.cykeek/verify/<task>.md` and save the PNG under `.cykeek/runs/<task>/`. Default output is a temporary URL — download it, not base64, unless URL fetching is unavailable. A render scaled below the frame's natural size is not a pixel reference: `maxDimension` defaults 1024, ceiling 65536, aspect preserved, so raise it before judging fine detail, and never compare a scaled capture to a full-size frame. `contentsOnly: false` matches the canvas; `true` drops parented overlays and is chosen per claim. Reuse this capture all session; one screenshot call per frame, never one per turn.
+- **One source capture per reviewed revision, identified.** Take the initial render; missing/wrong-scope/too small calls the screenshot tool on exact `fileKey` + `nodeId`. Record `frame · fileKey · nodeId · captured · rendered WxH · original WxH · contentsOnly` in task ledger, PNG under `.cykeek/runs/<task>/`. Default temporary URL: download, not base64 unless fetching unavailable. A below-natural-size render is no pixel reference: `maxDimension` defaults 1024, ceiling 65536, aspect preserved; raise before fine-detail judgment, never compare scaled/full-size as pixels. `contentsOnly: false` matches canvas; `true` drops parented overlays, chosen per claim. Reuse while unchanged; a revision invalidates affected capture/approval, requires fresh render/confirmation, not one call per turn.
 - **Sparse is not a result.** A response flagged sparse cannot be implemented from. Correlate its child node IDs against the screenshot, then request the visible children in **one parallel batch**.
 - **Core nodes first.** Resolve the link to its frame, enumerate its top-level children in one batch, classify each as component instance, primitive, text, asset or state, and record its node ID. Recurse only where the ledger still has a gap.
 - **An instance leads to its source.** Every instance — and every nested instance — is traced to its main component in the same file before building: layer structure, component properties, variants and states. The instance shows one configuration; the component source is the contract. Overrides are usage, never new variants.
 - **Traverse to the leaves.** Mark every node covered, skipped with a reason, or missing. Done means the ledger accounts for every visible node and every component source — "I got the main sections" is a failed traversal.
 - **Past the first viewport.** Long frames continue below the fold. Overlapping and scroll-revealed nodes are nodes. Variant states — hover, focus, empty, error — are nodes.
-- **Never re-request a node already in the ledger.** Batch independent reads: siblings, assets and screenshots together. Cost here is round trips, not payload.
+- **Reuse unchanged ledger nodes.** Source drift/approval revalidation can require a fresh scoped read; record why and replace stale evidence. Batch independent siblings/assets/renders. Round trips, not payload, are the cost.
 
 The ledger is a `## Nodes` block at the top of `.cykeek/verify/<task>.md`:
 
@@ -131,11 +135,11 @@ frame: Dashboard 1440x1024 · node 12:4 · captured 2026-12-05 · 1024x728 of 14
 marks: 41 source / 44 rendered / extra: axis@100, baseline@0, tick@100 | FAIL
 ```
 
-One row per visible node carries the values the build needs and nothing else: `id · parent · source/component · box · layout · fill/stroke/effect · type · asset/state`. The build reads the rows; it does not re-open the design. The same block carries the frame render's identity and the mark count, so a reviewer can recount without a second Figma call.
+One row per visible node: `id · parent · source/component · box · layout · fill/stroke/effect · type · asset/state`. Build reads this closed spec after approval/source revalidation, not repetitive intake. Frame render identity, mark count and linked approval let an independent reviewer recount; current-source drift still requires revalidation, never assumed freshness.
 
 ### Build
 
-- **Inspect before editing.** Read the likely project paths and the installed design dependencies for matching components, assets and tokens *first*. Reuse or compose a match; write raw markup, inline styles or hardcoded values only when nothing can express the design.
+- **Approval before editing.** Validate § Gate's identity/scope/confirmation and unchanged source first. Inspect project paths/dependencies for matching components/assets/tokens; reuse/compose. No invented wrapper/style fallback for an unresolved system gap; return design changes to Figma, not a code-first approximation.
 - **Adapt, don't paste.** Returned code is a high-fidelity non-interactive prototype. Translate absolute positioning into the project's layout system unless fixed positioning is the only faithful option, and make the interactive parts interactive.
 - **Code Connect** applies precisely at its mapped node: reuse the connected component unless it truly cannot be configured or extended. Styling effort is not an exception.
 - **Assets are exact.** Every visible static asset — image or SVG — goes in the exact slot it occupies in the design, substituted only for an exact match already in the codebase. Never omit, redraw, extract paths from, or inline one. Keep API- and data-supplied imagery dynamic.
@@ -151,7 +155,7 @@ One row per visible node carries the values the build needs and nothing else: `i
 - **Mark parity, counted both ways.** Inventory the visible marks the source frame contains and the marks the render shows — lines, rules, ticks, axes, gridlines, dividers, borders, dots, badges, shapes, icons, text runs, shadows. Write `marks: <source> / <rendered> / <extra>` per section. Any rendered mark without a source node is a FAIL, never a chart convention or a component default. Any missing source mark is a FAIL. The builder writes the count; the independent reviewer recounts it from the render.
 - **Measured delta only.** Compare by node: geometry, typography, colour, effect and asset, each against the source value; the screenshot decides presence and scope. Name the delta as `node · source · rendered`. When no pixel-comparison tool exists, say so and record the case UNVERIFIED rather than claiming image equality.
 - Every visible asset is checked four ways: a non-empty local file, the right design slot, the right callsite, and correct rendered geometry. One mismatched or misproportioned asset is a FAIL.
-- Compare against the recorded source capture at its recorded scale, add a row per frame or section to `.cykeek/verify/<task>.md`, and iterate from the first case until all read PASS or the user approves the remainder.
+- Compare to the confirmed source capture at recorded scale; rows per frame/section in task ledger. Iterate until parity or explicit scoped deviation acceptance; a deviation revising the design returns to Figma confirmation before its code, never retroactive approval of a code-first redesign.
 - **Component map.** Record one row per Figma component — source node, variants and states covered, implemented path — and verify every rendered instance against its component source render, not only the frame screenshot.
 
 ## Libraries

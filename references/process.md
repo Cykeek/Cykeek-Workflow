@@ -9,17 +9,17 @@ This file is the process; the domain files carry the content. Every gate leaves 
 | # | Gate | Enters with | Artifact | Signed by | Passes when | Fails to | Cap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Orient | — | one line: goal, routing row, harness/language verdict | agent | `AGENTS.md` read, `HEARTBEAT.md` pending read, preflight passed | STOP | 3 lines |
-| 2 | Route | the goal | one hub, the named sections, the mode | agent | the hub opened at its index, the mode named in one word | Orient | 1 hub |
+| 2 | Route | the goal | hub/sections/mode; Figma proposal or confirmed-source route | agent | new/unconfirmed/revised design enters Figma approval, never code first | Orient | 1 hub |
 | 3 | Brief | the route | five lines | agent | what, why, the shape, what it refuses, what proves it | Route | 5 lines |
-| 4 | Contract | the brief | assertions, owners/reviewer, delegation, dev/log and cleanup scope | orchestrator | every row has an assertion or reasoned `none`; executable evidence path defined | Brief | 40 lines |
-| 5 | Slice | the contract | one row built | one writer | assertion can run; software target isolated/ready, logs readable; scope intact | Contract | 3 rows |
-| 6 | Prove | the slice | assertion result and applicable fresh logs | independent reviewer | same assertion re-run; success/safe failure logs read; visual checks if applicable | Slice | 3 rounds |
+| 4 | Contract | the brief | assertions/owners/reviewer/delegation, dev/log/cleanup, scoped Figma evidence | orchestrator | assertions/evidence paths defined; design-code rows blocked until confirmation | Brief | 40 lines |
+| 5 | Slice | the contract | one row built | one writer | design-code dispatch/resume revalidates source/approval; isolated target/logs/scope ready | Contract | 3 rows |
+| 6 | Prove | the slice | assertion result, applicable logs/approval identity | independent reviewer | approval preceded design code; same assertion/log/visual checks repeated | Slice | 3 rounds |
 | 7 | Show | the proof | verified bounded cleanup, five-line block, one question | the user | cleanup independently checked, language checked, user answered | Prove | 5 lines |
 | 8 | Close | the approval | released-evidence cleanup, releases, ledger; commit only if asked | orchestrator | cleanup independently verified, counts checked, mirror synced | never | 3 lines |
 
-One vocabulary, and only one: the old six moves are these gates — Frame is Orient, Decide is Route, Specify is Contract, Build is Slice — and the two loops in `§ Inner loops` are the only other names in use. A gate that fails goes to the gate its row names, never to the top, and its entry condition is the one next action, so a stuck agent has one move, not a menu. Ask once, then restate the request with the assumption named: a wrong assumption is corrected in one line, a questionnaire is not answered at all.
+One vocabulary: old Frame/Decide/Specify/Build = Orient/Route/Contract/Slice; only § Inner loops adds loops. Failure returns to the named gate, one next action. Ordinary gaps may become stated assumptions; canvas/system/design confirmation never does. `design.md` § Figma approval owns that blocking question and pre-code proof, not a discretionary stop.
 
-**The one-stop rule.** A change that fits in one round skips the Brief and stops once, with the result. New behaviour or work that spans rounds stops twice: the brief, then the result. Inside an approved brief the rows run without asking — the agent pauses per batch and per gate failure, not per row. A brief question on a save button costs a turn and changes nothing.
+**The one-stop rule.** One-round work skips Brief, stops with result; multi-round/new behaviour stops at brief/result. A brief authorizes only its scope, never the design. New/unconfirmed screens and revisions still need shown Figma link/render and exact scoped user confirmation before design code/prototype/scaffold/tokens. Picker, compressed flow and assumptions cannot waive it; caps stop for the blocker, never authorize a bypass.
 
 **The mode** (gate 2, one word) is the flow `§ Triage` names, or `build` for a plain artifact request; system work answers use, build, move or audit instead.
 
@@ -77,7 +77,7 @@ One failed call moves to the next rung; diagnosing the method in the transcript 
 
 ## Setup
 
-The first run writes a folder and then leaves. Three artifacts make that folder hold without a session to run it: the pointer, the manifest, and the proof. They are written at setup, by the rules below, never improvised later.
+The first run writes contracts then leaves. Pointer/manifest/proof persist the workspace. Read-only inspection and non-visual contract records may proceed while Figma approval waits; application token/theme/component-directory/scaffold writes may not (`design.md` § Figma approval). Extract existing values with provenance; absent/conflicting systems become gaps/questions, never starter invention.
 
 **The pointer — `.cykeek/state.md`, ten lines.** One writer, at every gate transition, last write wins:
 
@@ -139,7 +139,7 @@ Refresh removes old positive contract ignores only inside this block; already-tr
 | 3 | caps | 240 · 300 · 40 · 60 · 16 · 10 · 12 | generation overshot; cut rows, not rules |
 | 4 | counts | every numeral in prose equals the tree | a false number; recount |
 | 5 | capability | 16 lines, a date, one evidence line per check, one `^Write path:` line | the next session starts over |
-| 6 | pointer and manifest | one contract version; the live task has a ledger file | resume is broken |
+| 6 | pointer and manifest | one contract version/live ledger; design-code approval identity in DESIGN profile + ledger, revalidation current | resume/approval is broken; pending contracts allowed, application writes blocked |
 | 7 | idempotent | the same generation produces no byte difference | the generation is unstable |
 | 8 | outside the marks | a merged file's text outside the markers is unchanged | the user's text was touched; restore it |
 | 9 | sharing | one `cykeek` block; `git check-ignore --no-index` says no for three contracts, yes for `.cykeek/verify/probe`; `git ls-files -- .cykeek` empty | hidden contract, tracked/local artifact or conflicting rule; report/fix within ownership |
@@ -160,7 +160,7 @@ Two loops, and only two; everything else is a step inside a gate. Verification s
 
 Answer in one sentence and move. The ladder is cheap; skipping it is what produces a dropdown that animates on hover, a fourth typeface, or a 900-line module nobody asked for.
 
-**Inside Contract — the spec.** The smallest falsifiable statements, not a plan document: concrete inputs, outputs, counts or invariants. Visual work adds duration/curve, applicable states and width changes at 320, 390, 768, 1024, 1440; V-cases carry ID, stop, measured window, assertion, status. Non-visual work names its command or document check, never fictitious widths. If the spec would outgrow the work, keep the two checks that catch a real failure; proof, ownership and evidence gates still hold.
+**Inside Contract — the spec.** Small falsifiable inputs/outputs/counts/invariants. Design-code rows cite fileKey/nodes, reviewed revision/capture, scope, exact user confirmation/date in DESIGN profile/task ledger; proposals/read-only rows may precede it, code dispatch may not. Visual work adds duration/curve/states/width changes at 320/390/768/1024/1440; V-cases ID/stop/measured window/assertion/status. Non-visual checks name commands/doc checks, no fictitious widths. Compress spec to real failure checks, never approval/proof/ownership.
 
 **Inside Prove — the four-move loop.** Act, Changes, Review, Loop. Recursive: each round's output is the next round's input, and the ledger records the rounds. Named once here so no domain file repeats it.
 
@@ -171,7 +171,7 @@ Answer in one sentence and move. The ladder is cheap; skipping it is what produc
 
 Bounds: three rounds, one assertion per round, two widths per visual round; § Stops' two-round plateau stops earlier. Skill-specific checks ride on this loop — GSAP retimes a timeline position, WebGL re-freezes a frame, a scroll act re-captures its beat. A review or audit that builds nothing still runs Changes and Review on the artifact it was given.
 
-**When the work compresses.** A one-line change or an obvious bug: orient, slice, prove. A review or audit: orient, route, brief as the report, close — nothing is built. A research question: orient, route, close with the evidence named. Multi-session work: the ledger is what makes it one task instead of several. Where a domain file's own decision order disagrees with this file, the domain file wins: this is the shape of the work, not its content. Proof is never the gate that gets skipped.
+**When the work compresses.** One-line/obvious bug: orient/slice/prove, but design changes still route through Figma confirmation first. Read-only review/audit: orient/route/report/close. Research: orient/route/evidence. Multi-session ledger keeps one task. Domain order owns its content; compression never skips Figma approval, source revalidation or proof. Pure non-visual work remains unaffected.
 
 ## Triage
 
@@ -179,7 +179,7 @@ Read when the request is a **problem**, not an instruction. "This feels slow", "
 
 | What they said | The flow | What it ends with |
 | --- | --- | --- |
-| "I don't know what it should look like" | Prototype | variants behind a picker, their choice |
+| "I don't know what it should look like" | Prototype | Figma directions, shown link/render, scoped user confirmation |
 | "Build X" | Build — gates 4 to 6 | the thing, verified |
 | "It feels slow / too much motion" | Subtract — `motion.md` § Audit | a findings list, then removals |
 | "Does it hold up?" | Break | what broke, with the fix |
@@ -190,7 +190,7 @@ Read when the request is a **problem**, not an instruction. "This feels slow", "
 | "How do they do X?" | Research — `agents.md` § Research card | a nine-slot card, then an integration plan |
 | "You keep getting this wrong" | Capture | a rule, or better, a check |
 
-**Prototype — when the look is the open question.** Divergence, not iteration on one idea: three tints of the same card waste the comparison; each variant must be a direction you could defend shipping alone. The gate is shared before divergence starts — every direction answers `design.md` § The gate (job, one action, hierarchy, states), and variants may differ on the axis, never on those. A page whose timeline is the wheel adds `motion-stack.md` § The scroll score to that frame. Scope to one piece ("the dashboard" is a project; a stat card is a run), say why it is the highest-leverage one, offer the rest as follow-ups. Recon the stack, tokens and personality; variants use the project's tokens and still feel native — sharing tokens is not convergence. Name the directions: default 3, never more than 5, each with a distinct axis (layout, density, personality, motion, interaction model); if two would differ only in accent colour, they are one direction — replace one. Build in isolation: `/prototypes/<slug>`, or one self-contained HTML file with no project; copy `assets/picker.html` verbatim — it is chrome, never restyled with project tokens; one variant at a time, full size, in realistic surroundings (a toast needs a page behind it); switching is instant — it happens a hundred times a session, so it gets no animation. Verify, then stop: every variant renders, every interaction responds, console clean; present the table — Variant, Axis, When it wins, What it costs — and never pre-pick a favourite; if asked which I would choose, answer from the product's personality and how often the piece is seen, not from taste. Promote on choice on the project's conventions, then delete the prototype surface; a riff request keeps the harness and diverges around the chosen direction.
+**Prototype — Figma first when the look is open.** Run `design.md` § Gate and § Figma approval. Use supplied/existing link, else ask canvas link; no silent file creation. Inspect/reuse its system, question absent/conflicting primitives. Scope one high-leverage piece; prepare directions IN Figma (default 3, ≤5, genuinely different axes, shared job/action/states; scroll work adds its score). Show link/render and Variant/Axis/When it wins/Cost; iterate there until explicit user satisfaction/confirmation of exact revision/scope. No HTML/React variant, scaffold, app tokens or code picker before that evidence is persisted/revalidated. Only afterward, if interaction proof still needs code, a scoped isolated prototype may copy `assets/picker.html` verbatim: full-size realistic surroundings, instant switching, render/interaction/console checks. Picker choice never approves an unconfirmed design revision; return such changes to Figma. Promote only confirmed scope; remove task-owned prototype after acceptance under cleanup rules.
 
 **Break — when the question is durability.** Feed the component data it was not designed for, behind a "Demo data / Worst case" toggle: the longest plausible name, an unbreakable email, a one-letter name, an empty list, five thousand rows, zero, a negative, a long label, non-Latin text, emoji, numbers with many digits. Report every break with its fix; do not fix silently — the list is the deliverable.
 
@@ -202,9 +202,9 @@ Read when the request is a **problem**, not an instruction. "This feels slow", "
 
 **Dispatch is the default, sized to the problem.** Bounded independent research, investigation, build and review rows leave together: at most three active workers, three rows per batch, one writer per file; reuse idle workers. Prove a deferred subagent capability before dispatch. Inline is limited to trivial/tightly coupled work or settled evidence, with `mode: inline — <reason>`; row count or vague overhead is no exemption. Builder and reviewer stay independent even for inline builds. Missing capability stops for explicit `run it serially` approval, recorded in capability/HEARTBEAT/ledger (`agents.md` § No subagents), never silently weakening the pipeline.
 
-A worker gets the contract, rows, current rules card/language override scope, dev/log identity/query and artifact context, never session history (`agents.md` § Contract); inherit on resume/restart. One English outcome per round: state, counts, deltas, blocker; pre-send/pre-accept language checks return drift to the same worker. Otherwise accept or return only delta/retest scope. Review each built row against its assertion, then `review.md`; only the orchestrator writes the ledger. Keep workers until approval; only the orchestrator commits, only when asked, locally.
+A worker gets contract/rows/card/language scope, dev/log identity/query/artifact context, never session history. Design-code dispatch/resume first revalidates and carries the DESIGN profile/task-ledger approval identity; record source drift, invalidate affected scope and block code until Figma reconfirmation. Proposal/read-only rows may proceed. One English outcome/round: state/counts/deltas/blocker; return language drift, otherwise delta/retest only. Independent assertion then `review.md`; orchestrator alone writes ledger/authorized local commits. Keep workers until task approval, distinct from design confirmation.
 
-**While building.** One artifact at a time, the smallest slice its assertion can judge. The project's vocabulary first: tokens, components, patterns; a new abstraction earns its place at the third use, not the first. Dependencies, lockfiles and config stay untouched unless explicitly in scope. Leave the project runnable at every stopping point — a half-applied refactor is a broken session. Split only independent slices; two writers on one artifact overwrite each other.
+**While building.** One artifact/assertion; design code only within revalidated confirmed scope. A requested visual revision returns to Figma before code; unchanged confirmed restoration reuses evidence. Project tokens/components/patterns first; new abstraction earns third use. No dependency/lockfile/config edits outside scope. Keep runnable at stops, independent slices only, one writer/artifact.
 
 **Cleanup dispatch is automatic.** After testing/review writers and readers finish, assign an available worker bounded cleanup; after acceptance releases evidence, assign it again. Supply root, baseline/inventory allowlist, required run/workspace dependencies, source/config/tests/assets/fixtures, active processes/readers and retained reasons/release conditions (`workspace.md` § Cleanup). Exact task-owned disposables only: no broad deletion or link/junction escape; unknown ownership stays and is reported. Pending approval, unresolved failures, supplied originals and REA dependencies remain protected. A different read-only reviewer verifies exact paths/bytes, links, diff and relevant smoke check; the deletion worker never grades itself. Incomplete cleanup blocks close.
 
@@ -238,7 +238,7 @@ Ask:     ship this, or change the copy first?
 
 One question per stop, never two. `Changed:` names the file and the lines. `Proof:` is a command and its output, never an adjective. Silence is not an answer. These are the same facts as gate 8 Close, addressed to a person instead of the next session.
 
-**What sends it back.** Prove fails → the four-move loop → still fails after three rounds → Contract with the smallest version that works. The user rejects the brief → Orient. The user rejects the result → the gate named in their reason, never the top. A row keeps failing → split it before assigning it again. A fact is missing and the act is safe → assume, record the assumption in `HEARTBEAT.md`, proceed.
+**What sends it back.** Prove fails → loop → still fails after three rounds → Contract. Rejected brief → Orient; rejected result → named gate. Design revision/source drift → Route/Figma approval, affected code blocked. Repeated row failure → split. Ordinary safe missing fact → recorded assumption; canvas/system/approval never assumed. Design confirmation and task APPROVED/SHIPPED are separate, neither authorizes commit/push.
 
 **The budget — when to stop.**
 
@@ -259,7 +259,7 @@ Hitting a cap is not permission to continue: it is a stop with the blocker named
 
 ## Resume and close
 
-After compaction, restart, a returned report, failure or correction: re-read `AGENTS.md` including its English-only card and recorded explicit override scope, read the ledger state, re-enter that gate, refresh the receipt; propagate the scope and check language before sending/accepting. Never infer state from memory. REA recovery follows `rea-evidence.md` § Recovery: preserve partial records and cleanup ownership; timeout/cancel never proves completion or resource disposition.
+After compaction/restart/report/failure/correction: re-read AGENTS/card/language scope and ledger, re-enter gate, refresh receipt, propagate scope/check language. Before resumed design code revalidate DESIGN profile + ledger confirmation against scoped current Figma source/system; record drift, block invalidated scope, no memory/agent-label approval. REA recovery preserves partial records/cleanup ownership (`rea-evidence.md`); timeout/cancel proves neither completion nor cleanup.
 
 Close requires independently verified post-acceptance cleanup: every retained artifact has a reason/release condition, removed links are marked pruned, unknown ownership is reported, incomplete cleanup blocks close. Then release workers and persist the orchestrator-owned ledger so the next session resumes the same cases. Three lines: outcome, proof, open item/next route. On a branch, offer merge locally, push/open a PR, or keep as-is and wait; discard only when asked. Otherwise leave changes uncommitted unless requested; authorized local commits follow `agents.md` § Git, publication needs separate permission. Lasting corrections go through `§ Triage` Capture.
 

@@ -30,10 +30,10 @@ Seven phases, in order, with a proof pass before the handoff.
 2. **Ask properly** — five open questions in one message: what problem it solves and for whom, what done looks like, what exists today, what it should feel like, and what cannot change. The detected facts print above them so nothing is asked twice, and anything the invocation already answered is skipped. A second round covers at most three gaps, and then it stops asking.
 3. **Brief** — the answers compress into the goal, audience, done, not, unknown, fixed, feel, shape, risky and first fields. `Shape` names the workstreams in dependency order with the reference row each one uses, which is what makes an agent act on the problem rather than on the request.
 4. **Tailor** — the brief selects a subset, not a variant of everything. A prototype marketing page drops the release gates, `react-doctor` and `prune-tests` rows entirely; a production dashboard keeps them and adds density modes, table rules and the chart cleanup pass. Tailored output is materially shorter than generic output.
-5. **Write** — creates its own files freely, appends marked blocks to a token stylesheet or Tailwind theme after showing the diff, and never touches dependencies, lockfiles, lint config or existing source. `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` are shared project files; one marked `.gitignore` block excludes only `.cykeek/`, with explicit exceptions for the contracts. Refresh migrates the old four-path block without changing outside rules. It also reads the source layout and records every architecture finding — a feature living in an entry file, device access outside `hardware/`, a cross-feature private import or an import-time device open — in `.cykeek/verify/architecture.md`, with the owner the behaviour belongs to and the check that must still pass. Setup never performs the extraction: the handoff names the first bounded feature move as the next route, and Part 2 dispatches it under the changing-code rules, with the baseline and untouched paths re-run.
+5. **Write** — creates contract records freely; application token/theme writes require scoped Figma confirmation before a marked, previewed diff. Pending approval never permits application scaffolding. Dependencies, lockfiles, lint config and existing source remain untouched. `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` are shared; one marked `.gitignore` block excludes only `.cykeek/`, with contract exceptions. Refresh migrates the old four-path block without changing outside rules. Layout findings — feature logic in an entry file, device access outside `hardware/`, private cross-feature imports or import-time device opens — go in `.cykeek/verify/architecture.md` with owners/checks. Setup never extracts them; the handoff names a bounded Part 2 task under the changing-code rules, baseline and untouched paths re-run.
 6. **Hand off** — the nine checks, then a short handoff: what was written, the architecture findings, which route the next task should take, and the one next action.
 
-After setup, every task uses eight gates — orient, route, brief, contract, slice, prove, show, close — opening with a receipt naming the rules card and owning section. Failed gates return to their named owner; small work compresses the brief, never proof. Delegate to the problem's needs: independent investigation/build/review runs concurrently within three active workers, one writer per file, separate builder/reviewer; reuse workers for send-backs and cleanup. Inline is limited to trivial/tightly coupled work or settled evidence, with a recorded reason; unavailable delegation requires explicit `run it serially` approval, never silent self-grading. Contracts and eight-line outcomes live in `.cykeek/verify/<task>.md`, states `PLANNED` to `SHIPPED`; restarted workers resume there. UI work adds UX, Direction, Build and Review lenses, never letting the builder grade its own artifact. Updates lead with outcomes and decisions/blockers; multiple phase/status/results use compact evidence tables, not narration, raw log dumps or invented percentages.
+After setup, every task uses eight gates — orient, route, brief, contract, slice, prove, show, close — opening with a rules-card receipt. Design work routes through Figma confirmation before code; contract rows and design-code dispatch/resume carry revalidated approval evidence. Independent review checks approval separately from implementation parity. Small work compresses the brief, never approval/proof. Independent investigation/build/review runs concurrently within three active workers, one writer per file, separate builder/reviewer; reuse workers for send-backs/cleanup. Inline requires trivial/tightly coupled work or settled evidence and a recorded reason; unavailable delegation needs explicit `run it serially`, never self-grading. Contracts and eight-line outcomes live in `.cykeek/verify/<task>.md`, states `PLANNED` to `SHIPPED`; UI adds UX, Direction, Build and Review lenses. Updates lead with outcomes/decisions/blockers and compact evidence tables, not narration, log dumps or invented percentages.
 
 Re-running it is a refresh, not a rebuild. It diffs the disk against the manifest the first run wrote, reports the rows that went stale, asks only about the changed facts, and produces no diff at all if nothing changed.
 
@@ -41,15 +41,15 @@ Re-running it is a refresh, not a rebuild. It diffs the disk against the manifes
 
 ### `AGENTS.md`
 
-The process contract, capped at 240 lines. Sixteen sections start with a twelve-line **rules card**: precedence, receipt, gates, English-only agent communication/workspace prose across compaction and worker restarts, delegation, runtime evidence, safe cleanup and re-read triggers. Check language before sending/accepting; return drift to the same worker. Preserve quotations, identifiers, paths, raw evidence and requested localization; only an explicit scoped user override changes communication language, recorded and propagated. Remaining sections cover facts, routing, ordering, completion, heartbeat, verification, orchestration, research, absorption and installed-skill initialization.
+The process contract, capped at 240 lines. Sixteen sections start with a twelve-line **rules card**: precedence, receipt, code/design gates including mandatory pre-code Figma confirmation, English-only agent communication/workspace prose across restarts, delegation, runtime evidence, safe cleanup and re-read triggers. Check language before sending/accepting; return drift to the same worker. Preserve quotations, identifiers, paths, raw evidence and requested localization; only an explicit scoped user override changes communication language, recorded and propagated. Remaining sections bind facts, routing, approval ordering/evidence, completion, heartbeat, verification, orchestration, research, absorption and installed-skill initialization.
 
 The non-negotiables are the rules that hold even when no skill is loaded — the ones that decide whether the output looks like a considered interface or like everything else an agent produces on a first attempt.
 
 ### `DESIGN.md`
 
-The design system, capped at 300 lines, fifteen sections: a twelve-line design card (kind, what is sold, the one action, the one thing, palette and type rules, refused tells, widths, review mode), then principles, reference profiles, colour, type, space and grid, elevation, motion tokens, iconography, density modes, the responsive ladder, component contracts, composition patterns, content voice, and the acceptance checks run before done.
+The design system, capped at 300 lines, fifteen sections: a twelve-line design card, principles, reference profiles, colour, type, space/grid, elevation, motion, iconography, density, responsive rules, component contracts, composition, voice and acceptance checks. The reference profile records Figma approval status, link/fileKey/nodes, reviewed revision or identified capture, exact scope, verbatim user confirmation/date and revalidation; the task ledger holds the same identity. The card alone is not approval.
 
-Components are specified before they are built. Each one gets a sixty-line spec in `.cykeek/components/`: purpose, anatomy, tokens consumed, every state including empty and error, behaviour per breakpoint, motion, accessibility, anti-patterns and acceptance checks. The index at `.cykeek/components/index.md` is seeded at setup from what the repo already ships — one canonical per family, with its path — and every value written into `DESIGN.md` names the file and line it came from, or is marked invented.
+Components are specified before they are built. Each one gets a sixty-line spec in `.cykeek/components/`: purpose, anatomy, tokens consumed, every state including empty and error, behaviour per breakpoint, motion, accessibility, anti-patterns and acceptance checks. The index at `.cykeek/components/index.md` is seeded at setup from what the repo already ships — one canonical per family, with its path — and every value in `DESIGN.md` cites extracted file/line or confirmed Figma node/revision provenance; missing/conflicting values remain gaps, never invented defaults.
 
 The responsive ladder is binding, not advisory: breakpoints 360 through 1440, `clamp()` type, 44 by 44 touch targets, hover motion gated behind `(hover: hover) and (pointer: fine)`, dashboards that collapse their sidebar, regrid KPIs 4 to 2 to 1, and decide per table between card-per-row and horizontal scroll with a sticky first column. It also carries the phone-specific fixes — no sticky hover, `100dvh` instead of `100vh`, inputs at 16px so iOS does not zoom the page.
 
@@ -136,7 +136,7 @@ Before a fix is written, `references/code.md` § Ladder asks for the first rung 
 
 ### The gates, in order
 
-Every task runs eight gates — orient, route, brief, contract, slice, prove, show, close — and each has a named destination when it fails, so work goes back to the step that owns the problem instead of to the top. A change that fits in one round skips the brief and stops once, with the result. At every stop the agent shows exactly five lines — state, what changed with the file and its lines, the proof as a command and its output, what comes next, and one question — then waits for your answer before touching the next row. Budgets keep the loop finite: three rounds per assertion, two attempts per gate, one question per stop, and a cap is a stop with the blocker named, never a fourth attempt.
+Every task runs eight gates — orient, route, brief, contract, slice, prove, show, close — each with a named return when it fails. A one-round change may compress the brief/stops, never Figma confirmation. Every stop shows exactly five lines — state, changed file/lines, command/output proof, next, one question — then waits. Budgets remain finite: three rounds per assertion, two attempts per gate, one question per stop; a cap stops, never waives approval.
 
 ### When the question is security
 
@@ -151,9 +151,9 @@ A missing capability degrades that dimension and is stated rather than faked —
 
 ### Figma
 
-Figma is the one source that cannot be approximated, so it gets a hard gate: if the Figma MCP is not configured in the session, the skill says what to add and ends the turn. No approximation from the screenshot, no scaffolding, no partial work — the source is missing, so everything downstream would be invention.
+New/unconfirmed screens and revisions to confirmed designs require Figma approval before design-related code. Reuse the supplied/existing link; otherwise ask for the canvas link, never silently create a file. Inspect/reuse the current design system; missing/conflicting primitives are questions, not invented starter tokens. Prepare the proposal in Figma, show its exact link and render, iterate until explicit user satisfaction/confirmation of that revision and scope. No HTML/React prototypes, application scaffold, token/theme writes or picker before confirmation—even during setup. Brief acceptance, “continue”, silence, green tests and agent-authored “approved” do not qualify. Missing required MCP read/write/render access blocks dependent design work; no screenshot approximation. Non-visual work, read-only reviews and setup-only contract records remain allowed.
 
-Once connected it takes one identified frame render — `fileKey`, node ID, rendered versus natural size, and where the PNG was saved — and reuses it for the session instead of screenshotting per turn. It then walks the node tree recursively until every visible node is covered or explicitly skipped, batches every independent read into a single round, and writes a closed node spec the build reads. Verification is a counted comparison in both directions: every mark the frame draws must appear, every mark the app draws must trace to a source node, and a chart axis, baseline, tick or badge the frame never draws is a blocking defect rather than a convention. Image equality is claimed only when a comparison tool actually ran; without one the case is `UNVERIFIED` and the measured geometry, type and mark counts carry the verdict.
+Approval identity lives in the DESIGN reference profile and task ledger: link/fileKey/nodes, reviewed revision or saved capture, exact scope, verbatim user confirmation/date. Revalidate source/system before each design-code dispatch/resume; changed sources or requested revisions invalidate affected scope, including shared-component consumers, and return to Figma. Unchanged confirmed implementation/restoration reuses evidence after revalidation. Design confirmation differs from later task acceptance; neither grants commit/push permission. One identified render per reviewed revision records rendered/natural size and saved PNG; unchanged evidence is reused. Recursively cover nodes, batch independent reads, write a closed node spec. Independently count parity both ways: every source mark appears, every app mark traces to a node, chart defaults included. Pixel equality requires an actual comparison tool; otherwise `UNVERIFIED`, with measured geometry/type/count evidence.
 
 ## The rules ship with it
 
@@ -223,7 +223,7 @@ Not      a full accounting suite, an export pipeline, a mobile app
 Unknown  assumed: auth is out of scope for this pass
 Fixed    Next 15, shadcn, two weeks
 Feel     linear.app — quiet, dense, one accent
-Shape    1. tokens and shell — references/design.md
+Shape    1. Figma proposal and confirmation — references/design.md § Figma approval
          2. invoice list and filters — references/design.md § UX
          3. row motion and empty states — references/motion.md
 Risky    table density at 1440; the empty and overdue states
@@ -254,10 +254,10 @@ DESIGN.md      287 lines    motion: expressive   density: comfortable
 HEARTBEAT.md     34 lines    pending: 0
 .cykeek/                    verify/capability.md, tools.md, skills.md, architecture.md; components/, state and manifest
 
-Assumptions: no reference supplied, so the design system starts neutral.
+Pending: no canvas link/system supplied; no invented starter or design code.
 
-Next route: references/design.md, then references/motion.md
-Start with the hero, then the pricing section.
+Next route: references/design.md § Figma approval, then references/motion.md
+Next: ask for the Figma canvas; prepare/show hero and pricing before code.
 ```
 
 ## Guardrails
@@ -285,8 +285,8 @@ references/         twenty-seven hubs, each opened at its named sections:
                     process, design, code, rust, gpui, rune, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
                     domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    170 cases: cold start, tailoring, merge safety, idempotency, preflight,
-                    routing, browser probing, Figma, plateau, skill-less machines, write path,
+evals/evals.json    180 cases: cold start, tailoring, merge safety, idempotency, preflight,
+                    routing, browser probing, Figma-first approval/revisions/dispatch/resume, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,
                     the Android gate and its official routes, the lean ladder, the review report,
