@@ -34,6 +34,7 @@ Four files answer the stack, and guessing it wastes the rounds that follow.
 | Views to Compose | `jetpack-compose/migration` | migrate per screen, never as one rewrite |
 | Adaptive layouts, phone to tablet | `adaptive` | window size classes, not a single width |
 | Navigation | `navigation-3` | one graph, typed routes |
+| Navigation (back gestures, predictive) | `navigation-event` | explicit back, Predictive Back with `androidx.navigationevent` |
 | Test strategy and harnesses | `testing-setup` | fakes before mocks, the ladder in `code.md` § Ladder |
 | App size, R8, keep rules | `r8-analyzer` | R8 decides optimisation; a keep rule needs a reason |
 | ANR, jank, startup | `anr-audit-and-fix` | find the stall before changing code |
@@ -68,6 +69,17 @@ Eight lines that hold in every Android task, whatever the route.
 - State in the ViewModel, unidirectional: a composable reads state and emits events, it does not fetch.
 - Every dependency through the version catalog; a new one is a decision the user makes.
 - R8, baseline profiles and `targetSdk` left as the project has them unless the task is exactly that.
+- Form factor surface: the device category (phone/tablet by default; Wear, TV, Cars, XR only when the project/module requires it). Ask what form factor is in scope before inferring render expectations.
+
+### Device coverage
+
+Android's official skill catalog covers a bounded set of supported device families. Do not infer coverage for surfaces not in the project's declared form factor or the user's explicit request. Mark any render or test path as `UNVERIFIED` if:
+
+1. The task does not target the assumed phone/tablet default.
+2. The upstream skill's scope excludes the requested surface (e.g., Wear, TV, Cars, XR, foldable).
+3. No emulator, device, or Robolectric path exists for the declared surface.
+
+When a surface is explicitly requested, state the expected device class, window dimensions, and input mode from the skill's scope. Do not apply phone/tablet window classes or interaction patterns to Wear, TV, Cars, or XR unless the skill supports them and the project's setup confirms it. The render checkpoint in any task proof must name the specific form factor and verify against it.
 
 ### The fence
 
