@@ -36,9 +36,9 @@ Reference library: D:\Coding\cykeek
 | --- | --- |
 | Runtime | none — no `package.json`, no build, no test runner |
 | Dependencies | none, by design |
-| Shipped files | `SKILL.md`, `README.md`, 27 files in `references/`, `assets/picker.html`, `evals/evals.json` |
+| Shipped files | `SKILL.md`, `README.md`, 28 files in `references/`, `assets/picker.html`, `evals/evals.json` |
 | Sizes | `SKILL.md` 496 lines · hubs at their per-file caps · `README.md` 305 |
-| Evals | 192 cases in `evals/evals.json`, assertions in plain English |
+| Evals | 202 cases in `evals/evals.json`, assertions in plain English |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -89,7 +89,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change the WebGL domain | `references/graphics.md` § WebGL, then `references/motion.md` § Curves | a GPU scene before the gate, or an API recalled from memory |
 | Change the web-animation domain | `references/graphics.md`, then `references/motion.md` § Curves | a specialized surface before the gate, or a duplicated motion rule |
 | Change the motion clone protocol | `references/motion.md` § Clone | a clone verdict without row numbers |
-| Change the Android hub | `references/platform.md` § Android, `SKILL.md` routing row | an Android API recalled from memory |
+| Change the Android hub | `references/android.md`, `SKILL.md` routing row | an invented skill alias, skipped specialist workflow, or an Android API recalled from memory |
 | Change the Windows hub or its debug route | `references/windows.md`, § Debugging | a WinUI or WinRT claim from memory, mixed packaged/unpackaged paths, or a fix before the dump's kind, symbols and build are named |
 | Change the lean ladder, the module/hardware-directory rule or the review report | `references/code.md` § Ladder, § Moments, `references/review.md` | a finding with no concrete case, or device access outside `hardware/` |
 | Change the comment rule, or where a shortcut is recorded | `references/code.md` § Comments, `references/review.md` § The ledger | a comment where a name belongs, or a marker left in the source |

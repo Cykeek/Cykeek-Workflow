@@ -109,7 +109,7 @@ A gif, a screen recording, a still or a link is an instruction to match, not to 
 
 ### When the project is Android
 
-Android work is gated, not assumed: the hub opens on a `settings.gradle`, an `AndroidManifest.xml`, a `gradlew` or an explicit request, and stays shut on a web project that merely mentions the platform. `references/platform.md` § Android names the official Google skill that owns each job — Compose, adaptive, navigation, testing, R8, edge-to-edge, Play — with the decision it forces, the eight floors that hold everywhere, and the fence: no API, version or Gradle flag from memory, and an unread one stays UNVERIFIED. The design widths become window classes, and the proof is a build, a test run and a render on an emulator, a device or Robolectric.
+Android work is gated by project evidence or an explicit request, not a web mention. `references/android.md` selects exact official Google task specialists, then requires their prerequisites, ordered workflow, relevant references, troubleshooting and verification. Existing stack/versions stay intact; no universal phone, Compose or window-width defaults. Catalog coverage is not device proof: results name the exercised target and checks; missing evidence stays UNVERIFIED. Optional skills can be read from official source without installation.
 
 ### When the project is Rust
 
@@ -157,7 +157,7 @@ Approval identity lives in the DESIGN reference profile and task ledger: link/fi
 
 ## The rules ship with it
 
-`references/` holds twenty-seven indexed hubs; read only named sections. `process.md` owns the eight gates. Existing design, review and glass owners stay authoritative. `apple-design.md` distills `dickwu/apple-design-skill` at `ab027f02f51572fcf494cbc182dd26b888a1d2bd`: Apple HIG source discipline, five review lenses, cross-platform scope, focused reviews, heritage and code audits. Its MIT notice is preserved; 123 Apple-owned HIG pages stay linked-only, current official pages required for claims. Four REA hubs absorb `morluto/rea` v7.0.0 (MIT), pinned at `6d2404983fbc2d5d9778510cecb49e20bc08d948`: `rea-targets.md` routes authorized shipped artifacts, not complete-source repositories; `rea-evidence.md` preserves identity, coverage, claims and recovery; `rea-environments.md` covers consent, protected state, capture, grading, export and fresh replay; `rea-development.md` covers bug-fix, optimization, tool-contract, CI and changelog proof. Upstream skills remain optional depth; no engine or pull script runs. `assets/picker.html` remains verbatim prototype chrome.
+`references/` holds twenty-eight indexed hubs; read only named sections. `process.md` owns the eight gates. Existing design, review and glass owners stay authoritative. `apple-design.md` distills `dickwu/apple-design-skill` at `ab027f02f51572fcf494cbc182dd26b888a1d2bd`: Apple HIG source discipline, five review lenses, cross-platform scope, focused reviews, heritage and code audits. Its MIT notice is preserved; 123 Apple-owned HIG pages stay linked-only, current official pages required for claims. Four REA hubs absorb `morluto/rea` v7.0.0 (MIT), pinned at `6d2404983fbc2d5d9778510cecb49e20bc08d948`: `rea-targets.md` routes authorized shipped artifacts, not complete-source repositories; `rea-evidence.md` preserves identity, coverage, claims and recovery; `rea-environments.md` covers consent, protected state, capture, grading, export and fresh replay; `rea-development.md` covers bug-fix, optimization, tool-contract, CI and changelog proof. Upstream skills remain optional depth; no engine or pull script runs. `assets/picker.html` remains verbatim prototype chrome.
 
 They are why it never depends on what a machine has installed. A routing row names a reference, not a skill. If the matching skill happens to be present it is loaded for depth; if it is absent, nothing breaks, because the reference was the contract all along.
 
@@ -271,7 +271,7 @@ Next: ask for the Figma canvas; prepare/show hero and pricing before code.
 
 ## Requirements
 
-Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty-seven reference files, one HTML asset, and a JSON test suite.
+Any client that discovers Agent Skills from `.agents/skills/`. No Node, no build step, no dependencies. The skill is Markdown, twenty-eight reference files, one HTML asset, and a JSON test suite.
 
 Two model traits are not negotiable, because the contract rests on them: reasoning over its own evidence, and image input. Both are checked before a question is asked, and a session missing either is stopped with the fix — switch the model — rather than run degraded.
 
@@ -281,11 +281,11 @@ Task-required checks are scoped, never a global tool PASS. Record <=16-line capa
 
 ```
 SKILL.md            the skill itself
-references/         twenty-seven hubs, each opened at its named sections:
+references/         twenty-eight hubs, each opened at its named sections:
                     process, design, code, rust, gpui, rune, motion, motion-stack, graphics, review, security, agents, platform, ui-sdk,
-                    domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
+                    android, domain, ui-traps, context, workspace, windows, infra, integrations, glass, apple-design, rea-targets, rea-evidence, rea-environments, rea-development
 assets/picker.html  the prototype picker chrome, copied verbatim
-evals/evals.json    192 cases: cold start, tailoring, merge safety, content-aware refresh, preflight,
+evals/evals.json    202 cases: cold start, tailoring, merge safety, content-aware refresh, preflight,
                     routing, browser probing, Figma-first approval/revisions/dispatch/resume, plateau, skill-less machines, write path,
                     the two gates, the design lenses, the card version, the scroll score, the receipt,
                     commit shape, amend, push permission, attribution, frame-by-frame cloning,

@@ -199,7 +199,7 @@ Report the breaks before fixing them — several are design decisions, not bugs.
 - [ ] loading, empty, error and permission states exist where they apply
 - [ ] the project's tokens, not invented values
 - [ ] the render looked at, not just built — and the deltas named
-- [ ] Android work: not this file's phone rules — window classes, dp and insets are `platform.md` § Android; 44px targets, sticky hover and `100vh` do not transfer
+- [ ] Android work: use `android.md` § The gate and § Prove it for the declared surface; web widths, 44px targets, sticky hover and `100vh` do not transfer
 
 ## Window
 
