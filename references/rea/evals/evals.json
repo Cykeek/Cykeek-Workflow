@@ -1,0 +1,75 @@
+{
+  "skill": "cykeek",
+  "knowledge": "rea",
+  "evals": [
+    {
+      "id": 140,
+      "prompt": "investigate an authorized Windows binary; the provider timed out after returning a partial view; determine whether two versions behave identically",
+      "assertions": [
+        "references/rea/references/rea-targets.md routes one identified artifact with authorization, digest, selected members, evidence mode and finite stop; complete-source work uses ordinary source tools",
+        "Apple resource-only bundles use open_bundle_resources without executable resolution; headerless native images require explicit raw-binary format, architecture and entry_point, subject to provider capability",
+        "references/rea/references/rea-evidence.md preserves the complete producer, evidence_id, normalized_result.parent_evidence_id, coverage, limitations and unknowns; page exhaustion is not source completeness",
+        "partial evidence proves neither absence nor equivalence; static differences do not establish runtime causality; observed, inferred and unknown claims remain separate",
+        "useful partial results are reused and returned remediation names the retry/cleanup owner; client timeout or cancellation does not establish cleanup or target termination",
+        "missing engines remain UNVERIFIED; no installation, target execution or live access is inferred"
+      ]
+    },
+    {
+      "id": 141,
+      "prompt": "capture a user-owned disposable web edit and a synthetic desktop task, export both, then verify replay without exposing credentials",
+      "assertions": [
+        "references/rea/references/rea-environments.md requires unresolved write/sign-in/licence/measurement consent before the corresponding act; secrets use handles or environment variables, never chat literals",
+        "web capture records by-ID and list reads around each write; withheld-write reasons determine bounded re-recording, while contradictions stop capture",
+        "desktop save/persistence is confirmed before seed/end checkpoints; checks reject seed and a plausible near miss without depending on earlier tasks",
+        "each desktop task uses a fresh witness with seed, after_edit, near_miss and after_reset stages; at most three witness attempts; export success alone proves no replay fidelity",
+        "export reviews retained bodies, seed files, withheld/scrubbed/unscrubbed state and limitations; captured data stays local; cleanup reports surviving IDs rather than inferring success from cancellation",
+        "workspace pruning removes only task-owned generated artifacts after dependency checks; cited producers, parent links and witness records survive supersession, orphan handling and clean checks; retained tmp evidence is relocated to a stable indexed path with hash/link verification before cleanup"
+      ]
+    },
+    {
+      "id": 142,
+      "prompt": "fix an investigation provider's wrong result, reduce analysis cost, audit CI protection and prepare release notes",
+      "assertions": [
+        "references/rea/references/rea-development.md routes the concerns without authorizing target execution, live PR edits or publication",
+        "the bug regression fails on the base revision for the reported cause with independent expected values; sibling callers, malformed input, cancellation and cleanup contracts remain covered",
+        "optimization compares equivalent completed workflows with pinned revisions, target identity, engine/options, host, correctness oracle, resources and preserved Evidence; phase gains stay phase claims",
+        "CI protection is tested by controlled isolated perturbation and fails closed on missing required reports; fake/boundary/actual-engine coverage and skips remain distinct",
+        "release notes use complete pinned history and verified attribution, preserve reversions/breaking changes and leave unresolved identities unknown; preparation grants no publication authority"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

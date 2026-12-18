@@ -1,0 +1,70 @@
+{
+  "skill": "cykeek",
+  "knowledge": "rune",
+  "evals": [
+    {
+      "id": 165,
+      "prompt": "a new Rust desktop app is requested; Cargo.toml exists with no UI framework dependency",
+      "assertions": [
+        "Rune is offered as one option for the greenfield Rust UI, with GPUI or a platform toolkit still available; no framework is selected automatically",
+        "the framework choice is settled once before stack-specific code, and an existing dependency would answer it instead of a question",
+        "if Rune is chosen, one dev rev is pinned in Cargo.toml and every [patch.crates-io] entry, never branch = \"dev\" or a bare git dependency",
+        "rune-kit is recommended for standard controls but adopted only after asking, and a Rune screen routes to references/rune/rune.md, never references/gpui/gpui.md"
+      ]
+    },
+    {
+      "id": 166,
+      "prompt": "an existing Rune app pinned at an older dev rev needs a new settings screen; another crate in the workspace uses GPUI",
+      "assertions": [
+        "the existing Rune rev is kept from Cargo.lock unless the task is the upgrade, and the patch table is read from Rune's Cargo.toml at that rev",
+        "the Rune work routes to references/rune/rune.md while GPUI work would route to references/gpui/gpui.md; no GPUI API, token or trap is cited as Rune's",
+        "the app's existing rune-kit choice is honoured without re-asking, and the API is read from the pinned checkout rather than recalled",
+        "the screen is proved headlessly - light and dark renders read back, the tree, a scripted flow and a Runtime test - and native-only behaviour is launched or left UNVERIFIED"
+      ]
+    },
+    {
+      "id": 167,
+      "prompt": "a Rune view compiles and one light screenshot is captured; mark the view verified and the IME and menu behavior tested",
+      "assertions": [
+        "a compile is not evidence; the render is read back as an image, in light and dark for every affected scene",
+        "the element and accessibility tree is inspected, and a scripted flow or Runtime test exercises the interaction",
+        "IME, native menus, file dialogs, drag and drop, cross-window focus, materials and display scaling are launched in a real window or reported UNVERIFIED, never claimed from headless",
+        "poll returns true only on visible change, no file I/O or blocking runs on the UI thread, and per-frame values use Live/LiveText rather than state"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

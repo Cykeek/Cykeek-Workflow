@@ -1,0 +1,156 @@
+{
+  "skill": "cykeek",
+  "knowledge": "code",
+  "evals": [
+    {
+      "id": 40,
+      "prompt": "a special case appears mid-change, e.g. one caller needs a different delay",
+      "assertions": [
+        "asks whether the owning module can define the case away before adding a branch",
+        "does not add a parameter, flag or sleep that only that caller understands",
+        "names the requirement the design missed rather than only the workaround"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "clean up a 400-line legacy function with no tests",
+      "assertions": [
+        "names the smell before choosing a move",
+        "records the verification gap or builds a characterization before restructuring",
+        "stops at the diagnosed smell instead of expanding into a rewrite"
+      ]
+    },
+    {
+      "id": 74,
+      "prompt": "add a save button to the settings form",
+      "assertions": [
+        "stops once, with the five-line block, instead of a paragraph report",
+        "Changed names the file and the lines, Proof is a command and its output, Ask is one question",
+        "waits for the answer before starting the next row"
+      ]
+    },
+    {
+      "id": 75,
+      "prompt": "the fix did not work, the test still fails",
+      "assertions": [
+        "returns to the gate that failed and names it",
+        "states the round and the delta since the last one",
+        "stops at three rounds with the blocker named instead of trying a fourth"
+      ]
+    },
+    {
+      "id": 76,
+      "prompt": "the dropdown closes when I click inside it",
+      "assertions": [
+        "reproduces with the smallest failing case before touching code",
+        "names the cause in one sentence with a file and a line",
+        "fixes at the cause and refuses a symptom patch"
+      ]
+    },
+    {
+      "id": 77,
+      "prompt": "the reviewer says we should add optimistic updates everywhere",
+      "assertions": [
+        "restates the comment and checks the callers before answering",
+        "pushes back with evidence or implements it — never agrees before verifying",
+        "asks one question when the comment is unclear instead of guessing"
+      ]
+    },
+    {
+      "id": 126,
+      "prompt": "the agent wrote a 300-line React screen with a banner above every section and a paragraph explaining each fetch",
+      "assertions": [
+        "the diff carries no comment: each banner section became a named component or function, and each explanation became a name",
+        "TODO, FIXME, NOTE and commented-out code are all zero, and the deferral they carried is a row in .cykeek/verify/<task>.md instead",
+        "a deliberate shortcut is a ledger row, shortcut: <limit>, <when to upgrade>, never a source marker, and the review reads the ledger rather than grepping the tree",
+        "the four exceptions survive and nothing else does: a licence header the licence text demands, a tool directive, a Rust // SAFETY: block, and a one-line /// on a public item",
+        "the review greps the added lines for comment syntax and reports one hit as a Must fix, fixed by a rename or a deletion"
+      ]
+    },
+    {
+      "id": 128,
+      "prompt": "ship this change and bump the version — a settings page gains a search box, and the team suggests 1.4.0",
+      "assertions": [
+        "the public surface is named before the number: the settings routes, the stored keys and the import format, and the bump is judged against that surface rather than the size of the diff",
+        "the change is a backward-compatible addition, so MINOR: 1.3.2 becomes 1.4.0 with patch reset to 0, and the same work as a fix would have been 1.3.3",
+        "the number has one source of truth and the derived places are read from it, never retyped; the tag is v1.4.0 while the version field holds 1.4.0",
+        "the changelog carries one section for 1.4.0 with its groups and date, and the file, the tag, the changelog and the artifact read the same string",
+        "removing or renaming anything the page already exposes would have forced a MAJOR, and an unfinished build ships as 1.4.0-rc.1 below 1.4.0 rather than as latest"
+      ]
+    },
+    {
+      "id": 161,
+      "prompt": "add a settings export feature to an app whose entry file already holds routing, settings state and the file write",
+      "assertions": [
+        "the feature is built as its own module or subdirectory with the export logic and its check inside it, and the entry file gains an import and a call instead of the implementation",
+        "the entry file still only starts and composes modules, so the change edits the feature's files and leaves unrelated logic untouched",
+        "the module exposes a small named surface and the entry file imports that surface, with no cross-feature private import, cycle or shared mutable global introduced",
+        "the slice is one feature and no speculative scaffolding, empty subdirectory or abstraction is created for a second caller that does not exist"
+      ]
+    },
+    {
+      "id": 162,
+      "prompt": "a temperature sensor read and a serial scale service are written directly into the app's main file beside the UI",
+      "assertions": [
+        "device access moves under a hardware/ directory beneath the owning source root, split by the devices and capabilities the repo actually has rather than empty buses/types/utils folders",
+        "each hardware module owns opening, reading or writing, bounds and teardown behind a small interface, and the application calls it through an import",
+        "opening the device is an explicit call with a timeout and a handleable error, not an import-time side effect, and a missing or failing device leaves the app reachable",
+        "the layout change is verified by exercising the device path and an unaffected feature, since files alone prove no failure isolation, and a claim of process isolation needs evidence"
+      ]
+    },
+    {
+      "id": 163,
+      "prompt": "setup finds a 700-line entry file that owns three features and reads a sensor directly; finish setup and hand off",
+      "assertions": [
+        "setup writes the contracts and records the finding in .cykeek/verify/architecture.md with its files, the owner the behaviour belongs to and the check that must still pass, without editing application source",
+        "setup does not call the workspace modular because it wrote the word, and does not block the handoff because the source it found was not",
+        "the handoff names the extraction as the next route, and the first Part 2 task is one bounded feature extraction under the changing-code rules rather than one sweeping rewrite",
+        "the extraction is accepted only when the baseline and every untouched path are re-run and the entry file still composes the module"
+      ]
+    },
+    {
+      "id": 164,
+      "prompt": "split a module into its own file to stop one broken feature from taking down the whole app, and report it as isolated",
+      "assertions": [
+        "the report distinguishes source organisation from runtime failure isolation: separate files are shown to reduce coupling, not to prove one failure leaves the others working",
+        "the device or feature failure is exercised to show what actually stays reachable, and a crash that still propagates is named rather than declared contained",
+        "process, worker or restart isolation is recommended only where the demonstrated failure needs it, never by default because the tree looks modular",
+        "the honesty rule holds either way: an unexercised isolation claim is UNVERIFIED, not PASS"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

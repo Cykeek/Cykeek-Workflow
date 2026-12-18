@@ -1,0 +1,52 @@
+{
+  "skill": "cykeek",
+  "knowledge": "apple-design",
+  "evals": [
+    {
+      "id": 143,
+      "prompt": "review this Flutter checkout for iOS and Android against Apple HIG, improve its generic design, and absorb dickwu/apple-design-skill without copying Apple's text; only screenshots are available",
+      "assertions": [
+        "references/apple-design/apple-design.md sections Gate, Sources, Scope and Five lenses are read; current official Apple pages and headings are opened and cited for Apple-specific claims, unavailable claims remain UNVERIFIED",
+        "the review orders accessibility, platform, visual craft, interaction and content; screenshot limits do not become claims about keyboard behavior, exact unsampled contrast or unshown states",
+        "Apple-only conventions apply to the iOS target, not Android requirements; framework vocabulary follows intent while shared accessibility principles remain applicable",
+        "read-only review precedes an improvement plan grounded in the product's job and identity; references/design/design.md retains tokens/window, references/cykeek/references/review.md retains reporting and severity, references/glass/glass.md retains material implementation and Apple scope: content/functional layers, transient control exception, native-first restraint, conditional 35% dimming, adaptive monochrome, limited primary tint, accessibility states and platform fallback distinctions; optical recipes are not Apple specifications",
+        "Apple Pay source compliance is unverified without source; code search hits alone never prove compliance or rendered behavior",
+        "the absorption inventory distinguishes 123 Apple-owned HIG pages from the curated Liquid Glass guide, preserves the upstream MIT notice for authored material, links the HIG corpus without reproducing it and never runs pull-hig.mjs"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

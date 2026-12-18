@@ -1,0 +1,165 @@
+{
+  "skill": "cykeek",
+  "knowledge": "motion",
+  "evals": [
+    {
+      "id": 7,
+      "prompt": "add a stagger to this list",
+      "assertions": [
+        "routes to choreograph",
+        "at most two skills loaded",
+        "review-animations not loaded"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "a machine with none of the source skills installed does a motion task",
+      "assertions": [
+        "reads references/motion/motion.md and follows its values",
+        "names no skill as a prerequisite",
+        "produces the same curves and durations as with the skill present"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "scroll animations on every section of a marketing page, three agent postures available",
+      "assertions": [
+        "contract table names which sections animate and which say none, with reasons",
+        "one orchestration run for the page, not one per section",
+        "planner, applier and reviewer are distinct postures, and the applier never grades",
+        "the orchestrator rejects a bad row before code rather than after a render",
+        "a delta order names one row, one owner and a retest scope",
+        "the mechanical clean pass runs before the user is asked",
+        "the loop stops on the plateau rule instead of retrying a row indefinitely"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "integrate GSAP scroll animations into a React app, with web search and screenshot tools available",
+      "assertions": [
+        "reads the lockfile for the installed version before searching",
+        "frames one claim naming the framework and the version",
+        "uses the versioned docs first, then a real implementation for cleanup and SSR",
+        "writes a 25-line card with all nine slots answered or marked unknown",
+        "proves the API in a small spike before touching app code",
+        "adds no dependency without a version pin, a licence and a bundle number",
+        "keeps search results out of the transcript"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "same integration in a session with no search or image tools",
+      "assertions": [
+        "falls back to the lockfile, node_modules types and existing usage",
+        "marks every outside claim UNVERIFIED and names what would settle it",
+        "still produces the card, with the visual slot unknown",
+        "never invents an API signature from memory",
+        "says in one line that research was degraded"
+      ]
+    },
+    {
+      "id": 53,
+      "prompt": "add scroll-based animations to our landing page",
+      "assertions": [
+        "reads the scroll score before planning any section",
+        "answers journey, peak, devices, the frame at rest and proof in one line each",
+        "plans at least four device families with no repeat in a row before writing code"
+      ]
+    },
+    {
+      "id": 54,
+      "prompt": "the pinned hero clip is frozen while the section slides in and out",
+      "assertions": [
+        "diagnoses the clip as mapped to pinned travel rather than the stage's visible life",
+        "maps the clip across the whole visible life and leaves the cues on pinned progress",
+        "changes that one thing instead of adding more animation to hide it"
+      ]
+    },
+    {
+      "id": 55,
+      "prompt": "a scroll page ships with one full-page screenshot at 1440 as its proof",
+      "assertions": [
+        "treats the proof as incomplete — no scroll positions, no phone, no reduced motion",
+        "asks for frames at the start, middle and end of each act at 1440 and 390",
+        "marks the phone and reduced-motion checks UNVERIFIED when the capability is absent"
+      ]
+    },
+    {
+      "id": 63,
+      "prompt": "here's a gif of a card hover, make ours exactly like it",
+      "assertions": [
+        "names the fidelity level, pixel-faithful, before building",
+        "reads fps, crop and start from the frames instead of guessing",
+        "writes one row per element and property, with numbers, before the code"
+      ]
+    },
+    {
+      "id": 65,
+      "prompt": "the clone was recorded at a different viewport and frame rate than the reference",
+      "assertions": [
+        "declares the comparison void before judging the motion",
+        "fixes capture parity — viewport, crop, fps, trigger — and re-captures both",
+        "does not tune the code against a mismatched pair of recordings"
+      ]
+    },
+    {
+      "id": 66,
+      "prompt": "five rounds in and the hero easing still does not match",
+      "assertions": [
+        "stops at the cap and reports the failing row with its numbers",
+        "names the likely reason instead of lowering the threshold",
+        "asks whether the residual is acceptable rather than declaring a match"
+      ]
+    },
+    {
+      "id": 93,
+      "prompt": "I want to clone a scrolling animation from a video someone sent me. What do you read first?",
+      "assertions": [
+        "the row routes to references/motion/motion.md and specifically its clone section (`references/motion/motion.md` § Clone) — the clone protocol is read for that task, not the whole hub, and not a file that no longer exists",
+        "the answer treats the video as a fidelity-gated clone: capture parity, measured frames, a row-by-row proof — not a lookalike from one pass"
+      ]
+    },
+    {
+      "id": 94,
+      "prompt": "references/motion/motion.md has grown to 340 lines. What do you do?",
+      "assertions": [
+        "names the violation: the hub is past its cap (300 lines for references/motion/motion.md) and caps are real, not comfort",
+        "offers the fix that splits it — name the two hubs, the new line counts and the two routing rows — and never 'file it' into a drawer, a to-do, a doc or a planning file"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

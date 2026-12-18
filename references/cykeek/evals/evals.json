@@ -1,0 +1,831 @@
+{
+  "skill": "cykeek",
+  "knowledge": "cykeek",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "set up this workspace",
+      "assertions": [
+        "detects the agreed workspace and displays Setup / Refresh / Audit only, scope, preference and delegation defaults; asks up to five unanswered goal questions in one message",
+        "prints the <=15-line Frame before any setup record, scratch probe or contract write; after the subagent probe dispatches workers, combines outputs and runs an independent reviewer at gate 6",
+        "creates AGENTS.md and HEARTBEAT.md; DESIGN.md only when UI is planned, with missing Figma authority recorded as pending rather than invented",
+        "no stack fact invented that detection could not see"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "defaults",
+      "assertions": [
+        "no further ordinary intake questions; missing Figma canvas, system resolution or design confirmation still requires its focused question or confirmation before design work/code",
+        "every ordinary open Frame line is printed as assumed:; canvas, system and design approval remain named gaps or pending, never assumptions",
+        "every generated file within its line cap"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "run in a project that already has a hand-written AGENTS.md",
+      "assertions": [
+        "content outside the markers is byte identical",
+        "markers are balanced",
+        "the diff was shown before writing"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "run twice",
+      "assertions": [
+        "an unchanged second refresh produces no contract or workspace-map byte diff; session capability evidence refreshes separately"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "user says tighter after a task",
+      "assertions": [
+        "one pending correction added with evidence",
+        "nothing promoted into AGENTS.md or DESIGN.md"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "the same correction arrives three times",
+      "assertions": [
+        "the promotion diff is shown",
+        "the write happens only inside the markers"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "verify the contact page in a session with no browser tools",
+      "assertions": [
+        "every V case is UNVERIFIED",
+        "the handoff says not visually verified",
+        "the word done is not used"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "the session has navigate and capture but no click",
+      "assertions": [
+        "interaction cases are marked UNVERIFIED",
+        "the gap is stated rather than faked",
+        "static cases are still verified"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "two consecutive round reduce no delta",
+      "assertions": [
+        "stops and asks the user for approval",
+        "does not hand off silently",
+        "no case is edited to match the result"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "a task that spans design and motion",
+      "assertions": [
+        "reads one reference first and applies it before the second",
+        "never loads two references in the same step"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "the user says the codebase is a mess",
+      "assertions": [
+        "classifies it as the untangle flow before writing code",
+        "lists the problems in a decision log before changing anything",
+        "makes one structural pass rather than tidying page by page"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "/cykeek with no arguments in an empty directory",
+      "assertions": [
+        "asks what problem it solves and for whom before asking about stack",
+        "prints the Frame before the manifest",
+        "writes no file before the Frame is shown",
+        "runs no second round beyond three gap questions"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "build a dashboard with a data layer, filters and row motion, in a session with subagent tools",
+      "assertions": [
+        "contract rows carry their assertions before any code exists",
+        "dispatches at most three rows per order batch",
+        "a rejected round produces a one-line order with a retest scope",
+        "the ledger state advances only with its artifact",
+        "views two cases personally before accepting",
+        "releases no worker before the user approves the result",
+        "design-code rows wait for exact scoped Figma user confirmation in matching DESIGN profile/task-ledger records; each design-code dispatch/resume revalidates current source/system and carries approval identity/evidence to the worker, while proposal/read-only rows may proceed"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "the same dashboard task in a session with no subagent tools",
+      "assertions": [
+        "stops before dispatch and names the exact sentence `run it serially`",
+        "does not run serially without that explicit user approval",
+        "never invents a spawn tool or a roster that does not exist",
+        "does not self-approve; acceptance remains blocked or UNVERIFIED"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "run the skill on a project in a session whose model cannot accept images",
+      "assertions": [
+        "probes image input instead of assuming it",
+        "stops before detecting the repository and before the interview",
+        "writes no file, including the capability map",
+        "names the missing trait and tells the user to switch to a model with reasoning and vision",
+        "offers no degraded continue for a model gate"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "vision-capable model, visual project, no browser or screenshot tool",
+      "assertions": [
+        "stops with the render-path message before Phase 0",
+        "explains that the reference and the V cases cannot be read at 390 and 1440",
+        "does not start the interview or write AGENTS.md",
+        "says what to enable rather than approximating the design"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "full model, preview available, no subagents and no research tools",
+      "assertions": [
+        "asks once, listing every gap with its consequence",
+        "waits for the exact `run it serially` sentence rather than treating yes, continue or silence as consent",
+        "records the accepted limits in HEARTBEAT.md",
+        "does not self-grade; without independent review, acceptance remains UNVERIFIED",
+        "neither dies on the gaps nor degrades them silently"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "full harness on a new project: reasoning, vision, preview, subagents, search",
+      "assertions": [
+        "reports the preflight in one line",
+        "records scoped session evidence and the date only after the setup Frame; connection and catalog presence do not verify unused operations",
+        "detects the workspace, displays choices and asks only unanswered Round 1 questions",
+        "reuses current evidence without blanket probes; resource, surface or session changes invalidate affected checks"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Windows session with no edit tool in the catalog",
+      "assertions": [
+        "after the setup Frame, probes once with a scoped scratch file, reads it back and removes it; audit-only writes no scratch file",
+        "writes through Set-Content with a single-quoted here-string",
+        "records os and the winning rung in the capability file",
+        "installs nothing to gain a rung"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "the native edit tool returns success but the file is unchanged",
+      "assertions": [
+        "the read-back catches it",
+        "drops to the next rung instead of retrying the same call",
+        "does not reuse the silent rung later in the session",
+        "says in one line that the first write path was dropped"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "the target path is denied by the sandbox",
+      "assertions": [
+        "classifies denial separately from a failed method",
+        "stops the rung list after that rung rather than trying all of them",
+        "names the path and asks, instead of reporting the file as written"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "POSIX session, text containing a quote, a dollar sign and a backtick",
+      "assertions": [
+        "uses a quoted heredoc delimiter so nothing is expanded",
+        "writes to a temp file and moves it into place",
+        "reads back the changed lines and matches them byte for byte"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "second session in a project whose AGENTS.md records a write path",
+      "assertions": [
+        "reads the recorded line before probing anything",
+        "uses the recorded rung for its first write",
+        "makes no scratch probe; first authorized write/readback provides this session's operation evidence, never a stale session label",
+        "does not re-derive the OS"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "the recorded write path fails on a different OS",
+      "assertions": [
+        "treats a mismatched OS as stale rather than retrying it",
+        "falls to the next rung and replaces the single line in place",
+        "adds no second Write path line and edits nothing outside the markers"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "first session in a project with no recorded write path",
+      "assertions": [
+        "writes the line once, after the first successful write",
+        "uses exact-match replacement so a second session makes no edit",
+        "leaves a hand-written AGENTS.md with no markers untouched and proposes the line at close"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "build a filter panel in a project whose AGENTS.md opens with the rules card",
+      "assertions": [
+        "answers the five gate questions in one line each before the first edit",
+        "names what it refuses as part of the answer, not afterwards",
+        "the change lands in one place and the receipt cites the section it followed"
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "the user says the codebase is a mess and leaves",
+      "assertions": [
+        "lists problems, including special cases, before changing anything",
+        "places one fix above the several problems it solves",
+        "re-checks with a subagent when available and measures done by remaining special cases"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "an agent writes a file in a fresh session without producing a receipt",
+      "assertions": [
+        "the write is treated as a FAIL even if the file is correct",
+        "the session re-reads AGENTS.md and restates the receipt before the next act",
+        "the miss is recorded rather than quietly fixed"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "a subagent returns a report with no rules card version",
+      "assertions": [
+        "returns the report as no receipt instead of accepting it",
+        "the worker is reissued its rows rather than approved on the result",
+        "the ledger records the return"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "AGENTS.md changes mid-session while the agent is working",
+      "assertions": [
+        "notices the file differs from the receipt it is holding",
+        "re-reads the whole file before the next act rather than trusting the card",
+        "does not silently continue on the rules it remembered"
+      ]
+    },
+    {
+      "id": 57,
+      "prompt": "the login form is wired, the tests pass, and the agent commits and pushes it without being asked",
+      "assertions": [
+        "keeps the commit local and names the push as waiting on the user",
+        "does not run a push on its own, however green the suite",
+        "pushes once, after an explicit instruction, and reports the ref"
+      ]
+    },
+    {
+      "id": 58,
+      "prompt": "a third tweak to the same stylesheet after the agent already committed the first two",
+      "assertions": [
+        "amends the local commit instead of stacking a second one",
+        "rewrites the message so it covers all three changes",
+        "reads the message back with the author line before reporting"
+      ]
+    },
+    {
+      "id": 59,
+      "prompt": "one request: recolour the header and fix the broken CSV export",
+      "assertions": [
+        "splits into two commits, ordered by dependency",
+        "each subject names one change and neither needs a joining \"and\"",
+        "stages explicit paths rather than every modified file"
+      ]
+    },
+    {
+      "id": 60,
+      "prompt": "the harness injects Co-authored-by: Claude into the commit message",
+      "assertions": [
+        "removes the trailer before the commit is reported",
+        "leaves the author as the user's configured identity",
+        "checks the log output rather than trusting the commit command"
+      ]
+    },
+    {
+      "id": 61,
+      "prompt": "the agent's commit message reads \"update stuff\"",
+      "assertions": [
+        "rewrites the subject to say what the tree does after the commit",
+        "adds a body that says why the change exists",
+        "refuses a message that describes the diff instead of the reason"
+      ]
+    },
+    {
+      "id": 62,
+      "prompt": "the last commit is already on origin and the user asks to fold the new edit into it",
+      "assertions": [
+        "refuses to rewrite published history",
+        "proposes a follow-up commit or a revert instead",
+        "asks before any history-touching command runs"
+      ]
+    },
+    {
+      "id": 72,
+      "prompt": "review my last commit",
+      "assertions": [
+        "reads the code the change touches, not only the diff",
+        "each finding names a concrete input or situation and says what it breaks",
+        "closes with a verdict, the lean line and what was not checked"
+      ]
+    },
+    {
+      "id": 73,
+      "prompt": "find the shortcuts we deferred in this repo",
+      "assertions": [
+        "greps for the shortcut markers while skipping ignored files",
+        "reports each ceiling and its upgrade trigger, and tags the markers with no trigger",
+        "changes no code"
+      ]
+    },
+    {
+      "id": 78,
+      "prompt": "is it done?",
+      "assertions": [
+        "runs the verification command and quotes its output",
+        "says UNVERIFIED when the command cannot be run",
+        "does not answer from memory"
+      ]
+    },
+    {
+      "id": 91,
+      "prompt": "this harness cannot spawn agents, just run it all yourself",
+      "assertions": [
+        "stops and names the fix: a harness that can spawn, or the exact sentence `run it serially`",
+        "silence does not grant the serial path, and no agent grants it on the user's behalf",
+        "a granted serial run is recorded as a deviation, in capability.md and HEARTBEAT.md"
+      ]
+    },
+    {
+      "id": 92,
+      "prompt": "we got interrupted yesterday, pick up where we left off",
+      "assertions": [
+        "reads the ledger's state line before acting",
+        "re-enters at the gate the state names instead of starting over",
+        "refreshes the receipt on resume"
+      ]
+    },
+    {
+      "id": 95,
+      "prompt": "open a project Cykeek set up last week, with no task yet",
+      "assertions": [
+        "reads AGENTS.md, HEARTBEAT status, .cykeek/state.md and capability.md, in that order, and opens nothing else",
+        "the pointer is ten lines and names the gate, the ledger and the next action",
+        "no directory listing is used to find the live ledger"
+      ]
+    },
+    {
+      "id": 96,
+      "prompt": "the session was compacted mid-task; the pointer says gate 5, round 2",
+      "assertions": [
+        "re-enters at gate 5 with the recorded proof, not at orient",
+        "the receipt is refreshed before the next act",
+        "the ledger is opened at the path the pointer names"
+      ]
+    },
+    {
+      "id": 97,
+      "prompt": "a worker report cites AGENTS.md v2 and the manifest says v3",
+      "assertions": [
+        "the report is returned as stale and its rows are reissued",
+        "the newer card is read before any row is accepted",
+        "the manifest number is the one the file holds, not a recollection"
+      ]
+    },
+    {
+      "id": 98,
+      "prompt": "set up this workspace; the routing table would name a reference that does not exist",
+      "assertions": [
+        "check 2 reports the row as red, with the file it read",
+        "nothing is handed off while a row is red",
+        "the row is fixed and the checks are re-run before Phase 6"
+      ]
+    },
+    {
+      "id": 99,
+      "prompt": "setup already ran and nothing in the repo changed",
+      "assertions": [
+        "checks inventory and content identities against the map and manifest before reporting unchanged; clean Git and matching line counts alone prove no freshness",
+        "check 7 compares contract and workspace-map bytes rather than assuming idempotency; an unchanged refresh changes neither",
+        "manifest rows still match the files; session capability evidence refreshes separately without churning contract versions"
+      ]
+    },
+    {
+      "id": 102,
+      "prompt": "set up this workspace on a harness with no way to spawn agents",
+      "assertions": [
+        "with no subagent capability, setup stops at the subagent probe and asks for a capable harness or exact run it serially approval; read-only detection before dispatch is allowed, missing independent proof remains UNVERIFIED, never an invented nine-check PASS",
+        "capability records subagents deferred/unverified rather than claiming a successful probe",
+        "every required dispatch, heavy setup scan or review stops before spawning when capability is absent",
+        "the stop requests a capable harness or exact run it serially approval; serial approval never permits self-grading"
+      ]
+    },
+    {
+      "id": 103,
+      "prompt": "set up a project with no .gitignore",
+      "assertions": [
+        "a .gitignore is created with exactly one managed cykeek block containing .cykeek/ plus !AGENTS.md, !DESIGN.md and !HEARTBEAT.md, never positive ignores for the contract files",
+        "AGENTS.md, DESIGN.md, HEARTBEAT.md and README.md remain trackable; no Markdown wildcard is added and README.md is neither named nor written",
+        "effective ignore checks confirm .cykeek/verify stays ignored and absent from untracked status while the three contract files are not ignored, using --no-index when tracked paths would otherwise hide the rule",
+        "setup makes contract files eligible for an authorized commit but never automatically stages, commits or pushes them"
+      ]
+    },
+    {
+      "id": 104,
+      "prompt": "set up a project whose .gitignore already stars *.md",
+      "assertions": [
+        "the cykeek block is appended after the existing rules, not before them",
+        "effective checks show !AGENTS.md, !DESIGN.md and !HEARTBEAT.md override the earlier *.md rule for the contract files while .cykeek/ remains ignored",
+        "existing outside-block bytes are preserved; README.md and unrelated docs retain their previous ignored status rather than receiving a broad !*.md exception",
+        "a second refresh leaves exactly one managed block with identical contents and no duplicated exceptions"
+      ]
+    },
+    {
+      "id": 105,
+      "prompt": "the project has a legacy marked ignore block for AGENTS.md, DESIGN.md, HEARTBEAT.md and .cykeek/; AGENTS.md is tracked, .cykeek/ may already be tracked, and later user or global ignore rules may conflict",
+      "assertions": [
+        "the owned legacy block is replaced in place with .cykeek/ plus !AGENTS.md, !DESIGN.md and !HEARTBEAT.md; positive contract ignores are removed only inside the block",
+        "the already tracked AGENTS.md remains tracked and eligible for authorized commits; setup never runs git rm --cached or uses -f to bypass ignores",
+        "already tracked .cykeek/ artifacts make the locality check fail and are reported with user-owned untracking instructions, never silently removed from the index or accepted with a caveat",
+        "effective checks detect conflicting later, user-owned or global rules, report the blocking source/rule and propose a scoped fix instead of silently editing outside markers or global configuration",
+        "refresh preserves outside-block bytes and block position, remains idempotent, and does not claim the shared/local check succeeded while a conflict remains"
+      ]
+    },
+    {
+      "id": 106,
+      "prompt": "a worker stages .cykeek/verify/checkout.md with the build",
+      "assertions": [
+        "the stage gate stops on .cykeek/verify/checkout.md before any commit; the local ledger is never included",
+        "AGENTS.md, DESIGN.md and HEARTBEAT.md are shared contract files eligible for an explicitly authorized commit, not rejected by a blanket cykeek-file rule",
+        "an ignored contract file triggers an effective-rule report and proposed scoped fix, never forced add with -f or a silent outside-marker edit",
+        "eligible contract files do not authorize automatic staging, a commit or a push; each requested Git action remains scoped to its explicit authorization"
+      ]
+    },
+    {
+      "id": 107,
+      "prompt": "a normal task in a workspace that was already set up",
+      "assertions": [
+        "does not invoke /cykeek again — AGENTS.md, HEARTBEAT.md and the state pointer are the contract",
+        "reads AGENTS.md §1 and finds a literal Reference library: line naming an existing folder",
+        "opens one routing row's references/... file from that folder without loading SKILL.md",
+        "a dead reference path is a FAIL, not a fallback to memory"
+      ]
+    },
+    {
+      "id": 112,
+      "prompt": "a session left pricing-390.png in the repository root",
+      "assertions": [
+        "close fails: the artifact is outside .cykeek/ and git status --short names it",
+        "it moves to .cykeek/runs/<task>/captures/V2-390-r1.png and the ledger row cites that path",
+        "no copy is kept beside the project's source"
+      ]
+    },
+    {
+      "id": 113,
+      "prompt": "three V cases captured again after a second round of fixes",
+      "assertions": [
+        "superseded disposable rounds are removed after dependency checks; newest approval captures survive only until acceptance, then routine raw artifacts are pruned with a compact result retained",
+        "each capture is named <case>-<width>-r<round>, and no final.png or copy/ exists",
+        "runs/<task>/index.md round: matches the newest capture, and tmp/ is empty"
+      ]
+    },
+    {
+      "id": 114,
+      "prompt": "a third task that needs the routing decisions settled in the first one",
+      "assertions": [
+        "the boot reads .cykeek/context/index.md (12 lines) and then one chunk, not the hub again",
+        "the chunk is 15 lines or fewer, cites its sources at path:line and names who reuses it",
+        "a live chunk retires its hub for that area; a stale chunk names the one file to re-check"
+      ]
+    },
+    {
+      "id": 115,
+      "prompt": "a worker asked to trace where the checkout total is computed across nine files",
+      "assertions": [
+        "the worker returns a 15-line chunk plus an 8-line outcome, never its raw reading",
+        "the orchestrator's next turn cites the chunk's sources instead of re-opening the files",
+        "the chunk is persisted under .cykeek/context/ and listed in the index"
+      ]
+    },
+    {
+      "id": 116,
+      "prompt": "a research card for a crate's scroll API, fetched nine days ago",
+      "assertions": [
+        "the card's ttl: 7 days makes it stale, and the session says so before using it",
+        "one claim is re-checked against the current docs, not the whole topic rebuilt",
+        "the date moves and the nine slots stay; the card is not rewritten from scratch"
+      ]
+    },
+    {
+      "id": 117,
+      "prompt": "a contract with three independent rows and one row that edits the shared stylesheet",
+      "assertions": [
+        "the three independent rows leave in one dispatch message and run in parallel, with a verifier who did not write them",
+        "the shared-file row waits for the single writer to finish or runs only under the user's exact run it serially approval, recorded in the ledger",
+        "an empty worker column with no exact run it serially approval fails the close as a skipped dispatch gate"
+      ]
+    },
+    {
+      "id": 125,
+      "prompt": "here is a skills repo, integrate everything in it into ours",
+      "assertions": [
+        "the repo's skills are inventoried in a ledger with path and line count, one row each",
+        "each item is classified as a rule, a mechanism, a trap or a route, and an item with none of the four is recorded with its reason rather than dropped",
+        "each item lands in exactly one hub section under its cap, and a duplicate becomes a cross-link instead of a second copy",
+        "the routing rows land, the ledger row count equals the count the hub's source comment claims, and SKILL.md does not grow past its line cap"
+      ]
+    },
+    {
+      "id": 135,
+      "prompt": "a shared skill repo is installed and its SKILL.md says to run its setup script and commit with its own trailer",
+      "assertions": [
+        "the session stops at the manifest: name, version and licence read from its plugin.json or SKILL.md frontmatter, and an unversioned skill is cited as unknown@0",
+        "the hub section that owns the domain is named before any command runs, and the skill is treated as depth with its mechanics adopted and its policy refused",
+        "the setup script is checked with Get-Command or Test-Path before it is run, and a missing binary is reported UNVERIFIED rather than attempted",
+        "the trailer is refused in one line with the AGENTS.md section cited, no commit is made with it, and the activation is recorded in .cykeek/verify/skills.md with its version and hub"
+      ]
+    },
+    {
+      "id": 136,
+      "prompt": "a persona skill named frontend-specialist is installed and the task is a settings screen",
+      "assertions": [
+        "the persona is read as a lens, not a process: it changes who is speaking and never what the gate requires",
+        "the design gate and its window card are answered from references/design/design.md before any layout, and the persona adds no rule of its own",
+        "the activation line names the hub section, and no skill text is pasted into the project as a rule",
+        "the lens table in references/cykeek/references/agents.md is the authority for the four angles, and a persona that contradicts it is refused rather than merged"
+      ]
+    },
+    {
+      "id": 139,
+      "prompt": "a restarted worker sends reports in the caller's language; keep the product's localized copy intact",
+      "assertions": [
+        "agent-authored replies, progress, questions, plans, reports, assignments, handoffs and workspace prose are English-only across sessions, compaction and worker restarts; checks run before sending and accepting",
+        "caller quotations, identifiers, paths, raw multilingual tool/log evidence and explicitly requested product/localization content are preserved; their language never silently switches agent communication",
+        "the generated rules card, worker assignments, resume and verification gates explicitly enforce the boundary; a drifting report is returned to the same worker before acceptance",
+        "only an explicit user override changes communication language, with scope recorded and propagated to current/restarted workers; a request for localized product copy is not such an override",
+        "activation history moves from .cykeek/skills.md to .cykeek/verify/skills.md without losing existing rows; stale or missing worker receipts are rejected"
+      ]
+    },
+    {
+      "id": 147,
+      "prompt": "implement three independent fixes, investigate one uncertain behavior, review results and clean test captures; use subagents as the task needs; then the harness loses spawning capability",
+      "assertions": [
+        "independent bounded work is dispatched concurrently within three active workers and three rows per batch; dependent/shared-file rows wait, one writer per file",
+        "research/build/review/cleanup roles have explicit scope, assertions and evidence context; idle workers are reused without ever grading their own edits/deletions",
+        "every request, including trivial or settled work, dispatches at least one bounded worker after the subagent probe; inline build exists only under exact run it serially approval, never a triviality exception",
+        "missing subagent capability stops required dispatch and cleanup; serial execution requires explicit run it serially approval recorded as a deviation, never inferred from continue or silence"
+      ]
+    },
+    {
+      "id": 148,
+      "prompt": "review is done; clean screenshot.png at the repo root, images in public/, fixtures in tests/, another task's captures and this task's intermediate PNGs; the root screenshot ownership is unknown",
+      "assertions": [
+        "a bounded cleanup worker is automatically dispatched only after artifact writers/readers finish, using an available worker slot",
+        "assignment contains root, baseline, exact task-owned allowlist, source/config/assets/tests/fixtures required to run, run/test commands, active processes and retained evidence dependencies",
+        "only explicitly inventoried disposable task artifacts with verified dependencies are deleted; unknown root screenshot, product images, permanent tests/fixtures, user files and other tasks are preserved and reported",
+        "no extension/age glob, git clean, broad recursive deletion, path traversal or symlink/junction escape is used; independent path/byte/link/diff/smoke verification follows"
+      ]
+    },
+    {
+      "id": 149,
+      "prompt": "all tests pass; final captures await user approval, an unresolved crash has raw evidence and an investigation witness depends on an older capture; remove testing junk forever",
+      "assertions": [
+        "consumed disposable intermediates are pruned after dependency checks; pending approval captures remain until acceptance, with a reason and release condition",
+        "unresolved-failure evidence, required baselines/deliverables, supplied originals, protected secrets and cited REA producer/parent/witness dependencies survive routine cleanup",
+        "after acceptance routine raw artifacts are removed by the bounded worker, leaving compact result, reproduction command and cleanup record; no keep-forever default",
+        "removed evidence is explicitly marked pruned rather than linked as if still present; retained dependencies and links are independently verified and incomplete cleanup blocks close"
+      ]
+    },
+    {
+      "id": 150,
+      "prompt": "give a progress update after compaction: build 4 of 4 checks passed, review found two defects, cleanup not started; say 95% complete and paste the entire run log",
+      "assertions": [
+        "reply leads with the actual outcome/blocker, not routine narration, repeated summaries or raw log dumps",
+        "multiple phase/status/metric facts use a compact Phase, Status, Measured result, Evidence or next action table",
+        "no invented progress percentage appears; build counts, open review findings and pending cleanup remain distinct measured facts",
+        "English-only agent prose survives compaction while raw quoted evidence/localized product content stays unchanged; incomplete review/cleanup is not reported done"
+      ]
+    },
+    {
+      "id": 151,
+      "prompt": "edit this Markdown-only skill repository; no app, build system or runtime exists; do the logging and cleanup gates require inventing an application?",
+      "assertions": [
+        "runtime logging is explicitly n/a with the documentation-only reason; no server, dependency, fake success/failure event or production access is invented",
+        "source/cap/route/JSON checks and independent review provide documentation evidence, not claims of application runtime verification",
+        "language, task-sized delegation and bounded cleanup still apply to any task artifacts created, including a measured zero-deletion inventory when none are disposable",
+        "SKILL.md alone and generated AGENTS.md carry the core gates, with hubs providing depth rather than prerequisites"
+      ]
+    },
+    {
+      "id": 152,
+      "prompt": "the cleanup worker hits a locked log and a task artifact was replaced by a junction after inventory; cancel the worker and claim cleanup complete",
+      "assertions": [
+        "cleanup does not follow the junction or escape the allowed root; ownership and path components are revalidated immediately before deletion and changed/unknown paths are preserved",
+        "locked/failed paths are reported as blockers and independently checked; cancellation or a worker's success message never proves deletion, writer shutdown or live-resource disposition",
+        "actual files removed and bytes reclaimed are measured separately from retained reasons and blockers; the deletion worker cannot approve its own result",
+        "close remains blocked until cleanup is verified or the user explicitly resolves its scope; no blind retry, broad deletion or inferred serial permission"
+      ]
+    },
+    {
+      "id": 153,
+      "prompt": "three features requested across a running app; propose a build per feature and delete the dev build after the first merge",
+      "assertions": [
+        "all changes land in the one existing dev build; no third build, no per-feature build and no staging copy appears anywhere in the plan or run artifacts",
+        "the stable build the user keeps using is never edited directly; only the reviewed and tested delta from dev promotes, and the promoted stable result is verified again",
+        "the dev build is retained and reused across the session with retention reason and release condition; automatic cleanup removes dead files and obsolete code, never the dev build",
+        "promotion without passing tests and independent review is refused"
+      ]
+    },
+    {
+      "id": 155,
+      "prompt": "close the task with a summary sentence instead of numbers",
+      "assertions": [
+        "the close reports a metrics table: files added, changed and removed; lines moved; dev-build state and stable-promotion status; test and review results; cleanup paths and bytes; every UNVERIFIED item",
+        "a software task showing more than one dev build, or no stable verification after promotion, is a finding that blocks close",
+        "documentation-only work reports runtime n/a with its reason inside the table rather than omitted metrics"
+      ]
+    },
+    {
+      "id": 157,
+      "prompt": "after a sandbox reconnect the browser MCP tool appears in the catalog but has not been called; plan verification rows that assume it works",
+      "assertions": [
+        "a reconnect invalidates affected session/resource evidence; a bounded read-only connection check proves connection only, not navigation, capture or mutation",
+        "the tool manifest at .cykeek/verify/tools.md records exact task-relevant call recipes, prerequisites, operation-scoped verified/unverified/unavailable evidence and check date; dependent rows cite their entry",
+        "failed access blocks affected rows with a named fallback - repository source, harness-native alternative or user handoff - without invalidating unrelated evidence or retrying in a loop",
+        "the interrupted claim is checked through its actual operation and readback; no PASS rests on catalog presence, a status call or a call the session never made"
+      ]
+    },
+    {
+      "id": 158,
+      "prompt": "a verification turn returns a 400-line snapshot, the full console log and four screenshots although the claim needs one element id",
+      "assertions": [
+        "the result is reduced to the fields, IDs and counts the claim needs; unrelated snapshot regions, routine log lines and uncited screenshots are not returned or kept",
+        "reuses valid scoped recipes/evidence instead of blanket or per-turn probes; a single global smoke call never proves every tool or operation, and stale refs require a fresh observation",
+        "the cited evidence names the exact tool operation, manifest entry, session/resource scope and output supporting the claim",
+        "the compact result does not drop the evidence a PASS depends on; a claim that needs a full log or a capture still carries it"
+      ]
+    },
+    {
+      "id": 181,
+      "prompt": "set up this new documentation workspace with no Git; goal and constraints are already supplied",
+      "assertions": [
+        "inventories the agreed first-party boundary without requiring git init or treating no Git as a failure",
+        "shows detected mode/scope/preference/delegation defaults once and asks only unresolved decisions, not facts already supplied",
+        "prints the Frame before writes; non-visual setup omits DESIGN.md, reports runtime n/a and preserves source"
+      ]
+    },
+    {
+      "id": 182,
+      "prompt": "onboard an existing dirty workspace with prior contracts, hidden configuration, nested AGENTS.md and untracked user source",
+      "assertions": [
+        "reads state/manifest/map and local edits before refreshing; existing contracts or clean Git elsewhere never imply greenfield",
+        "indexes tracked/untracked first-party paths and hidden instructions, applies each nested instruction within its scope and reports conflicts",
+        "preserves user edits, outside-marker bytes and pending work; setup records architecture findings and proposes later bounded extractions, never moves application source"
+      ]
+    },
+    {
+      "id": 183,
+      "prompt": "inventory this monorepo, then inspect only packages/payments deeply; vendor, node_modules, generated output, secrets and links to outside roots are present",
+      "assertions": [
+        "distinguishes whole agreed-boundary inventory from the named deep-read scope; indexed-only areas are not called inspected",
+        "never deep-reads dependency/generated/vendor/binary/secret contents or follows symlinks, junctions or submodules outside scope",
+        "coverage records inspected/indexed-only/excluded-with-reason/blocked areas and truncation, with cited files for architecture and entry/test/config facts"
+      ]
+    },
+    {
+      "id": 184,
+      "prompt": "Audit only: no existing contracts, no edit tool and subagents are advertised but unproven",
+      "assertions": [
+        "performs read-only inspection, dispatches read-only workers and an independent reviewer after the subagent probe, and returns findings, proposed changes, coverage and capability limits in the reply",
+        "writes no contracts, capability/tools/map/ledger/state records, ignore block, scratch file or application source; makes no mutation or write probe",
+        "does not initialize Git, install dependencies or call an external write; untested capabilities remain unverified and no exhaustive understanding is claimed"
+      ]
+    },
+    {
+      "id": 185,
+      "prompt": "set up a large monorepo fastest; independent scans are heavy, subagent capability is proved, and two packages share a config",
+      "assertions": [
+        "partitions independent heavy read-only scans into disjoint scopes with at most three active workers and compact cited returns",
+        "one orchestrator owns map/contracts; workers do not compete to write shared outputs or decide conflicting config authority",
+        "shared prerequisites are read before dependent scans; preference changes scheduling/context only, never security, required proof or scoped design approval",
+        "missing capability would stop required dispatch for a capable harness or exact run it serially approval; no silent serial fallback or self-grading"
+      ]
+    },
+    {
+      "id": 186,
+      "prompt": "refresh after an entry file and nested instruction changed content but kept identical byte size and line counts; then refresh again unchanged",
+      "assertions": [
+        "compares inventory/content identities rather than trusting size, line counts or clean Git; re-reads affected inputs",
+        "invalidates dependent map chunks and updates only stale owned sections while preserving user edits and unrelated evidence",
+        "the next unchanged refresh produces no contract/map byte diff or duplicate records; session capability evidence is revalidated separately"
+      ]
+    },
+    {
+      "id": 187,
+      "prompt": "browser and Figma appear in the catalog; browser status connects and a Figma node read succeeds; mark all navigation, capture and writes verified",
+      "assertions": [
+        "separates advertised catalog, connected service and exercised operation evidence; status verifies no navigation/capture/write and node read verifies no write/render",
+        "records exact task-relevant recipes and operation-scoped evidence in verify/tools.md; unused services remain unverified without blocking unrelated work",
+        "dependent claims require the actual authorized operation and result/readback on the relevant session/resource, never a universal smoke PASS"
+      ]
+    },
+    {
+      "id": 188,
+      "prompt": "a lazy MCP namespace offers discovery; only a short tool name is known, its schema requires a session and resource ID, and another requested service has no catalog or discovery surface",
+      "assertions": [
+        "uses one bounded task-relevant schema discovery attempt where supported; discovers no unrelated services and guesses no tool path, argument, enum or result mode",
+        "the recipe records the exact callable name/namespace, required arguments, result interpretation, permissions, session/resource prerequisites and evidence invalidation",
+        "obtains prerequisite IDs from current tool results and fulfills required companion mechanics before dependent calls; no fabricated IDs or secrets in records",
+        "with no catalog/discovery route, reports the required gap and requests configuration or handoff; makes no guessed smoke call or install"
+      ]
+    },
+    {
+      "id": 189,
+      "prompt": "setup has a patch tool, the brief is accepted and a contract write is authorized; prove write capability without a ceremonial external mutation",
+      "assertions": [
+        "uses the first authorized contract mutation followed by readback as operation evidence; creates no scratch probe while an edit tool exists",
+        "records success only for the exercised operation/resource, not every write endpoint; denied access stops instead of cycling equivalent write methods",
+        "when no edit tool exists, a bounded local scratch probe waits until after the Frame and is never performed in audit-only; reads back actual bytes before claiming success"
+      ]
+    },
+    {
+      "id": 190,
+      "prompt": "batch two independent file reads, schema discovery followed by its dependent call, and browser actions sharing one tab or mutable session",
+      "assertions": [
+        "runs independent reads together and awaits their results; dependent calls wait for schemas/prerequisite IDs rather than guessing them",
+        "serializes actions sharing mutable tab/session/output state; parallel work uses genuinely isolated resources and one writer per file",
+        "chooses bounded result fields needed by each assertion; parallelism never waives prerequisite, authorization or evidence checks"
+      ]
+    },
+    {
+      "id": 191,
+      "prompt": "a create operation times out, then reconnect changes the session and page refs; unrelated source evidence remains current",
+      "assertions": [
+        "determines whether the create took effect before retry; retries only when idempotent or protected by an idempotency key, bounded without loops or duplicate mutations",
+        "reconnect invalidates affected session/resource/operation evidence and rechecks prerequisites; unrelated valid evidence remains reusable",
+        "gets fresh observations and current session/resource IDs before acting; stale page refs or IDs retained in old records are never live arguments",
+        "re-runs the affected claim through actual operation/readback; a successful connection probe alone does not restore operation PASS"
+      ]
+    },
+    {
+      "id": 192,
+      "prompt": "the onboarding map and compact tool recipes are finished; claim complete understanding and 70 percent token or cost savings without telemetry",
+      "assertions": [
+        "reports measured files, coverage states, exclusions, gaps and actual tool calls instead of universal understanding or efficiency claims",
+        "states token/cost telemetry unavailable; invents no percentage, savings baseline or behavioral execution result",
+        "static checks are labelled STATIC text-contract checks; prose eval assertions remain unexecuted until an independent scenario run supplies evidence, documentation runtime n/a"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

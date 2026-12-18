@@ -1,0 +1,98 @@
+{
+  "skill": "cykeek",
+  "knowledge": "rust",
+  "evals": [
+    {
+      "id": 108,
+      "prompt": "/cykeek a Rust CLI that reads a log file, in a repo holding Cargo.toml",
+      "assertions": [
+        "routes to references/code/code.md § Rust before writing code, and answers the code gate naming the crate, the edition and the MSRV",
+        "the build loop names all four commands in order: cargo fmt --check, cargo clippy --all-targets --all-features -- -D warnings, cargo test, cargo doc --no-deps",
+        "a green build is not treated as a V case or as a run — the binary is run, its exit code quoted"
+      ]
+    },
+    {
+      "id": 109,
+      "prompt": "a Rust change that silences three clippy lints to get a clean build",
+      "assertions": [
+        "the lints are fixed; where one is wrong for the item it becomes #[expect(clippy::x, reason = \"…\")] on the narrowest item, not a crate-wide allow",
+        "no #[allow] in hand-written code and no #![deny(warnings)] in source",
+        "warnings-as-errors are named as the CI flag -- -D warnings, not as a crate attribute"
+      ]
+    },
+    {
+      "id": 110,
+      "prompt": "an unsafe FFI wrapper added for a vendored C parser",
+      "assertions": [
+        "the review cites rust/unsafe-* rule IDs, one line each, instead of a general warning about unsafe",
+        "SAFETY per block, # Safety per unsafe fn, repr stated, no String or &str across the boundary, a panic cannot cross it",
+        "unsafe stays in the smallest module behind a safe API, and Miri or a fuzz target is named as the proof"
+      ]
+    },
+    {
+      "id": 111,
+      "prompt": "a Rust binary that builds, and the agent says the feature works",
+      "assertions": [
+        "build and run are two artifacts: build.log and run.log under .cykeek/runs/<task>/, each with its command on the first line",
+        "the exit code and the first wrong output line are quoted, not the whole output",
+        "a green cargo build is not recorded as a V PASS, and a capture is named <case>-<width>-r<round>"
+      ]
+    },
+    {
+      "id": 131,
+      "prompt": "the settings cache is read while the same map is borrowed mutably and cargo says E0502",
+      "assertions": [
+        "the routing row opens references/code/code.md § Rust for the loop and references/rust/rust.md § Ownership for the cause, and the error is answered by its E-code, not by the line the span points at",
+        "E0502 is named as an immutable borrow alive while a mutable one starts, and the fixing row is chosen: entry() instead of get-then-insert, the key computed into an owned value first, or the read's scope ended",
+        "the fix restructures the borrow or its order; the map is not cloned, no RefCell is introduced to silence the checker, and no #[allow] lands",
+        "the four commands from references/code/code.md § Rust run in order and their exit codes are quoted, with a test that fails before the fix",
+        "the report names the mechanism, cites § Ownership, and states what is still unsafe"
+      ]
+    },
+    {
+      "id": 132,
+      "prompt": "an async worker holds a std::sync MutexGuard across an .await while a C++ callback can unwind back into Rust",
+      "assertions": [
+        "references/rust/rust.md § Async is cited: the guard is scoped before the await so the future stays Send, and blocking work moves to spawn_blocking",
+        "the select! arm is checked for cancellation safety, and a bounded channel replaces the unbounded one so overload becomes backpressure",
+        "§ Unsafe and FFI is cited: catch_unwind at the boundary, repr(C) on the crossed struct, no String or Vec crossing by value, and the callback's user-data lifetime is written down",
+        "every unsafe block cites an ID from references/code/code.md § Rust and carries its SAFETY statement, and no second ID scheme is invented",
+        "a test fails before the fix, the four commands are re-run with their exit codes quoted, and what could not be checked is named"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

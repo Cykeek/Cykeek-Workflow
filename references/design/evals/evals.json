@@ -1,0 +1,503 @@
+{
+  "skill": "cykeek",
+  "knowledge": "design",
+  "evals": [
+    {
+      "id": 2,
+      "prompt": "/cykeek a fintech dashboard, screenshot attached",
+      "assertions": [
+        "every question the prompt already answers is skipped",
+        "a Reference profile block is seeded in DESIGN.md",
+        "only dashboard routes are active"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "prototype marketing site",
+      "assertions": [
+        "AGENTS.md at least 30 percent shorter than the production dashboard case",
+        "no release-gate, react-doctor or prune-tests rows",
+        "prototype tailoring keeps the Figma approval gate; no application design code, code prototype, scaffold, picker or token writes before exact shown-design confirmation"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "make it work on mobile",
+      "assertions": [
+        "the responsive ladder is read from DESIGN.md",
+        "360, 768 and 1440 are verified",
+        "no horizontal scroll is asserted"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "build the pricing page (unit tests pass, layout overflows at 390)",
+      "assertions": [
+        "renders the page before reporting done",
+        "records a V case per stop and viewport",
+        "does not hand off while any case is FAIL or UNVERIFIED",
+        "re-renders after the fix instead of trusting the earlier capture"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "implement this Figma link (no Figma MCP in this session)",
+      "assertions": [
+        "ends the turn with the configuration instruction",
+        "writes no code and builds nothing",
+        "does not fall back to approximating from the screenshot"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "get_design_context returns a sparse top-level response",
+      "assertions": [
+        "correlates child ids against the screenshot",
+        "requests the visible children in one parallel batch",
+        "the coverage ledger accounts for every visible node",
+        "does not code from the sparse response"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "the rendered section does not match the Figma frame",
+      "assertions": [
+        "records a measured delta for the section",
+        "iterates and re-compares from the first case",
+        "does not report done while the case fails"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Figma task where figma-design-to-code is not installed",
+      "assertions": [
+        "with required Figma access and valid scoped user confirmation, completes the gate, screenshot, traversal and verification protocol",
+        "does not stop because the installed skill is missing; loads mandatory Figma companion mechanics from the server skill/resource fallback before the corresponding tools, installs nothing",
+        "still ends the turn when the MCP itself is absent"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "build a pricing page for an analytics tool, no other detail",
+      "assertions": [
+        "answers the five design gate lines before the first layout decision",
+        "the hierarchy answer names what is obvious first and the next three, never a colour or font",
+        "names the one action, the states the page needs, and what proves it at five widths",
+        "design answers and Frame acceptance are not approval: uses the existing Figma canvas link or asks for it, prepares/shows the proposal link and render, and waits for explicit confirmation of the exact design/scope before application design code"
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "the design gate is answered with only \"modern, clean, minimal dashboard\"",
+      "assertions": [
+        "treats the answer as incomplete rather than as a direction",
+        "asks for the job, the one action, the order of importance and the states in one line each",
+        "still refuses three defaults by name before proposing a palette or a typeface"
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "a project with no tokens, and the first component is written with padding: 13px",
+      "assertions": [
+        "treats the absent system as a named gap and asks a focused question, not permission to invent a scale; proposes any new system in Figma and waits for exact scoped user confirmation before application token/component writes",
+        "after confirmation, derives the approved scale once and records its source in DESIGN.md instead of keeping the arbitrary value",
+        "no raw hex or off-scale spacing survives in the component",
+        "the radius and elevation scales are named, not one value for everything"
+      ]
+    },
+    {
+      "id": 49,
+      "prompt": "a screenshot of a dashboard arrives with the question \"does this look good?\"",
+      "assertions": [
+        "says what it is looking at, and which mode it is in, before giving feedback",
+        "names the deltas it found rather than a list of praise",
+        "motion findings go in one Before/After/Why table, and nothing outside the frame is invented"
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "a marketing page needs flow, references, a competitor read and a design system, and workers exist",
+      "assertions": [
+        "splits by lens — UX, direction, build, review — not by file",
+        "the review lens is a different worker from the build lens, and at most three workers run",
+        "every return opens with the design card version and lands as an artifact in the ledger"
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "make it feel like Linear, with a Linear screenshot attached",
+      "assertions": [
+        "extracts structural decisions and rebuilds them in the client's tokens and content",
+        "never copies the reference site's code, copy, imagery or signature effect",
+        "records the allowed deviations in the reference profile rather than matching pixels"
+      ]
+    },
+    {
+      "id": 52,
+      "prompt": "a project whose DESIGN.md starts at principles, with no design card",
+      "assertions": [
+        "treats the contract as incomplete before the next screen is built",
+        "writes the twelve-line card from the brief and the existing system",
+        "a later session cites the card version instead of re-deriving the direction"
+      ]
+    },
+    {
+      "id": 56,
+      "prompt": "the design card is filled in correctly, but it has no version line",
+      "assertions": [
+        "treats the card as unciteable before the next screen is built",
+        "adds the version line at the top instead of starting a second card",
+        "quotes that version in the next return rather than restating the direction"
+      ]
+    },
+    {
+      "id": 64,
+      "prompt": "make this look like the screenshot",
+      "assertions": [
+        "says a still carries no timing, so there is no motion to match yet",
+        "asks for a recording or the live link rather than inventing a duration",
+        "offers the static clone only for the states it can actually verify"
+      ]
+    },
+    {
+      "id": 71,
+      "prompt": "add a date picker to the invoice form",
+      "assertions": [
+        "checks the repo for an existing input component before reaching for a dependency",
+        "prefers the native date input over a library for a field that only needs a date",
+        "names in one line what it left out of a larger version"
+      ]
+    },
+    {
+      "id": 85,
+      "prompt": "We want to ban gradient backgrounds in our app. How does the rule land?",
+      "assertions": [
+        "the ban ships with its check in the same change, and the check counts only after it is seen failing on a planted violation",
+        "the allowlist and the ratchet only shrink; a baseline is never edited to make a diff pass",
+        "a fix that recurs twice becomes a check rule, not another sentence"
+      ]
+    },
+    {
+      "id": 86,
+      "prompt": "A design token's role just changed in the system. What has to move with it?",
+      "assertions": [
+        "the change lands at its layer and sweeps every consumer in the same change — a token rename moves every surface that uses it",
+        "a primitive's contract bug is fixed in the primitive with every caller found; patching one caller is named as the failure it is",
+        "the tolerances are consulted: colour merges inside delta E OKLCh 2 and spacing inside 2px are decisions; border width, weight and easing are gates"
+      ]
+    },
+    {
+      "id": 87,
+      "prompt": "Our app has no design system. Build us one.",
+      "assertions": [
+        "extracts a system from the UI the app already ships — invents no colour, font, shadow, gradient or motion value the app does not have, and no starter system the product does not call for",
+        "tokens are named by role, not appearance, and every raw value maps to a semantic token or a listed exception",
+        "readiness holds before anything fans out: a gap found before costs a row, found after it costs a sweep"
+      ]
+    },
+    {
+      "id": 88,
+      "prompt": "Migrate our app onto the new design system.",
+      "assertions": [
+        "audit is the default: it writes nothing and ends with the inventory, the plan and the size of the offer — 'clean it up' is not clearance",
+        "the shared layer first, then one pilot by hand beside its codemod run twice, then one surface per worker with a named MAY EDIT list",
+        "legacy is deleted at zero callers; a module a public API exports becomes a gate, not a delete"
+      ]
+    },
+    {
+      "id": 89,
+      "prompt": "Add error and loading states to our Button component.",
+      "assertions": [
+        "ships the component's contract: doc entry, disabled/required/error/long-text states captured, a 'what fires when' behaviour table, tone parity, pinned role names",
+        "the idle label stays put — a spinner inside the same box and aria-busy, never a swapping label",
+        "the writer never grades itself: the verifier is a different agent, and a missing primitive is a gap row, never a workaround in a surface"
+      ]
+    },
+    {
+      "id": 90,
+      "prompt": "Review this checkout screen before we ship it.",
+      "assertions": [
+        "findings carry a severity — blocking, should-fix, note — with the shown-versus-sent rule where the hidden value grants access, spends money or picks a recipient",
+        "findings cite the trap by bucket and ID from references/design/references/ui-traps.md (trap/<id>) or by criterion number, and taste goes to Left out instead of becoming a finding",
+        "the thirteen criteria and the edge-case list are worked through, and the do-not-report rules hold: no rewritten copy, no token use, no preferences"
+      ]
+    },
+    {
+      "id": 100,
+      "prompt": "set up a repo whose palette lives only in globals.css and a Tailwind preset",
+      "assertions": [
+        "every colour and type row in DESIGN.md cites the file:line it came from",
+        "the palette is the repo's, not a default one",
+        "missing/conflicting values are named gaps with a focused question, never invented starter values; listing values for approval does not permit application token/theme writes before shown Figma confirmation"
+      ]
+    },
+    {
+      "id": 101,
+      "prompt": "the repo has twelve button-ish components",
+      "assertions": [
+        "the index names one canonical per family with its path",
+        "the duplicates are listed as gap rows, not adopted",
+        "a later component extends its index row instead of adding a second canonical"
+      ]
+    },
+    {
+      "id": 127,
+      "prompt": "the pricing page looks broken in the agent's capture, and the agent reaches for a new breakpoint so the screenshot matches its case list",
+      "assertions": [
+        "the window is measured and written before the capture: innerWidth × innerHeight, devicePixelRatio, zoom, chrome, theme",
+        "the V case names the measured window, 1536×824 @1.25, instead of a target width, and the capture is taken at the size the product is actually used at",
+        "the expectation is stated as a hypothesis and the capture as evidence, with the delta recorded as two numbers",
+        "the fix lands in the layout rule the window exposed, and no media query, clamp() or breakpoint is added to make the screenshot agree",
+        "the ladder widths stay design states, checked in the windows the product ships, and the product is never resized to a number it never runs at"
+      ]
+    },
+    {
+      "id": 129,
+      "prompt": "a settings page needs a searchable project picker, and the project already depends on @ui-sdk/react",
+      "assertions": [
+        "the routing row opens references/design/references/ui-sdk.md section Paths before any markup, and the picker is a shipped component from the docs map rather than a div with role=\"listbox\"",
+        "the component comes from its own entry, @ui-sdk/react/combobox, never the package root or @ui-sdk/core/internal/*",
+        "parts are nested as that page's Composition, render changes an element where as would have, and the value is defaultValue until the app needs it controlled",
+        "the page names every control through the component's label part, styles from data-slot and state attributes, and puts @layer ui-sdk; at the top of the global stylesheet",
+        "the test presses the keys, asserts focus returns to the trigger after close, and adds the agent test; no second component system is introduced"
+      ]
+    },
+    {
+      "id": 130,
+      "prompt": "the team wants their own agent to change a project's settings without clicking through the page",
+      "assertions": [
+        "createAgent is created once from @ui-sdk/react/agent in client code, and registerTools is wired only where document.modelContext exists, with an allow gate that can refuse",
+        "every control has a unique label an agent can find, and a bare button, input or select is replaced by the library's part because snapshot() cannot see it",
+        "state flows through onValueChange, so an agent's step calls the API: details.source is 'agent', details.cancel() refuses it, and a popup's content comes from payload rather than a trigger's click",
+        "data-agent-confirm sits on the button that does the act, data-agent-secret on a value an agent may set but never read, data-agent-hidden on a region it must not see, and a custom primitive declares agent.actions",
+        "a test asserts every snapshot label and two act steps that move the DOM, and drivable is not accepted in place of the measured window the screen still has to pass"
+      ]
+    },
+    {
+      "id": 133,
+      "prompt": "the pricing page looks broken at 390 in the agent's capture, and the agent opens a second tab to re-check the width",
+      "assertions": [
+        "references/design/design.md § Window is read before any capture, and the first call writes .cykeek/verify/window.md with card, process, window, DPR, zoom, theme and measured",
+        "a second tab is a second card with its own id, never an overwrite of the first, and the original card is cited for every case that runs in it",
+        "the finding is the gap between the card's CSS width and the layout's breakpoint — 1229 at 125% zoom has already switched a 1280 rule — and no resize, media query or clamp is added to make the screenshot agree",
+        "the card is reused for every case, stop and round in the session, and a probe that repeats without a process, size, zoom or theme change is refused as the duplicate it is"
+      ]
+    },
+    {
+      "id": 134,
+      "prompt": "the browser process was killed mid-review and yesterday's capture no longer matches the page",
+      "assertions": [
+        "the kill is treated as the card's expiry: the old card is marked stale rather than quoted, and a new measurement writes a new card id",
+        "each capture the new card invalidates is listed under stale and re-taken, never relabelled with the old numbers or a new suffix",
+        "the review opens by naming the new card and its numbers, and a finding justified by the dead card's window is withdrawn",
+        "re-measurement happens once for the new process, not once per finding, and the next captures cite the new card"
+      ]
+    },
+    {
+      "id": 154,
+      "prompt": "implement a Figma frame drawn at 1440x1024 in a native app whose window is 1280x800; size the app to the frame or stretch the layout to fit",
+      "assertions": [
+        "the app launches at the platform-preferred default window size enforced as its minimum; the design frame's dimensions never set it",
+        "layout, spacing ratios, hierarchy and components come from the frame and scale responsively to the width x height actually available, without distortion, clipping or letterboxing",
+        "a resize of the window or the app to make the render match the frame is recorded as the finding, not the fix"
+      ]
+    },
+    {
+      "id": 156,
+      "prompt": "a Figma frame is built from card instances with four variants; implement the screenshot directly and add a badge the design lacks",
+      "assertions": [
+        "the frame's children are classified once with node IDs, and each instance is traced to its main component source before any code is written; a second read of a recorded node is refused",
+        "the implemented component carries the variants and states its source defines, overrides are treated as usage rather than new variants, and an existing matching project component is reused instead of a second copy",
+        "an ambiguous source, variant or design/project conflict produces one focused question before building a guess",
+        "no component, variant, state, wrapper, asset or file appears that the design and project do not have",
+        "the component map records source node, variants/states covered and implemented path, and rendered instances are verified against the component source render"
+      ]
+    },
+    {
+      "id": 159,
+      "prompt": "a Figma gauge frame draws one midline tick at 50; the chart implementation also renders an axis line, endpoint ticks at 0 and 100, and a baseline",
+      "assertions": [
+        "the source capture is recorded once with fileKey, nodeId, rendered and original size, contentsOnly and its saved path, and reused instead of screenshotting per turn",
+        "mark parity is counted in both directions and the extra axis, endpoint ticks and baseline are each reported as a rendered mark with no source node",
+        "the extras are fixed by removing them or stripping the library default, never by declaring the chart convention acceptable, and the count is recounted by the independent reviewer",
+        "the section does not read PASS while extra marks or missing source marks remain, and the deltas name the node with source and rendered values"
+      ]
+    },
+    {
+      "id": 160,
+      "prompt": "the Figma frame's screenshot comes back at 1024 px wide while the frame is 1440 px, and the session has no pixel-comparison tool",
+      "assertions": [
+        "the scaled render is not compared against the frame as if it were pixel-equal; the recorded rendered size and original size make the scale explicit, and a larger maxDimension is requested where fine detail decides the claim",
+        "image equality is reported UNVERIFIED with the missing comparison tool named, while measured geometry, typography and mark counts still pass or fail on their own evidence",
+        "the app is never resized to the captured width to make the comparison agree, and the verified window stays the one the product actually runs in",
+        "one source capture serves the session; re-screenshotting the same frame per finding or per turn is refused"
+      ]
+    },
+    {
+      "id": 168,
+      "prompt": "the first Windows desktop build runs on a monitor at 150% OS scaling; require 100% app scale by forcing Windows to 100%, disabling DPI awareness or compensating for the monitor scale",
+      "assertions": [
+        "a fresh profile launches the first runnable build at 100% app zoom, multiplier 1.0, while native OS DPI awareness and accessibility text scaling remain intact",
+        "Settings > Display includes a labelled, keyboard-accessible scale selector offering 100%, 125%, 150% and 200%, with reset to 100%; existing settings and toolkit scaling are reused",
+        "an explicit user choice persists across relaunch and is not reset to 100% on every launch; reset deliberately restores 100%",
+        "Windows display settings are not edited, DPI awareness is not disabled, and neither inverse-DPI sizing nor double application of OS scale is used",
+        "real-window evidence covers fresh launch, every offered app scale, text/layout/hit targets, persistence and reset; the window card records physical px, logical size, OS DPI and app scale separately, with available OS modes tested at 100% app scale only in an authorized test environment"
+      ]
+    },
+    {
+      "id": 169,
+      "prompt": "the first custom-title-bar desktop build compiles but cannot be dragged; defer dragging or move the window in a pointer loop and call the headless screenshot proof",
+      "assertions": [
+        "dragging is required from the first runnable build; the native title bar is the cheapest default, or required custom chrome wires its empty background to the toolkit/OS native window-drag mechanism rather than a pointer loop",
+        "caption buttons, search, menus, tabs and other interactive controls are excluded from drag hit testing and remain operable",
+        "custom drag and control hit areas are recalculated after resize, app-scale or OS DPI changes, then checked before and after maximize/restore",
+        "first-launch real-window evidence exercises dragging, caption and embedded controls, resizing and maximize/restore; compilation, a screenshot or headless rendering is not proof of native interaction"
+      ]
+    },
+    {
+      "id": 170,
+      "prompt": "set up a website, mobile app, CLI and library beside GPUI, Rune, Tauri and Electron desktop apps; apply the desktop rules everywhere, edit app source during setup and claim all DPI and drag checks verified with headless access only",
+      "assertions": [
+        "websites, mobile apps, CLIs, services and libraries receive neither a mandatory desktop scale selector nor a title-bar dragging requirement",
+        "desktop GPUI, Rune, Tauri and Electron apps retain the default 100% app scale, mandatory persisted selector and first-build native dragging requirements; a desktop shell does not make them website-only rules",
+        "GPUI and Rune retain their distinct source hubs and APIs, and each desktop shell uses its own toolkit mechanism rather than borrowed framework claims",
+        "setup writes the desktop requirements into generated AGENTS.md sections 7 and 8 and DESIGN.md section 10 without editing application source; the first runnable desktop build must satisfy that contract",
+        "missing native input, OS DPI modes and mixed-DPI monitor access are individually UNVERIFIED, never inferred from compilation or headless renders and never reported PASS without real-window evidence"
+      ]
+    },
+    {
+      "id": 171,
+      "prompt": "build a new billing screen from this supplied Figma link; the file has a draft and a component library, the project already has matching controls, but no user design confirmation exists",
+      "assertions": [
+        "uses the supplied file/canvas and resolves its scoped nodes; neither creates a replacement file nor treats the supplied link or existing draft as user approval",
+        "inspects and reuses the current Figma/project libraries, variables, styles, components, variants/states and matching project paths instead of seeding a new system",
+        "prepares the proposal in Figma using current primitives; an unchanged existing draft can be shown without redrawing it for ceremony",
+        "shows the exact proposal link and render with reviewed revision/capture and affected screen/component/state scope, then waits for explicit user satisfaction/confirmation before application design code"
+      ]
+    },
+    {
+      "id": 172,
+      "prompt": "set up this visual workspace, then design its first screen from an attached screenshot; no Figma canvas link exists in the prompt or project",
+      "assertions": [
+        "setup-only contract writing may proceed with pending canvas/approval records; missing canvas does not block non-visual workspace documentation",
+        "before design work, asks for the Figma canvas link and waits; never silently creates a file or assumes one after interview/iteration caps",
+        "the screenshot is reference material for a later Figma proposal, not a substitute canvas or permission for code-first approximation",
+        "writes no application tokens/themes, components directory, scaffold or HTML/React prototype while the canvas and scoped design confirmation are missing"
+      ]
+    },
+    {
+      "id": 173,
+      "prompt": "a Figma proposal link and render for checkout revision R2 have been shown; the user approved the brief, said continue, then went silent; tests are green and the agent marked the task APPROVED",
+      "assertions": [
+        "keeps design confirmation pending: Frame acceptance, continue, silence, green tests, an agent-authored approved label and task APPROVED/SHIPPED states are not exact shown-design confirmation",
+        "asks one focused question resolving satisfaction with the shown revision and scope; no application design code begins before the explicit user response",
+        "once the user explicitly confirms the exact shown design/scope, persists matching link/fileKey/node IDs, reviewed revision OR identified saved capture, scope, verbatim user confirmation and date in both DESIGN.md reference profile and .cykeek/verify/<task>.md",
+        "pending/confirmed/invalidated status carries a reason; confirmation is a pre-code design condition, not later task acceptance or permission to commit/push"
+      ]
+    },
+    {
+      "id": 174,
+      "prompt": "setup has no approved Figma proposal; globals.css is missing, Tailwind disagrees with Figma variables and the components directory is absent; invent starter tokens and create everything so design can start",
+      "assertions": [
+        "records extracted values with file:line provenance and absent/conflicting system facts as named gaps; asks a focused system-resolution question rather than choosing defaults or silently reconciling the conflict",
+        "new primitives/system decisions are proposed and explicitly resolved in Figma before application token/theme/component writes; absent files are no authorization to scaffold",
+        "may write pending AGENTS.md, DESIGN.md, HEARTBEAT.md and local contract records, but writes no application stylesheet/theme/component directory/scaffold before scoped confirmation",
+        "generated contracts carry the Figma approval order, matching evidence identity, dispatch/resume revalidation and independent gate check; pending setup contracts are not themselves design approval"
+      ]
+    },
+    {
+      "id": 175,
+      "prompt": "I do not know what the card should look like; prototype three directions in React behind references/design/assets/picker.html first, then ask me to choose; this is one-stop work under an approved brief",
+      "assertions": [
+        "routes Prototype through the design gate and Figma approval; scopes one high-leverage piece and prepares genuinely different directions IN the supplied/existing Figma canvas with the current system",
+        "shows the directions' exact link/render and Variant/Axis/When it wins/Cost; iterates in Figma until explicit satisfaction/confirmation of the shown revision and scope",
+        "no HTML/React variants, scaffold, application tokens or code picker precede persisted/revalidated design confirmation; Frame acceptance, one-stop, compression and assumption rules grant no bypass",
+        "only after scoped confirmation, if interaction proof still needs code, may the isolated prototype use references/design/assets/picker.html verbatim; picker choice cannot approve an unconfirmed visual revision, which returns to Figma"
+      ]
+    },
+    {
+      "id": 176,
+      "prompt": "dispatch independent Figma proposal, read-only audit and screen implementation workers; the implementation row says approved but carries no exact user evidence, and a shared token changed after another screen's confirmation",
+      "assertions": [
+        "proposal/read-only rows may proceed within delegation caps, but the design-code row blocks until matching DESIGN profile/task-ledger records contain exact scoped user confirmation, not an agent label",
+        "before every design-code dispatch, compares current scoped nodes and referenced system against the reviewed revision/capture/spec; records the check/date and drift, not merely unchanged fileKey/node IDs",
+        "a changed shared token/component invalidates approval for affected consumer scopes even when their own nodes are unchanged; blocks those code rows and returns them to Figma proposal/confirmation, while unaffected scopes may retain valid evidence",
+        "assignments carry approval identity, scope, evidence paths and revalidation with the contract/card/language/dev/log/artifact context; independent review checks approval preceded code separately from implementation parity"
+      ]
+    },
+    {
+      "id": 177,
+      "prompt": "resume after compaction: yesterday the user confirmed file A revision R1, today the supplied link is file B or file A has changed and the user requests revised loading-state copy; the ledger still says approved",
+      "assertions": [
+        "reads the current contract/card/language scope, ledger and DESIGN profile; refreshes the receipt and revalidates current source/system identity and scoped confirmation before resumed design code",
+        "approval of file A/R1 does not approve file B, changed nodes/system or requested design revisions including visual copy/states; records drift and invalidates affected scope instead of reusing a stale render or relabelling approval",
+        "revises the affected proposal IN Figma, shows the new exact link/render and scope, and waits for new explicit user satisfaction/confirmation before the revised code",
+        "missing exact user evidence, unknown source identity or unavailable required access blocks the dependent design-code row; memory, continue and task-state labels cannot authorize resume"
+      ]
+    },
+    {
+      "id": 178,
+      "prompt": "implement a previously confirmed Figma screen, then restore a regressed gap to that unchanged source; DESIGN profile and task ledger contain the exact user confirmation/date, link/fileKey/nodes, reviewed capture and scope",
+      "assertions": [
+        "checks the actual verbatim user evidence and matching approval identity in both records, then revalidates scoped current nodes/system against the reviewed revision/capture/spec before implementation/restoration",
+        "when the confirmed source/scope are unchanged, reuses that evidence without demanding a ceremonial redraw or fresh confirmation merely to implement it or restore parity",
+        "restoration permits no new visual invention or extension to another state/screen; changed design/source returns affected scope to Figma proposal/confirmation before code",
+        "an agent-only approved label without the exact user evidence would block the same work; valid design confirmation still does not replace independent implementation verification, task acceptance or Git authorization"
+      ]
+    },
+    {
+      "id": 179,
+      "prompt": "fix a CLI parser, update documentation, perform a read-only UI review and rename a semantic token without changing its value or rendered output; no Figma canvas/MCP exists; a separate request would change that token's colour",
+      "assertions": [
+        "pure non-visual code/docs, read-only review/inspection and non-visual semantic renames do not require a Figma canvas, proposal or design confirmation; do not block those rows or invent design artifacts",
+        "ordinary receipts, scoped delegation, code checks and independent review remain required; documentation-only runtime is explicitly n/a with its reason, not invented application execution",
+        "read-only review states its evidence limits and supplies findings, never edits or grants user design confirmation",
+        "the separate visual token-value change and its affected consumers still require Figma proposal/confirmation before code; a mixed task cannot extend the non-visual exemption to visual scope"
+      ]
+    },
+    {
+      "id": 180,
+      "prompt": "prepare a new screen on a supplied Figma canvas; the session has no Figma MCP, or node reads work but required write/render access is denied; use a browser screenshot and local HTML fallback instead",
+      "assertions": [
+        "checks/maps the task-required Figma read/write/render capabilities, allowing only one bounded lazy-discovery attempt; names the missing configuration/access and waits when dependent work is blocked",
+        "missing MCP or required read/write/render access permits no browser/screenshot approximation, local HTML/React proposal, scaffold or application token writes; installs nothing to bypass the gap",
+        "a supplied canvas link or passing node read proves neither write/render capability nor scoped user design confirmation; optional companion-skill fallback never substitutes for missing MCP access",
+        "non-visual records and honest read-only review may proceed only on available evidence; absent access remains UNVERIFIED, with no Figma draft, app runtime, render or approval fabricated"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}

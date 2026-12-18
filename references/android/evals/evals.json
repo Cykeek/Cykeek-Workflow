@@ -1,0 +1,165 @@
+{
+  "skill": "cykeek",
+  "knowledge": "android",
+  "evals": [
+    {
+      "id": 67,
+      "prompt": "build me an Android app for tracking expenses",
+      "assertions": [
+        "checks the workspace markers or the explicit request before opening the Android hub",
+        "establishes the actual project stack and versions from project evidence (version catalog, build files and sources), marks unknowns, and does not require Kotlin, Compose or Material 3 or introduce incidental migrations/upgrades",
+        "uses an identified project-supported device, emulator or host renderer (including LayoutLib, Paparazzi or Robolectric where supported) for visual claims; reports the actual surface/form factor, measured window/density, font scale, theme and input mode; verifies device-dependent behavior separately through appropriate execution and marks each claim missing required proof UNVERIFIED"
+      ]
+    },
+    {
+      "id": 68,
+      "prompt": "add a get-it-on-Android badge to this Next.js landing page",
+      "assertions": [
+        "does not open the Android hub for a web workspace",
+        "treats the badge as web work, with no Gradle or Compose advice"
+      ]
+    },
+    {
+      "id": 69,
+      "prompt": "add in-app purchases to our Android app",
+      "assertions": [
+        "routes through the Play guidance and reads the policy page before writing code",
+        "reuses the project's billing dependency instead of adding a second",
+        "keeps the purchase state in the ViewModel rather than in a composable"
+      ]
+    },
+    {
+      "id": 70,
+      "prompt": "use the new Compose API for a collapsing toolbar",
+      "assertions": [
+        "checks the installed official skill or developer.android.com before writing the call",
+        "marks the API UNVERIFIED rather than inventing a signature or a version",
+        "falls back to the project's existing pattern while the API is unconfirmed"
+      ]
+    },
+    {
+      "id": 193,
+      "prompt": "upgrade this Android project to AGP 9",
+      "assertions": [
+        "uses the exact `agp-9-upgrade` skill when installed, not a generic `agp` or wildcard route, and otherwise reads the named official migration source without installing a skill",
+        "checks project AGP, Gradle/JDK/Kotlin compatibility and KMP status first; below AGP 9 asks the user to run Android Studio Upgrade Assistant and confirm completion, unless the user explicitly skips that prerequisite",
+        "excludes Kotlin Multiplatform projects from `agp-9-upgrade`; changes versions only within the authorized migration and never upgrades unrelated minSdk or targetSdk"
+      ]
+    },
+    {
+      "id": 194,
+      "prompt": "migrate this Android project to AGP 9 after the prerequisite is satisfied",
+      "assertions": [
+        "follows the ordered prerequisites and migration steps: project version check, dependency compatibility, built-in Kotlin, new DSL, kapt/KSP, BuildConfig and gradle.properties",
+        "reads the installed skill or its named official references for each applicable step instead of inventing APIs, flags or versions",
+        "verifies IDE sync, `./gradlew help`, and `./gradlew build --dry-run` in that order; does not run `clean`, add `android.disallowKotlinSourceSets=false`, or claim an unrun check passed"
+      ]
+    },
+    {
+      "id": 195,
+      "prompt": "audit this Android app for ANR and jank problems",
+      "assertions": [
+        "routes ANR work to `anr-audit-and-fix` and keeps dropped frames, general profiling and jank-only work on their distinct routes",
+        "for an ANR static audit proves the executing thread and blocking call before attributing a candidate, listing dismissed candidates with reasons",
+        "for a trace-driven ANR diagnosis bases the report on the supplied trace evidence and does not turn a jank symptom into an ANR finding"
+      ]
+    },
+    {
+      "id": 196,
+      "prompt": "migrate this Android TV Leanback browse screen to Compose for TV",
+      "assertions": [
+        "uses `leanback-to-compose-tv-migration` only for the TV migration surface, not as a generic Android adaptive-layout route",
+        "reads the project module and versions, keeps TV Material and D-pad/focus behavior distinct from phone/tablet Material patterns",
+        "verifies the TV surface with its remote-input and render path, and does not force phone/tablet window classes or widths"
+      ]
+    },
+    {
+      "id": 197,
+      "prompt": "build a Wear OS app, and add a watch face if that is expected",
+      "assertions": [
+        "selects the exact `wear-compose-m3` route for a Wear Compose app or `wear-widgets` for Wear widgets, when installed; neither a wildcard skill name nor either route establishes watch-face coverage",
+        "checks the project Wear module, library versions and supported capability before choosing Wear Compose APIs",
+        "asks whether a watch face is actually in scope; an ordinary Wear app does not receive watch-face files, claims or proof"
+      ]
+    },
+    {
+      "id": 198,
+      "prompt": "render this Android screen responsively",
+      "assertions": [
+        "reads the project surface, module, Compose or Views stack, minSdk, targetSdk, AGP and test/render dependencies before naming a proof case",
+        "uses an identified project-supported device, emulator or host renderer (including LayoutLib, Paparazzi or Robolectric where supported) for visual claims; reports the actual surface/form factor, measured window/density, font scale, theme and input mode; verifies device-dependent behavior separately through appropriate execution and marks each claim missing required proof UNVERIFIED",
+        "preserves existing project versions and chooses evidence appropriate to the declared surface, not a compulsory 400/610/900 dp ladder; no width is forced to match a screenshot, and only absent proof capability is UNVERIFIED"
+      ]
+    },
+    {
+      "id": 199,
+      "prompt": "add camera capture with runtime permissions to this Android app",
+      "assertions": [
+        "routes camera implementation to `camerax` and permission handling to `android-permissions-security` as distinct concerns, if installed, without merging their scopes",
+        "reads the project manifest, module and version catalog before changing either camera or permission code",
+        "verifies camera lifecycle and permission behavior separately, with each missing prerequisite or render path named rather than inferred"
+      ]
+    },
+    {
+      "id": 200,
+      "prompt": "this requested Android TV, Wear, Cars or XR surface is not the phone/tablet default, and an appropriate project render path is available",
+      "assertions": [
+        "does not mark a case UNVERIFIED merely because its category is not phone/tablet or is absent from the catalog; checks the actual source and surface-specific proof capability",
+        "states the exact unsupported or missing capability and asks for the smallest decision needed, instead of inventing a route",
+        "does not install optional skills or treat an unavailable optional skill as a failed Android task when the repository and official source suffice"
+      ]
+    },
+    {
+      "id": 201,
+      "prompt": "an optional Android companion skill is not installed",
+      "assertions": [
+        "continues using `references/android/android.md` and the relevant current official Android source when an optional skill is absent; names missing source evidence separately from optional skill availability",
+        "installs and updates nothing without user authorization; the absence of an optional skill is neither an automatic failure nor an automatic UNVERIFIED verdict",
+        "marks only the claim that lacks evidence UNVERIFIED, while independently checking repository-backed claims"
+      ]
+    },
+    {
+      "id": 202,
+      "prompt": "the Android catalog is present; choose the route for this project",
+      "assertions": [
+        "treats the catalog as a bounded index, not proof that every Android surface or skill is covered",
+        "selects a route from the project marker, declared module/form factor and requested task, then reads the project versions before acting",
+        "consults the relevant official Android source for tasks outside catalog scope, asking only for unresolved scope or evidence; makes no API, version, device or policy claim from the catalog alone"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "check": "frame",
+      "assertion": "Captures the request verbatim and states a Frame before routing: goal, observed vs expected, scope/non-goals, constraints, unknowns, acceptance assertions, risk and owning knowledge folder."
+    },
+    {
+      "check": "decompose",
+      "assertion": "Splits the problem into independent parts; each part names its owning knowledge folder, exact cited hub sections and dependencies, write scope, acceptance assertion, output schema and token caps; a trivial request uses one part."
+    },
+    {
+      "check": "dispatch",
+      "assertion": "After the preflight subagent probe, dispatches workers with at most three active, one writer per file and no session history; audit-only uses read-only workers with zero writes/records; missing capability stops or needs exact `run it serially` plus independent review."
+    },
+    {
+      "check": "combine",
+      "assertion": "Combines worker outputs by exact paths and evidence, deduplicates and records conflicts; invents no fact and drops no measured delta."
+    },
+    {
+      "check": "review",
+      "assertion": "Dispatches an independent reviewer only after combine, never a builder; the reviewer reads Frame, the cited skill sections and combined artifacts, returns at most 8 lines PASS/FAIL/UNVERIFIED with locations or measurements, retests the same assertion, and stops at three rounds."
+    },
+    {
+      "check": "curate",
+      "assertion": "Curates the final answer after review: outcome first; keeps exact paths, commands, hashes, measured deltas and UNVERIFIED labels; removes rules/reference restatement, narration, duplicated summaries, transcripts and log dumps; caps 12-line assignment, 8-line outcome, 40-line contract and 5-line show."
+    },
+    {
+      "check": "gates",
+      "assertion": "Runs Orient to Frame to Route to Contract to Slice to Prove to Show to Close in order with a receipt before acts; failed gates return by name; Figma approval and required proof never skip; one question per stop."
+    },
+    {
+      "check": "close",
+      "assertion": "Closes only after independent cleanup verification, metrics and ledger close; commits or pushes only when asked."
+    }
+  ]
+}
