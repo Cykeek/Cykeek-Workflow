@@ -4,7 +4,9 @@ This folder is self-contained. Read it before its knowledge; the local reference
 
 ## Local knowledge
 - cykeek.md (orchestrator hub)
-- references/cykeek/references/process.md, references/cykeek/references/agents.md, references/cykeek/references/context.md, references/cykeek/references/workspace.md, references/cykeek/references/review.md
+- references/cykeek/references/process.md, references/cykeek/references/agents.md, references/cykeek/references/context.md, references/cykeek/references/workspace.md, references/cykeek/references/review.md, references/cykeek/references/evolution.md
+- assets/evolve.cjs (inbox helper)
+- assets/opencode-evolution.ts (optional OpenCode host adapter, no repo dependency)
 
 ## External / installed depth
 - subagent dispatch capability for builders and an independent reviewer (required for every request; probe once before dispatch)

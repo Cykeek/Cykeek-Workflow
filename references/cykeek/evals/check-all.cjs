@@ -5,8 +5,8 @@ const root = path.resolve(__dirname, '..', '..', '..');
 const refs = path.join(root, 'references');
 const folders = ['cykeek','android','apple-design','design','motion','glass','code','domain','infra','integrations','rea','rust','gpui','rune','windows','security'];
 const required = ['frame','decompose','dispatch','combine','review','curate','gates','close'];
-const expectedCases = 202;
-const expectedIds = {"android":[67,68,69,70,193,194,195,196,197,198,199,200,201,202],"apple-design":[143],"code":[40,41,74,75,76,77,126,128,161,162,163,164],"cykeek":[1,3,5,6,8,9,12,13,14,20,21,22,23,24,28,29,30,31,32,33,34,35,36,37,38,39,42,43,44,45,57,58,59,60,61,62,72,73,78,91,92,95,96,97,98,99,102,103,104,105,106,107,112,113,114,115,116,117,125,135,136,139,147,148,149,150,151,152,153,155,157,158,181,182,183,184,185,186,187,188,189,190,191,192],"design":[2,4,10,11,15,16,17,19,46,47,48,49,50,51,52,56,64,71,85,86,87,88,89,90,100,101,127,129,130,133,134,154,156,159,160,168,169,170,171,172,173,174,175,176,177,178,179,180],"domain":[],"glass":[137,138],"gpui":[118,119,120],"infra":[144,145,146],"integrations":[],"motion":[7,18,25,26,27,53,54,55,63,65,66,93,94],"rea":[140,141,142],"rune":[165,166,167],"rust":[108,109,110,111,131,132],"security":[79,80,81,82,83,84],"windows":[121,122,123,124]};
+const expectedCases = 211;
+const expectedIds = {"android":[67,68,69,70,193,194,195,196,197,198,199,200,201,202],"apple-design":[143],"code":[40,41,74,75,76,77,126,128,161,162,163,164],"cykeek":[1,3,5,6,8,9,12,13,14,20,21,22,23,24,28,29,30,31,32,33,34,35,36,37,38,39,42,43,44,45,57,58,59,60,61,62,72,73,78,91,92,95,96,97,98,99,102,103,104,105,106,107,112,113,114,115,116,117,125,135,136,139,147,148,149,150,151,152,153,155,157,158,181,182,183,184,185,186,187,188,189,190,191,192,203,204,205,206,207,208,209,210,211],"design":[2,4,10,11,15,16,17,19,46,47,48,49,50,51,52,56,64,71,85,86,87,88,89,90,100,101,127,129,130,133,134,154,156,159,160,168,169,170,171,172,173,174,175,176,177,178,179,180],"domain":[],"glass":[137,138],"gpui":[118,119,120],"infra":[144,145,146],"integrations":[],"motion":[7,18,25,26,27,53,54,55,63,65,66,93,94],"rea":[140,141,142],"rune":[165,166,167],"rust":[108,109,110,111,131,132],"security":[79,80,81,82,83,84],"windows":[121,122,123,124]};
 const oldFlat = ['process','agents','context','workspace','review','design','ui-traps','ui-sdk','platform','motion','motion-stack','graphics','glass','apple-design','android','windows','gpui','rune','rust','code','domain','security','infra','integrations','rea-targets','rea-evidence','rea-environments','rea-development'];
 const errors = [];
 const fail = (m) => errors.push(m);
@@ -56,7 +56,7 @@ for (const k of folders) {
       if (n > 300) fail(r + ': ' + n + ' lines > 300');
       if (!tailSource(p)) fail(r + ': missing source line');
     }
-    if (!/\.(md|json|cjs|html)$/.test(name)) fail(r + ': unexpected file type');
+    if (!/\.(md|json|cjs|html|ts)$/.test(name)) fail(r + ': unexpected file type');
     if (/^(package(-lock)?\.json|node_modules|\.git)/.test(r.split('/').slice(2).join('/'))) fail(r + ': generated/dependency artifact');
   }
   const evalsPath = path.join(dir, 'evals', 'evals.json');

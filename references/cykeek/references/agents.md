@@ -4,7 +4,7 @@
 
 ## Contract
 
-Read for mandatory task-sized delegation: Frame/decomposition, bounded research/investigation, build, independent review and cleanup. Every request, including audit-only and trivial work, runs decompose → assign cited knowledge folders/sections/assertions/caps → dispatch ≤3 workers → combine → independent reviewer at gate 6 → delta loop if FAIL → curate. Orchestrator owns Frame/decomposition, routing, contracts, combine, reviewer dispatch, acceptance, cleanup dispatch and final curation; it never builds or grades. It states the contract, owns the ledger, reads one compact outcome per round and refuses unsupported results. Outcome first; decisions/tradeoffs/blockers only, no routine narration, repeated summaries, log dumps or invented percentages. Multiple statuses/metrics use `Phase | Status | Measured result | Evidence/next action`; `references/cykeek/references/process.md` § Stops keeps its five lines.
+Read for mandatory task-sized delegation: Frame/decomposition, bounded research/investigation, build, independent review and cleanup. Every request, including audit-only and trivial work, runs decompose → assign cited knowledge folders/sections/assertions/caps → dispatch ≤3 workers → combine → independent reviewer at gate 6 → delta loop if FAIL → curate. Orchestrator owns Frame/decomposition, routing, contracts, combine, reviewer dispatch, acceptance, cleanup dispatch, HEARTBEAT/inbox capture at close and final curation; it never builds or grades. Workers never write shared knowledge; capture is the orchestrator's at close. It states the contract, owns the ledger, reads one compact outcome per round and refuses unsupported results. Outcome first; decisions/tradeoffs/blockers only, no routine narration, repeated summaries, log dumps or invented percentages. Multiple statuses/metrics use `Phase | Status | Measured result | Evidence/next action`; `references/cykeek/references/process.md` § Stops keeps its five lines.
 ### States
 
 | State | Enter when | Artifact | Leaves to |
@@ -195,7 +195,7 @@ Then build the smallest slice; visible design code requires `references/design/d
 - Two rounds, then decide with the unknowns named. More searching is procrastination in a lab coat.
 ## Git
 
-The repository is the user's, not the agent's. File edits grant neither a commit nor publication: commit/amend only when asked, locally; push needs separate explicit permission, never inferred from completion or approval.
+The repository is the user's, not the agent's. File edits grant neither a commit nor publication: commit/amend only when asked, locally; push needs separate explicit permission, never inferred from completion or approval. One narrow exception: an opt-in `evolve/<slug>` branch plus PR after gate-6 PASS, where the user's promote instruction is the push permission (`references/cykeek/references/evolution.md` § Promotion); `main` is never pushed and nothing auto-merges.
 ### The gate
 
 Five answers, one line each, before any git write. A commit without them is a FAIL, however clean the diff.
@@ -244,7 +244,7 @@ up.
 - Detect what exists before creating anything: `git rev-parse --show-toplevel`, `git worktree list`, `git status -sb`. A worktree or branch the harness already made is used as-is.
 - Never create a branch or a worktree unasked. Isolation is requested, not assumed.
 - Start from a clean baseline: a dirty tree before the first build is a fact to report, not a state to build on.
-- Closing a branch offers exactly the three options of `references/cykeek/references/process.md` § Resume and close — merge locally, push and open a PR, keep as-is — and waits for the choice.
+- Closing a branch offers exactly the three options of `references/cykeek/references/process.md` § Resume and close — merge locally, push and open a PR, keep as-is — and waits for the choice; an evolution worktree follows `references/cykeek/references/evolution.md` § Promotion, not a second flow.
 ### Amend
 
 The unit is the logical change, not the file. A follow-up edit to files the last local commit already owns amends that commit: a second request against the same stylesheet is not a second commit.

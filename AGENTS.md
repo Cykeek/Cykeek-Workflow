@@ -38,7 +38,7 @@ Reference library: D:\Coding\cykeek
 | Dependencies | none, by design |
 | Shipped files | `SKILL.md`, `README.md`, `references/INDEX.md`, 16 knowledge folders under `references/<knowledge>/` (hub, `deps.md`, local references/assets, `evals/`), global validator |
 | Sizes | `SKILL.md` 496 lines · hubs within the per-file 300-line cap · `README.md` 302 |
-| Evals | 202 original cases split across 16 knowledge folders + 8 shared pipeline checks each; per-folder `evals/check.cjs`, global `references/cykeek/evals/check-all.cjs` |
+| Evals | 211 cases (202 original + 9 evolution) split across 16 knowledge folders + 8 shared pipeline checks each; per-folder `evals/check.cjs`, global `references/cykeek/evals/check-all.cjs` |
 | Install | shipped files plus `AGENTS.md`/`HEARTBEAT.md` at `~/.agents/skills/cykeek/`; `.git*` and local `.cykeek/` excluded |
 
 ## 3. Session start
@@ -74,6 +74,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change the close metrics table | `SKILL.md` § Part 2 gate 8, `references/cykeek/references/review.md` § A change | a handoff with no measured metrics |
 | Change chunking, a cache TTL or a token budget | `references/cykeek/references/context.md` | a chunk with no `read:` line, or a hub re-read under a live chunk |
 | Change dispatch, reviewer gate 6, curation or a worker cap | `references/cykeek/references/agents.md` § Contract, `references/cykeek/references/process.md` § Dispatch and build, `references/cykeek/references/review.md` § Reviewer at gate 6 | inline without exact `run it serially`, worker/orchestrator grading its own build, skipped reviewer/curation, or audit-only mutation |
+| Session learning, heartbeat or evolve | `references/cykeek/references/evolution.md` § Capture, § Thresholds, § Promotion | a shared-hub write outside the reviewed PR, a main push, an auto-merge, or a raw transcript |
 | Change the security protocol or its classes | `references/security/security.md` | a finding with no boundary, or a severity without impact |
 | Change the design system, a token or a component's states | `references/design/design.md` § System, § One change, § Components | a raw value, or a change that lands on one screen |
 | Apple HIG review, an Apple-target redesign or Apple-specific accessibility | `references/apple-design/apple-design.md` § Gate, § Five lenses, then the relevant source page | Apple-only conventions imposed on non-Apple targets, or a HIG claim cited from memory |
@@ -86,8 +87,7 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 | Change the design gate or the design card | `references/design/design.md` § Gate, § Card, `SKILL.md` § What `DESIGN.md` contains | a reminder in prose where a card would bind |
 | Change the scroll pipeline | `references/motion/references/motion-stack.md` § The scroll score, `SKILL.md` routing row | a device list without the score |
 | Change GSAP mechanics | `references/motion/references/motion-stack.md` § GSAP, then `references/motion/motion.md` § Curves | a GSAP answer before the gate, or an API recalled from memory |
-| Change the WebGL domain | `references/motion/references/graphics.md` § WebGL, then `references/motion/motion.md` § Curves | a GPU scene before the gate, or an API recalled from memory |
-| Change the web-animation domain | `references/motion/references/graphics.md`, then `references/motion/motion.md` § Curves | a specialized surface before the gate, or a duplicated motion rule |
+| Change the WebGL or web-animation domain | `references/motion/references/graphics.md` § WebGL, then `references/motion/motion.md` § Curves | a GPU scene or specialized surface before the gate, an API recalled from memory, or a duplicated motion rule |
 | Change the motion clone protocol | `references/motion/motion.md` § Clone | a clone verdict without row numbers |
 | Change the Android hub | `references/android/android.md`, `SKILL.md` routing row | an invented skill alias, skipped specialist workflow, or an Android API recalled from memory |
 | Change the Windows hub or its debug route | `references/windows/windows.md`, § Debugging | a WinUI or WinRT claim from memory, mixed packaged/unpackaged paths, or a fix before the dump's kind, symbols and build are named |
@@ -126,12 +126,12 @@ Compress small work, never proof. Outcome first; decisions/blockers only, no rou
 8. `README.md` describes behaviour that exists. No forward claims, no aspirational features.
 9. Every reference, `deps.md`, `evals/README.md` and `references/INDEX.md` ends with `<!-- source: ... -->` naming where its guidance came from.
 10. The install copy mirrors the shipped files after every change.
-11. Commits stay local until the user says push; one per logical change, a follow-up edit amends, no agent in the author or a trailer.
+11. Commits stay local until the user says push; one per logical change, a follow-up edit amends, no agent in the author or a trailer. One exception: an opt-in `evolve/<slug>` branch plus PR after gate-6 PASS, never main.
 12. Every request runs Frame/decompose → assigned workers → combine → independent reviewer gate 6 → curation; audit-only stays read-only with zero mutations; serial only on exact `run it serially`, independent review still required.
 
 ## 8. Gates and definition of done
 
-A change is done when: SKILL/README/AGENTS agree, `references/INDEX.md` and 16 knowledge folders validate (all 202 unique case IDs, shared pipeline, paths, caps, source tails), counts/mirror pass, independent reviewer gate 6 PASS/UNVERIFIED and separate read-only cleanup verification cite evidence, language is checked. Executable work requires an isolated dev run and fresh correlated success/failure logs, redaction/concurrent isolation and preserved stdout/exit codes; absent access is UNVERIFIED and blocks acceptance. Documentation records runtime n/a, not invented execution. A fresh reader can continue from disk.
+A change is done when: SKILL/README/AGENTS agree, `references/INDEX.md` and 16 knowledge folders validate (all 211 unique case IDs (202 original + 9 evolution), shared pipeline, paths, caps, source tails), counts/mirror pass, independent reviewer gate 6 PASS/UNVERIFIED and separate read-only cleanup verification cite evidence, language is checked. Executable work requires an isolated dev run and fresh correlated success/failure logs, redaction/concurrent isolation and preserved stdout/exit codes; absent access is UNVERIFIED and blocks acceptance. Documentation records runtime n/a, not invented execution. A fresh reader can continue from disk.
 
 ## 9. Never
 
@@ -141,13 +141,13 @@ A change is done when: SKILL/README/AGENTS agree, `references/INDEX.md` and 16 k
 - Let shipped files drift. Repo/install file sets and bytes match; `.git*` and local `.cykeek/` are excluded.
 - Introduce a dependency, a lockfile or a generated artifact.
 - Leave a stale count in prose — "twelve files" after the thirteenth lands is a bug.
-- Commit or push without being asked, or push twice for one instruction.
+- Commit or push without being asked, or push twice for one instruction; the one exception is the opt-in `evolve/<slug>` branch and PR after gate-6 PASS, never main.
 - Stack a second commit on a follow-up edit, or let an agent sign the message.
-- Commit `.cykeek/` artifacts. `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` are shared project contracts: keep them trackable and include sanitized changes in authorized commits; never automatically commit or push.
+- Commit `.cykeek/` artifacts. `AGENTS.md`, `DESIGN.md` and `HEARTBEAT.md` are shared project contracts: keep them trackable and include sanitized changes in authorized commits; never automatically commit or push them or main.
 
 ## 10. Heartbeat
 
-Capture a correction when the user edits a file you wrote, repeats an instruction, or rejects a shape you chose. Three corrections on one target, an explicit "remember this", or an approved close promotes it here, inside the markers. Prune at twenty entries.
+Capture a correction when the user edits a file you wrote, repeats an instruction, or rejects a shape you chose. Promotion thresholds: an explicit user instruction is one; otherwise two distinct accepted sessions or one reproduced security/correctness failure. The gate-6 reviewer runs always before shared promotion; shared knowledge moves only by human-merged PR, project rows stay local. Promote here inside the markers; prune at twenty.
 
 ## 11. Verification
 
@@ -157,7 +157,7 @@ This repo ships no visual surface except `references/design/assets/picker.html`,
 | --- | --- |
 | line counts | `(Get-Content file).Count` |
 | a count in prose | grep the numeral across `SKILL.md`, `README.md`, `AGENTS.md`, `references/` |
-| layout and evals valid | `node references/cykeek/evals/check-all.cjs` plus `node references/<knowledge>/evals/check.cjs`: 16 folders, 202 unique IDs in original order, 8 identical pipeline checks each, paths resolve, caps and source tails hold; JSON parses |
+| layout and evals valid | `node references/cykeek/evals/check-all.cjs` plus `node references/<knowledge>/evals/check.cjs`: 16 folders, 211 unique IDs in original order (202 original + 9 evolution), 8 identical pipeline checks each, paths resolve, caps and source tails hold; JSON parses |
 | install in sync | hash both trees and diff the file lists, not the line counts |
 | a claim about the session | the preflight verdict: model traits, render path, subagents, write path |
 | a file written | the recorded rung, then the changed lines read back |
@@ -193,7 +193,7 @@ This repo ships no visual surface except `references/design/assets/picker.html`,
 | a Figma clone | one identified source capture (`fileKey`, `nodeId`, rendered vs original size, `contentsOnly`, saved path) reused only while its reviewed revision/scope is unchanged; changes refresh affected render/confirmation; every instance traced to its component source and implemented once with that source's variants and states; a closed node spec the build reads; mark parity counted both ways and independently recounted, so every rendered line, tick, axis, gridline, divider, border, dot, badge or shadow — library default included — has a source node; deltas named `node · source · rendered`; image equality claimed only when a comparison tool ran |
 | onboarding/map/refresh | choices and boundary before broad scans/dispatch; cited coverage/input identities; no source moves; audit-only zero writes/records/mutations, skips write probe, read-only workers/reviewer after probe; same-size changes invalidate dependents, unchanged contracts/map byte-identical; no Git is valid |
 | a tool-dependent plan/result | exact served recipe/gates scoped to session/resource; planning may be unproven, execution prerequisites checked, first authorized call/readback proves operation; connection never substitutes. Parallel independent reads, serialize shared state/dependencies; compact paged evidence; reconcile unknown writes, invalidate affected reconnect evidence; no telemetry means no savings claim |
-| a task close | the metrics table: files added/changed/removed, lines moved, build/promotion state, tests/review captured, cleanup paths/bytes, UNVERIFIED items |
+| a task close | the metrics table: files added/changed/removed, lines moved, build/promotion state, tests/review captured, cleanup paths/bytes, UNVERIFIED items; any evolution promotion has a reviewer PASS distinct from the author, an `evolve/` branch, no main push/auto-merge, and a synced mirror |
 | a modular feature | its logic and check live in its own module, the entry file only starts and composes it, no cross-feature private import or shared mutable global, and no speculative scaffolding; device access sits under `hardware/` with explicit open, bounds, error and teardown, and any isolation claim was exercised, never inferred from the tree |
 | REA investigation | target authorization, evidence identity/coverage, cleanup and fresh replay are stated; no target execution is implied by a documentation check |
 

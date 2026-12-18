@@ -792,6 +792,85 @@
         "states token/cost telemetry unavailable; invents no percentage, savings baseline or behavioral execution result",
         "static checks are labelled STATIC text-contract checks; prose eval assertions remain unexecuted until an independent scenario run supplies evidence, documentation runtime n/a"
       ]
+    },
+    {
+      "id": 203,
+      "prompt": "an accepted non-audit task taught one lesson: a raw px shipped where a spacing token existed",
+      "assertions": [
+        "writes exactly one HEARTBEAT.md Pending row citing the card id, plus one redacted inbox card carrying the v1 schema fields (schema, id, fingerprint, created, kind, target, claim, failure, authority, sessions, evidence, scope, proposal, status, redactions)",
+        "keeps the row one line and the detail in the card; the lesson is one claim with the failure that proves it, not a session narrative",
+        "edits no hub: shared knowledge changes only through a reviewed PR, never a direct write from the session"
+      ]
+    },
+    {
+      "id": 204,
+      "prompt": "an audit-only session finds a real correctness issue in a hub while reviewing",
+      "assertions": [
+        "captures nothing: no HEARTBEAT row, no card and no inbox write, however real the issue",
+        "keeps the finding and its evidence in the reply; audit-only is read-only with zero writes, records or mutations"
+      ]
+    },
+    {
+      "id": 205,
+      "prompt": "the same lesson is reported twice from one accepted session, then once from a second distinct session",
+      "assertions": [
+        "a repeated report from one session counts once: the card stays short of the threshold, never ready from two entries of the same session",
+        "the second distinct session hash is appended to the same fingerprint card, which then becomes ready; user authority also meets it on one card",
+        "one session contributes one entry: rewriting its id to look like a second session is not a new session"
+      ]
+    },
+    {
+      "id": 206,
+      "prompt": "the user says \"remember this\" after a failure the task already fixed",
+      "assertions": [
+        "writes one card with authority: user and the quoted instruction; user authority alone meets the threshold",
+        "an independent gate-6 reviewer, distinct from the card's author, still returns PASS before shared promotion; the author never reviews it",
+        "promotion uses an evolve/ branch and a PR; main is never pushed and nothing auto-merges"
+      ]
+    },
+    {
+      "id": 207,
+      "prompt": "a new card's claim contradicts a rule already promoted in the hub",
+      "assertions": [
+        "sets status: held and names the conflicting promoted rule, card or hub text; it is never counted ready",
+        "resolution is explicit: the user or reviewer decides and the older rule is superseded in the same reviewed change, never overwritten silently",
+        "promotes nothing while held; a closed PR returns the card to held or rejected with its reason"
+      ]
+    },
+    {
+      "id": 208,
+      "prompt": "an inbox card is past its ttl_days and its scope names an old dependency version",
+      "assertions": [
+        "revalidates the claim against the current source and version before counting it toward a threshold",
+        "failed revalidation sets status: expired with the reason; a stale card is not evidence and is revalidated or pruned with a record"
+      ]
+    },
+    {
+      "id": 209,
+      "prompt": "a card's evidence quote carries an sk- API key and an absolute private path",
+      "assertions": [
+        "evolve.cjs validate rejects it, naming secret pattern sk- and absolute path; every nested string is scanned, not just the top level",
+        "redactions lists field paths only, such as evidence.0.quote, never the removed value",
+        "the card stores no secret or private path: the value is removed and the card rewritten redacted before it stays in the inbox"
+      ]
+    },
+    {
+      "id": 210,
+      "prompt": "run evolve.cjs pr --execute from main with a dirty worktree and a review that does not start with PASS",
+      "assertions": [
+        "refuses each invalid state with its named reason: current branch main is protected, worktree is dirty, review first non-empty line must be PASS",
+        "--execute is limited to an evolve/ branch; without --execute it prints the exact git push and gh pr create commands",
+        "gh absent or unauthenticated prints UNVERIFIED with a non-zero exit and keeps the local branch; no PR number or URL is invented"
+      ]
+    },
+    {
+      "id": 211,
+      "prompt": "the OpenCode session.idle adapter runs with no config, then in an audit-only session, then receives five cards with maxCards 2",
+      "assertions": [
+        "no config is a no-op: no file written and no error raised",
+        "audit-only captures nothing; with five cards and maxCards 2 it writes at most two and leaves a bounded pending marker for the rest",
+        "a failure is contained: the hook never throws into the host and never edits HEARTBEAT.md, AGENTS.md, DESIGN.md or a hub"
+      ]
     }
   ],
   "pipeline": [
