@@ -8,7 +8,7 @@ This folder is self-contained. Read it before its knowledge; the local reference
 - references/design/assets/picker.html (verbatim prototype chrome only after approval)
 
 ## External / installed depth
-- optional prototype, frontend-design, frontend-ui-engineering, unslop-ui, design-taste-frontend, checklist-design, emil-design-eng, web-design-guidelines, break-ui, shadcn, pick-ui-library, ui-sdk, ask-sonner, figma-use, figma-generate-design, figma-design-to-code, mobile-native
+- optional prototype, frontend-design, frontend-ui-engineering, unslop-ui, design-taste-frontend, taste-copywriting, checklist-design, emil-design-eng, web-design-guidelines, break-ui, shadcn, pick-ui-library, ui-sdk, ask-sonner, figma-use, figma-generate-design, figma-design-to-code, mobile-native
 - Figma MCP read/write/render for required design routes; browser/screenshot for visual proof
 
 ## Prerequisites and limits

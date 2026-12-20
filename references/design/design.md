@@ -159,6 +159,14 @@ Words exist to make the screen usable. Bring the same restraint to them as to sp
 
 Charts: the title names the metric, not the chart type; one encoding per quantity — a bar, its printed value, a gridline and a tick saying the same thing is three too many; scaffold never competes with data. Headings and card titles inside an app stay at five words or fewer.
 
+**Copy tells carry a severity, and one tell proves little.** Ban — one is a tell: invented specifics ("Batch No. 047" as decoration), the stat strip (three figures over one-word labels — each number belongs in the sentence it proves), virtue words about ourselves (honest, calm, genuinely — show it with a fact instead), the default cast (Priya, Marcus, Acme, Northwind, Portland — person names only from the brief), unsourced proof figures ("3x faster", "10,000+ teams"), process talk ("Below, you'll find" — the page never talks about itself). Cap — fine once, a tell repeated: a response-time promise, "Since [year]", a two-fragment heading. Context — counts beside other tells: em dashes, exclamation marks, the house voice. Clusters and repetition are the signal, not any single line.
+
+**Every ban needs a positive move beside it,** or the model reaches for the nearest substitute: no em dashes must not become comma splices, no "not X but Y" returns as "rather than", "be specific" must not become invented numbers — the fact sheet or a plainer line, a fact in place of any adjective.
+
+**Leave the not-tells alone:** perfect grammar, plain "is" and "has", title case when it is the client's house style, a narrow superlative the brief can prove, a refrain repeated on purpose, copy the client wrote themselves. Selling on a sales page is the genre; the test is whether it stands on facts.
+
+The full dated tell list, the copy-lint counter and the register/moves/voice guides are upstream depth in `taste-copywriting`; the hub carries the decision, the skill is never a prerequisite.
+
 ## Responsive
 
 Mobile first, then expand. Verify at 320, 390, 768, 1024 and 1440. This section owns the edge rule: worst-case data renders at every width before the layout is done.
@@ -262,4 +270,4 @@ Every component ships with its contract: a registry row and a doc entry (props, 
 
 **Readiness before fan-out** — a gap found after screens consume the system costs a sweep; found before, it costs a row. Five audits hold or carry a recorded exemption: slot and prop parity, behaviour contracts, tone parity, pinned strings, and one hardest call site per family rendered. **The writer never grades itself** — the verifier is a different agent. **Migration** moves the shared layer first, then one pilot by hand beside its codemod (run twice — the second run changes nothing), then one surface per worker with a named MAY EDIT list. **Legacy is deleted at zero callers**, in one change with its adapter and allowlist rows; a module another package or a public API exports becomes a gate instead.
 
-<!-- source: merged from references/design/design.md and ui-engineering.md — their sources: frontend-design, design-taste-frontend, unslop-ui, web-design-guidelines, checklist-design, frontend-ui-engineering, emil-design-eng, apple-design, mobile-native, break-ui; § System, § One change, § Components — design.how (MIT, Arlan Marat): build-design-system, design-system-boss, migrate-design-system, distilled not copied; § Window desktop app-scale/drag requirements — user policy, Windows mechanics sourced in references/windows/windows.md -->
+<!-- source: merged from references/design/design.md and ui-engineering.md — their sources: frontend-design, design-taste-frontend, unslop-ui, web-design-guidelines, checklist-design, frontend-ui-engineering, emil-design-eng, apple-design, mobile-native, break-ui; § System, § One change, § Components — design.how (MIT, Arlan Marat): build-design-system, design-system-boss, migrate-design-system, distilled not copied; § Window desktop app-scale/drag requirements — user policy, Windows mechanics sourced in references/windows/windows.md; taste-copywriting (MIT, Leonxlnx, v2.6.0) — the copy-tells list and the standalone copy skill, adapted into § Copy -->

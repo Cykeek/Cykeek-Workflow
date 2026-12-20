@@ -190,7 +190,7 @@ These are why a pile of installed skills can be worse than none. Encode them in 
 1. **The reference is already loaded; a live skill is the exception.** One at a time when handed off; mandatory Figma companion mechanics remain required before their tool, via installed skill or server resource, never an installation prerequisite.
 2. **Never load a reviewing skill and a building skill for the same artifact** in one turn.
 3. **Canned Initial-Response skills** — `animate`, `animate-expo`, `choreograph`, `apple-design`, `break-ui`, `animation-performance`, `animation-vocabulary`, `prototype`, `pick-ui-library`, `improve-animations`, `find-animation-opportunities`, `emil-design-eng`, `mobile-native`. Each prints a fixed line and stops, but only when invoked *without* a question. Invoke them with the task stated, and never relay the line.
-4. **`unslop-ui` and `design-taste-frontend` are never loaded together.** Build with one, clean with the other.
+4. **`unslop-ui`, `design-taste-frontend` and `taste-copywriting` are never loaded together.** Build with one, clean with the other; a copy pass takes `taste-copywriting` alone, not alongside a build skill.
 5. **Taste ships in `references/design/design.md`.** A taste skill, if installed, extends it; it never replaces it, and two taste skills are never loaded at once.
 6. **Domain and enterprise skills are scope-gated** to non-UI work. A landing page never summons DDD.
 7. **Environment gates are checked before routing.** Unavailable routes degrade only where allowed; missing Figma MCP/read/write access blocks design proposals/code, never screenshot approximation.
@@ -247,7 +247,7 @@ Rows name artifacts, not skills; the third column is optional depth, never a pre
 | Any new/unconfirmed screen or revision to a confirmed design | `references/design/design.md` § Gate, § Figma approval, then its kind | mandatory Figma companion mechanics via installed skill/server resource | design code, prototype, scaffold or token writes before scoped approval |
 | New marketing page or site | `references/design/design.md`, then `references/motion/motion.md` | `design-taste-frontend` | `unslop-ui` in the same turn |
 | Dashboard or app screen | `references/design/design.md` § UX | `frontend-ui-engineering` | `frontend-design` |
-| Closing pass on copy and charts | `references/design/design.md` § Copy | `unslop-ui` | `design-taste-frontend` |
+| Closing pass on copy and charts | `references/design/design.md` § Copy | `unslop-ui`; `taste-copywriting` for copy alone | `design-taste-frontend` |
 | Design review, or Apple HIG review/redesign | `references/cykeek/references/review.md` § Design review; Apple HIG: `references/apple-design/apple-design.md` § Gate, § Sources, § Five lenses; read/cite current Apple pages, else UNVERIFIED | `checklist-design`; `apple-design` for matching Apple HIG scope | `web-design-guidelines`; Apple-only conventions on non-Apple targets |
 | Polish one component interaction, or a code-level UI and accessibility audit | `references/design/design.md` § UX | `emil-design-eng`, `web-design-guidelines` | `checklist-design` |
 | Desktop software/app scale, title-bar dragging, a web app on a phone, or a layout that breaks at the measured window | `references/design/design.md` § Window; web: § Responsive | `mobile-native` for web only | an OS scale override, deferred window dragging, a resize to match a screenshot, or a re-probe per capture |
