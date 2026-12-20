@@ -4,6 +4,12 @@
 
 Read when the question is "is this safe?" rather than "make it work": an audit, a pen test, a review of auth, sessions, payments, uploads, secrets or dependencies, a vulnerability report, or a change that touches a trust boundary. An audit describes the fix and never writes it — a fix asked for afterwards is its own task, under the normal pipeline. This file is the protocol; `## Classes` is what to look at, chosen per surface found in reconnaissance.
 
+### Security and Hardening (adapted from security-and-hardening, ubench)
+- Defense in depth: every layer has independent protection; no single point of failure.
+- Least privilege: every process, service, and user has only the minimum permissions it needs.
+- Assume breach: design for detection and containment, not just prevention.
+- Source: references/cykeek/verify/absorb-agent-skills.md § security-and-hardening (adapted)
+
 One rule reduces the file: a finding is a crossed trust boundary with a lower-trust principal and a concrete result, proven from source or a bounded local check. Everything below applies that rule without guessing, without looping and without noise.
 
 ## Gate

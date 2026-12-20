@@ -7,6 +7,10 @@
 The transcript is a cache; durable decisions live on disk, read by name. Compress expensive reading into <=15-line chunks with provenance and freshness, not copied files. Audit-only is the exception: Frame/evidence/curation stay in the reply, zero chunk/index/map writes, write probes or mutations; after the subagent probe it dispatches read-only workers/reviewer. Reduced reading is not measured token/cost savings without telemetry.
 
 ## The chunk
+### Debugging and Error Recovery (adapted from debugging-and-error-recovery, ubench)
+- One line — no fix before the cause is named, because a symptom fix is a second bug waiting for its own report. (≤3 lines)
+- The order is: reproduce, locate, explain, fix, verify.
+- Source: references/cykeek/verify/absorb-agent-skills.md § debugging-and-error-recovery (adapted)
 
 `.cykeek/context/<slug>.md`, fifteen lines. One file per workstream, not per turn.
 

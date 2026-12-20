@@ -103,6 +103,15 @@ An act with no rollback is not a deploy. A production act needs a person's appro
 - Secrets live in a manager (Vault, KMS, SSM, the platform's store) and are injected at runtime; never in git, an image, a log or a crash report.
 - `NODE_ENV=production` is not a security boundary.
 
+### CI/CD and Automation (adapted from ci-cd-and-automation, ubench)
+- One pipeline, ordered: lint → typecheck → test → build → scan → deploy. A stage that cannot fail is decoration.
+- Cache dependencies keyed by the lockfile hash; never cache build output across branches.
+- Pin actions by commit SHA, not tag; `permissions:` least privilege, `contents: read` by default.
+- Matrix over the versions the project supports, not the versions that exist.
+- The image is built once and promoted by digest; a rebuild per stage is a different artifact.
+- Branch protection: required checks, no direct push to the default branch. A red pipeline blocks merge; a review does not unblock it.
+- Fail fast: install exactly the lockfile (`npm ci`, `pip install -r`, `cargo build --locked`).
+
 ## Hooks
 
 - pre-commit: format, lint, typecheck and the tests of the staged files — fast, only what changed.
